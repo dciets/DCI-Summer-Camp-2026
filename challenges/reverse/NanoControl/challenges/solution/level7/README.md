@@ -61,7 +61,7 @@ access not allowed
 
 Cependant, plusieurs sessions sont disponibles. En les essayant une par une, on finit par trouver la session 11 qui nous donne accès à une session tmux avec les privilèges de `root`.
 
-Il y a quand même un petit piège, il faut transformer notre revshell en vrai tty. On peut faire ça en quelque lignes, et c'est généralement une bonne pratique de le faire dès qu'on obtient un revshell.:
+Il y a quand même un petit piège, il faut transformer notre revshell en vrai tty. On peut faire ça en quelque lignes, et c'est généralement une bonne pratique de le faire dès qu'on obtient un revshell:
 
 ```bash
 python3 -c 'import pty; pty.spawn("/bin/sh")'
