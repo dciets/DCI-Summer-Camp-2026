@@ -104,10 +104,6 @@ Le message d'erreur devrait lancer un gros red flag: on ne décode jamais rien d
 
 On a 4 fonctions appelées dans cette fonction.
 
-
-![func3](img/image-23.png)
-
-
 C'est assez clair qu'on a ici notre fonction de validation de clé de licence!
 
 Il est temps de décortiquer ça fonction par fonction. Avant ça, on va juste retourner dans notre fonction de validation des entrées et bien nommer toutes les variables globales qu'on voit, étant donné que les fonctions plus haut semblent toutes utiliser des variables globales.
@@ -121,9 +117,9 @@ On a quelque chose comme ça:
 ```c
 struct license_info{
     uint32_t can_be_overflowed,
-    char version[5], // <-- 5 parce qu'on lit seulement 4 bytes (+1 null byte) avec read
-    uint8_t padding[3],
-    char software_name[20],
+    char version[4], // <-- 4 parce qu'on lit 4 bytes avec read
+    uint8_t padding[4],
+    char software_name[20] // <-- 20 bytes parce qu'on lit 20 bytes avec read,
     uint32_t rand_value, //<-- le seed
     uint32_t randomized_value, // <-- la valeur du premier rand() après le srand(seed)
     uint8_t hex_value_of_license[18] // <-- la license key encodée en hex
@@ -294,9 +290,6 @@ This error message should raise a major red flag—we never decode anything on t
 There are four functions called within this function.
 
 
-![func3](img/image-23.png)
-
-
 It’s pretty clear that this is our license key validation function!
 
 Time to break this down function by function. Before that, let’s just go back to our input validation function and properly name all the global variables we see, since the functions above all seem to use global variables.
@@ -311,9 +304,9 @@ We have something like this:
 ```c
 struct license_info{
     uint32_t can_be_overflowed,
-    char version[5], // <-- 5 because we only read 4 bytes (+1 null byte) with read
-    uint8_t padding[3],
-    char software_name[20],
+    char version[4], // <-- 4 because we read 4 bytes with read
+    uint8_t padding[4],
+    char software_name[20], // <-- 20 bytes because we read 20 bytes with read
     uint32_t rand_value, //<-- the seed
     uint32_t randomized_value, // <-- the value of the first `rand()` call after `srand(seed)`
     uint8_t hex_value_of_license[18] // <-- the license key encoded in hex
