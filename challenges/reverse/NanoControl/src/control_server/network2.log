@@ -1,0 +1,100 @@
+2026-05-18T21:44:02Z edge-gw02 INFO link eth1 carrier up speed=1000Mbps duplex=full
+2026-05-18T21:44:03Z edge-gw02 INFO ha state=standby peer=edge-gw01 heartbeat=ok
+2026-05-18T21:44:05Z core-sw02 INFO stp port=gi1/0/4 state=forwarding vlan=10
+2026-05-18T21:44:07Z dns02 INFO query src=10.42.10.6 name=control.nano.local type=A rcode=NOERROR ttl=300
+2026-05-18T21:44:10Z edge-gw02 INFO firewall allow rule=MGMT-TO-CONTROL src=10.42.10.6 dst=10.42.30.8 dpt=443 proto=tcp
+2026-05-18T21:44:12Z ctrl-api02 INFO tcp accepted src=10.42.10.6:60314 dst=10.42.30.9:443 proto=tls1.3 sni=control.nano.local
+2026-05-18T21:44:15Z ctrl-api02 INFO auth success user=maintenance src=10.42.10.6 method=mtls session=a0fd19
+2026-05-18T21:44:18Z ids02 INFO flow established src=10.42.10.6 dst=10.42.30.9 proto=tcp service=https bytes_out=1450 bytes_in=3014
+2026-05-18T21:44:23Z ctrl-api02 INFO config read user=maintenance path=/fleet/summary session=a0fd19
+2026-05-18T21:44:29Z edge-gw02 INFO conntrack update id=112804 state=ESTABLISHED idle=17s
+2026-05-18T21:44:34Z dns02 INFO query src=10.42.30.9 name=db.nano.local type=A rcode=NOERROR ttl=300
+2026-05-18T21:44:38Z edge-gw02 INFO firewall allow rule=CONTROL-TO-DB src=10.42.30.9 dst=10.42.30.20 dpt=5432 proto=tcp
+2026-05-18T21:44:42Z ctrl-api02 INFO db connect target=10.42.30.20 pool=primary latency_ms=6
+2026-05-18T21:44:47Z ctrl-api02 INFO db query name=fleet_state rows=38 duration_ms=21
+2026-05-18T21:44:53Z ids02 INFO tls fingerprint src=10.42.10.6 dst=10.42.30.9 ja3=ad3d1f4bb56efeeaa3b3166458aa2c8a verdict=known
+2026-05-18T21:44:59Z edge-gw02 INFO ha heartbeat peer=edge-gw01 latency_ms=3 lost=0
+2026-05-18T21:45:05Z core-sw02 INFO interface gi1/0/4 rx=42.1Mbps tx=31.8Mbps errors=0 drops=0
+2026-05-18T21:45:11Z dns02 INFO query src=10.42.70.12 name=control.nano.local type=A rcode=NOERROR ttl=300
+2026-05-18T21:45:14Z edge-gw02 INFO firewall allow rule=SENSORS-TO-CONTROL src=10.42.70.12 dst=10.42.30.9 dpt=8443 proto=tcp
+2026-05-18T21:45:19Z ctrl-api02 INFO sensor heartbeat id=lab-sensor-012 src=10.42.70.12 temp_c=22.4 humidity=41
+2026-05-18T21:45:24Z ids02 INFO flow established src=10.42.70.12 dst=10.42.30.9 proto=tcp service=https bytes_out=880 bytes_in=612
+2026-05-18T21:45:30Z dns02 INFO query src=10.42.70.13 name=control.nano.local type=A rcode=NOERROR ttl=300
+2026-05-18T21:45:34Z edge-gw02 INFO firewall allow rule=SENSORS-TO-CONTROL src=10.42.70.13 dst=10.42.30.9 dpt=8443 proto=tcp
+2026-05-18T21:45:39Z ctrl-api02 INFO sensor heartbeat id=lab-sensor-013 src=10.42.70.13 temp_c=22.7 humidity=42
+2026-05-18T21:45:45Z edge-gw02 INFO qos mark class=telemetry src=10.42.70.13 dst=10.42.30.9 dscp=18
+2026-05-18T21:45:51Z ctrl-api02 INFO batch ingest source=sensors records=24 duration_ms=37
+2026-05-18T21:45:56Z ids02 INFO flow closed src=10.42.70.12 dst=10.42.30.9 proto=tcp bytes_out=1984 bytes_in=1410 duration=32s
+2026-05-18T21:46:02Z edge-gw02 WARN firewall deny rule=DROP-WAN-IN src=198.51.100.91 dst=203.0.113.19 dpt=8080 proto=tcp flags=S
+2026-05-18T21:46:07Z edge-gw02 WARN firewall deny rule=DROP-WAN-IN src=198.51.100.91 dst=203.0.113.19 dpt=8443 proto=tcp flags=S
+2026-05-18T21:46:12Z ids02 WARN scan pattern src=198.51.100.91 dst=203.0.113.19 ports=8080,8443 count=2 window=60s
+2026-05-18T21:46:18Z edge-gw02 INFO geoip src=198.51.100.91 country=ZZ reputation=medium
+2026-05-18T21:46:24Z ntp02 INFO sync peer=192.0.2.16 offset_ms=1.8 stratum=2
+2026-05-18T21:46:30Z dns02 INFO query src=10.42.30.9 name=metrics.nano.local type=A rcode=NOERROR ttl=300
+2026-05-18T21:46:35Z edge-gw02 INFO firewall allow rule=CONTROL-TO-METRICS src=10.42.30.9 dst=10.42.50.5 dpt=9090 proto=tcp
+2026-05-18T21:46:41Z ctrl-api02 INFO metrics push target=10.42.50.5 samples=512 duration_ms=104
+2026-05-18T21:46:46Z ids02 INFO flow closed src=10.42.30.9 dst=10.42.50.5 proto=tcp bytes_out=67420 bytes_in=1902 duration=7s
+2026-05-18T21:46:52Z core-sw02 INFO arp learned ip=10.42.30.9 mac=02:42:0a:2a:1e:09 vlan=30 port=gi1/0/15
+2026-05-18T21:46:58Z ctrl-api02 INFO websocket open src=10.42.10.6 path=/stream/fleet session=a0fd19
+2026-05-18T21:47:04Z ctrl-api02 INFO event delivered session=a0fd19 topic=fleet.status count=38
+2026-05-18T21:47:10Z edge-gw02 INFO vpn tunnel peer=ops-vpn02 state=up remote=198.51.100.13 ike=aes256-sha256
+2026-05-18T21:47:16Z edge-gw02 INFO vpn phase2 spi=0x4a2dc188 bytes_in=180442 bytes_out=164991
+2026-05-18T21:47:22Z dns02 INFO query src=10.42.20.31 name=control.nano.local type=A rcode=NOERROR ttl=300
+2026-05-18T21:47:26Z edge-gw02 INFO firewall allow rule=LAN-TO-CONTROL src=10.42.20.31 dst=10.42.30.9 dpt=443 proto=tcp
+2026-05-18T21:47:31Z ctrl-api02 INFO tcp accepted src=10.42.20.31:52284 dst=10.42.30.9:443 proto=tls1.3 sni=control.nano.local
+2026-05-18T21:47:35Z ctrl-api02 INFO auth success user=night-shift src=10.42.20.31 method=oidc session=be7821
+2026-05-18T21:47:41Z ids02 INFO tls fingerprint src=10.42.20.31 dst=10.42.30.9 ja3=8d9f7747675e24454cd9b0422f9c2d12 verdict=known
+2026-05-18T21:47:47Z ctrl-api02 INFO command queued device=nanobot-031 command=diagnostics queue_depth=1
+2026-05-18T21:47:53Z dns02 INFO query src=10.42.60.31 name=control.nano.local type=A rcode=NOERROR ttl=300
+2026-05-18T21:47:58Z edge-gw02 INFO firewall allow rule=IOT-TO-CONTROL src=10.42.60.31 dst=10.42.30.9 dpt=8443 proto=tcp
+2026-05-18T21:48:04Z ctrl-api02 INFO command ack device=nanobot-031 command=diagnostics latency_ms=267
+2026-05-18T21:48:10Z ctrl-api02 INFO device heartbeat id=nanobot-031 src=10.42.60.31 status=ready battery=77
+2026-05-18T21:48:16Z ids02 INFO flow established src=10.42.60.31 dst=10.42.30.9 proto=tcp service=https bytes_out=1211 bytes_in=997
+2026-05-18T21:48:22Z ctrl-api02 INFO diagnostics result device=nanobot-031 motors=ok sensors=ok radio=ok
+2026-05-18T21:48:28Z edge-gw02 INFO conntrack close src=10.42.60.31 dst=10.42.30.9 reason=fin bytes_out=3810 bytes_in=4204
+2026-05-18T21:48:34Z core-sw02 INFO interface gi1/0/37 rx=11.2Mbps tx=8.4Mbps errors=0 drops=1
+2026-05-18T21:48:40Z dns02 INFO query src=10.42.20.31 name=repo.nano.local type=A rcode=NOERROR ttl=300
+2026-05-18T21:48:45Z edge-gw02 INFO firewall allow rule=LAN-TO-DMZ src=10.42.20.31 dst=10.42.40.7 dpt=443 proto=tcp
+2026-05-18T21:48:51Z ids02 INFO flow established src=10.42.20.31 dst=10.42.40.7 proto=tcp service=https bytes_out=1604 bytes_in=6281
+2026-05-18T21:48:57Z ctrl-api02 INFO package check user=night-shift device=nanobot-031 version=2.8.14 status=current
+2026-05-18T21:49:03Z edge-gw02 INFO conntrack close src=10.42.20.31 dst=10.42.40.7 reason=fin bytes_out=3904 bytes_in=15422
+2026-05-18T21:49:09Z edge-gw02 WARN firewall deny rule=DROP-IOT-LAN src=10.42.60.44 dst=10.42.20.31 dpt=139 proto=tcp flags=S
+2026-05-18T21:49:14Z ids02 WARN lateral policy hit src=10.42.60.44 dst=10.42.20.31 service=netbios action=blocked
+2026-05-18T21:49:20Z ctrl-api02 INFO device heartbeat id=nanobot-044 src=10.42.60.44 status=ready battery=81
+2026-05-18T21:49:26Z dns02 INFO query src=10.42.60.44 name=control.nano.local type=A rcode=NOERROR ttl=300
+2026-05-18T21:49:31Z edge-gw02 INFO firewall allow rule=IOT-TO-CONTROL src=10.42.60.44 dst=10.42.30.9 dpt=8443 proto=tcp
+2026-05-18T21:49:37Z ctrl-api02 INFO command queued device=nanobot-044 command=status queue_depth=1
+2026-05-18T21:49:43Z ctrl-api02 INFO command ack device=nanobot-044 command=status latency_ms=229
+2026-05-18T21:49:49Z ids02 WARN retransmit spike src=10.42.60.44 dst=10.42.30.9 count=6 window=30s
+2026-05-18T21:49:55Z edge-gw02 INFO qos mark class=control src=10.42.60.44 dst=10.42.30.9 dscp=46
+2026-05-18T21:50:01Z ctrl-api02 INFO device heartbeat id=nanobot-044 src=10.42.60.44 status=ready battery=80
+2026-05-18T21:50:07Z dns02 INFO query src=10.42.30.9 name=backup.nano.local type=A rcode=NOERROR ttl=300
+2026-05-18T21:50:12Z edge-gw02 INFO firewall allow rule=CONTROL-TO-BACKUP src=10.42.30.9 dst=10.42.50.18 dpt=443 proto=tcp
+2026-05-18T21:50:18Z ctrl-api02 INFO backup start target=10.42.50.18 dataset=audit-log
+2026-05-18T21:50:24Z ids02 INFO flow established src=10.42.30.9 dst=10.42.50.18 proto=tcp service=https bytes_out=2384 bytes_in=740
+2026-05-18T21:50:30Z ctrl-api02 INFO backup progress target=10.42.50.18 dataset=audit-log percent=35
+2026-05-18T21:50:36Z ctrl-api02 INFO backup progress target=10.42.50.18 dataset=audit-log percent=72
+2026-05-18T21:50:42Z ctrl-api02 INFO backup complete target=10.42.50.18 dataset=audit-log size=841920 duration_ms=23911
+2026-05-18T21:50:48Z ids02 INFO flow closed src=10.42.30.9 dst=10.42.50.18 proto=tcp bytes_out=902114 bytes_in=4832 duration=30s
+2026-05-18T21:50:54Z core-sw02 INFO lldp neighbor port=gi1/0/24 system=ap-lab-04 ttl=120
+2026-05-18T21:51:00Z edge-gw02 INFO conntrack summary active=188 tcp=149 udp=39 drops=2
+2026-05-18T21:51:06Z dns02 INFO cache stats hits=692 misses=94 evictions=0
+2026-05-18T21:51:12Z ctrl-api02 INFO healthcheck service=scheduler status=ok latency_ms=11
+2026-05-18T21:51:18Z ctrl-api02 INFO healthcheck service=database status=ok latency_ms=7
+2026-05-18T21:51:24Z edge-gw02 INFO ha heartbeat peer=edge-gw01 latency_ms=3 lost=0
+2026-05-18T21:51:30Z ctrl-api02 INFO token refresh user=night-shift session=be7821 status=ok
+2026-05-18T21:51:36Z ctrl-api02 INFO event delivered session=be7821 topic=device.heartbeat count=14
+2026-05-18T21:51:42Z edge-gw02 WARN firewall deny rule=DROP-WAN-IN src=203.0.113.210 dst=203.0.113.19 dpt=5900 proto=tcp flags=S
+2026-05-18T21:51:48Z ids02 WARN scan pattern src=203.0.113.210 dst=203.0.113.19 ports=5900 count=1 window=60s
+2026-05-18T21:51:54Z ctrl-api02 INFO websocket close src=10.42.10.6 session=a0fd19 code=1000 reason=client
+2026-05-18T21:52:00Z ctrl-api02 INFO websocket close src=10.42.20.31 session=be7821 code=1000 reason=client
+2026-05-18T21:52:06Z dns02 INFO query src=10.42.70.14 name=control.nano.local type=A rcode=NOERROR ttl=300
+2026-05-18T21:52:12Z edge-gw02 INFO firewall allow rule=SENSORS-TO-CONTROL src=10.42.70.14 dst=10.42.30.9 dpt=8443 proto=tcp
+2026-05-18T21:52:18Z ctrl-api02 INFO sensor heartbeat id=lab-sensor-014 src=10.42.70.14 temp_c=22.5 humidity=41
+2026-05-18T21:52:24Z ids02 INFO flow closed src=10.42.70.14 dst=10.42.30.9 proto=tcp bytes_out=1920 bytes_in=1328 duration=6s
+2026-05-18T21:52:30Z core-sw02 INFO interface gi1/0/15 rx=38.8Mbps tx=29.4Mbps errors=0 drops=0
+2026-05-18T21:52:36Z edge-gw02 INFO conntrack summary active=181 tcp=143 udp=38 drops=2
+2026-05-18T21:52:42Z ids02 INFO signature update version=2026.05.18.2152 status=ok rules=42871
+2026-05-18T21:52:48Z dns02 INFO cache stats hits=706 misses=97 evictions=0
+2026-05-18T21:52:54Z ids02 INFO hourly rollup flows=1498 alerts=7 blocked=5 avg_latency_ms=17
+2026-05-18T21:53:00Z edge-gw02 INFO log checkpoint file=network2.log seq=100 status=complete

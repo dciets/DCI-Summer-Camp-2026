@@ -1,0 +1,31 @@
+{
+  "name": "trex-ctf-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Authoritative verification server for the T-Rex Frida CTF challenge.",
+  "type": "commonjs",
+  "scripts": {
+    "build:wasm": "bash ../core/emscripten/build.sh",
+    "build": "tsc && cp -r src/wasm dist/wasm",
+    "dev": "tsx watch src/index.ts",
+    "start": "node dist/index.js",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "express-rate-limit": "^7.4.0",
+    "jsonwebtoken": "^9.0.2",
+    "uuid": "^9.0.1"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/jsonwebtoken": "^9.0.6",
+    "@types/node": "^20.14.0",
+    "@types/supertest": "^6.0.2",
+    "@types/uuid": "^9.0.8",
+    "supertest": "^7.0.0",
+    "tsx": "^4.16.0",
+    "typescript": "^5.5.0",
+    "vitest": "^2.0.0"
+  }
+}

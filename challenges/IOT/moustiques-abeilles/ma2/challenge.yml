@@ -1,0 +1,72 @@
+name: Moustiques et abeilles - NodeRed à l'abandon
+author: Youllou
+category: IoT
+
+description: |-
+  ## Description (français)
+  Avant de disparaître, Claude Gérard-Prince Tremblay avait tout automatisé
+  via Node-RED : les portes, la météo, le menu de cantine, même la clôture
+  électrique. Depuis, les flows tournent tout seuls. Personne n'ose y toucher.
+
+  Quelque chose les a modifiés. Un commentaire dans les flows indique une
+  modification à 03h22 le 9 juillet — exactement au moment où les anomalies
+  ont commencé. Claude GPT utilisait deux brokers MQTT : un public, et un
+  autre pour les rapports système internes. Le second est protégé.
+
+  Trouve les credentials. Connecte-toi au broker sécurisé. Écoute ce qui
+  se publie sur `camp/system/rapport`.
+
+  **Flow exporté :** [flows.json]
+
+  > *"// MODIFIÉ PAR PROCESSUS INCONNU — 2026-07-09 03:22:07"*
+
+  ## Description (english)
+  Before disappearing, Claude Gérard-Prince Tremblay had automated everything
+  via Node-RED: the doors, the weather, the cafeteria menu, even the electric
+  fence. Since then, the flows have been running on their own. No one dares
+  to touch them.
+
+  Something has modified them. A comment in the flows indicates a modification
+  at 03:22 on July 9th — exactly when the anomalies began. Claude used two
+  MQTT brokers: one public, and another for internal system reports. The second
+  is protected.
+
+  Find the credentials. Connect to the secure broker. Listen to what's published
+  on `camp/system/rapport`.
+
+  **Exported flow:** [flows.json]
+
+  > *"// MODIFIED BY UNKNOWN PROCESS — 2026-07-09 03:22:07"*
+
+requirements:
+  - Règles
+  - "Mais que se passe-t-il ici ???"
+  - Moustiques et abeilles - le café du matin
+
+
+type: dynamic
+extra:
+  initial: 500
+  decay: 100
+  minimum: 20
+  deployment_info:
+    individual_instance: false
+    can_be_reset: false
+    services:
+      - type: tcp
+        port: 8884
+        label: MQTT Broker
+
+flags:
+  - type: static
+    content: "DCI{n0d3_r3d_cr3ds_1n_pl41n_s1ght-WejpX5aA}"
+    data: case_insensitive
+
+tags:
+  - Youllou
+  - mqtt
+  - node-red
+  - iot
+
+files:
+  - flows.json

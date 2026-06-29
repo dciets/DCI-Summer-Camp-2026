@@ -1,0 +1,27 @@
+﻿name: Moniteurs (2/3)
+author: Vos moniteurs
+category: Misc
+
+type: dynamic
+
+extra:
+  initial: 500
+  decay: 20
+  minimum: 100
+
+
+description: |-
+  ## Description (français)
+
+  Trouve Kasper et demande lui son défi.
+
+  ## Description (english)
+
+  Find Kasper and ask him for his challenge.
+
+flags:
+- DCI{W4S_7H15_JU5T_LUCK_0R_PUR3_5K1LL_C92E03}
+
+requirements:
+- Règles
+- "Mais que se passe-t-il ici ???"

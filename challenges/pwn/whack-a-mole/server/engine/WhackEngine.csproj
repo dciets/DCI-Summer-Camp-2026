@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Shared deterministic engine.
+    Targets netstandard2.1 so the *same* DLL/source compiles in both the
+    Unity IL2CPP client and the .NET 8 server. The engine is integer-only:
+    no float/double in any decision-affecting path, no System.Random,
+    no UnityEngine.Random -> bit-identical results on every platform.
+  -->
+
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <RootNamespace>WhackEngine</RootNamespace>
+    <AssemblyName>WhackEngine</AssemblyName>
+  </PropertyGroup>
+
+</Project>

@@ -1,0 +1,35 @@
+﻿name: "SummerCamp64 (2/4)"
+author: Atlantis11656
+category: Misc
+
+type: dynamic
+
+extra: 
+  initial: 500
+  decay: 20
+  minimum: 100
+
+description: |-
+  ## Description (français)
+
+  La boite de la cartouche exclame que le jeu contient un secret, révélable avec une séquence à découvrir.
+
+  Malheureusement, les nanobots ont l'air d'avoir corrompu la ROM et certains morceaux de texte sont devenu illisible...
+
+  ## Description (english)
+
+  The cartridge box exclaims that the game contains a secret, revealable with a sequence to discover.
+
+  Unfortunately, the nanobots seem to have corrupted the ROM and some pieces of text have become unreadable...
+
+
+flags:
+- DCI{S3CR3T_031F3AE0}
+
+tags:
+- Atlantis11656
+- Misc
+
+requirements:
+- Règles
+- "Mais que se passe-t-il ici ???"

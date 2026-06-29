@@ -1,0 +1,52 @@
+name: Moustiques et abeilles - Firmware de la clôture
+author: Youllou
+category: IoT
+
+description: |-
+  ## Description (français)
+  Le journal de la cafetière était clair : *"Cherche dans le firmware de la
+  clôture. C'est là que j'ai mis ce qu'il faut."*
+
+  Claude Gérard-Prince Tremblay avait lui-même flashé le firmware de la
+  clôture électrique du camp sur un Raspberry Pi. Depuis sa disparition,
+  personne ne connaît le code d'accès. Le binaire a été extrait du Pi.
+
+  À toi de le trouver.
+
+  **Binaire :** `cloture` (ELF ARM64)
+
+  > *"Je pouvais pas laisser ça dans un endroit évident."*
+
+  ## Description (english)
+  The coffee maker's journal was clear: *"Search in the fence firmware.
+  That's where I put what you need."*
+
+  Claude Gérard-Prince Tremblay himself had flashed the firmware of the camp's
+  electric fence on a Raspberry Pi. Since his disappearance, no one knows the
+  access code. The binary was extracted from the Pi.
+
+  It's up to you to find it.
+
+  **Binary:** `cloture` (ELF ARM64)
+
+  > *"I couldn't leave that in an obvious place."*
+
+type: dynamic
+extra:
+  initial: 500
+  decay: 100
+  minimum: 20
+
+requirements:
+  - Règles
+  - "Mais que se passe-t-il ici ???"
+  - Moustiques et abeilles - NodeRed à l'abandon
+flags:
+  - type: static
+    content: "DCI{x0r_f1rmw4r3_cl0tur3_s3ct3ur7}"
+    data: case_insensitive
+tags:
+  - reverse
+  - iot
+files:
+  - cloture

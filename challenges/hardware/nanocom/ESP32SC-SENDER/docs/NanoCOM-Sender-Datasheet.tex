@@ -1,0 +1,912 @@
+\documentclass[9pt,a4paper,twoside]{extarticle}
+\usepackage{fontspec}
+\setmainfont{Noto Sans}
+\setsansfont{Noto Sans}
+\setmonofont{DejaVu Sans Mono}
+\newfontfamily\cyrillicfont{Noto Sans}
+\newfontfamily\chinesefont{Noto Sans CJK SC}
+\newfontfamily\japanesefont{Noto Sans CJK JP}
+\newfontfamily\koreanfont{Noto Sans CJK KR}
+\newfontfamily\hindifont{Noto Sans Devanagari}
+\newcommand{\chinesetext}[1]{{\chinesefont\XeTeXlinebreaklocale "zh"\XeTeXlinebreakskip=0pt plus 1pt #1}}
+\newcommand{\japanesetext}[1]{{\japanesefont\XeTeXlinebreaklocale "ja"\XeTeXlinebreakskip=0pt plus 1pt #1}}
+\newcommand{\koreantext}[1]{{\koreanfont\XeTeXlinebreaklocale "ko"\XeTeXlinebreakskip=0pt plus 1pt #1}}
+\usepackage[a4paper,top=22mm,bottom=20mm,left=20mm,right=20mm,headheight=13pt,headsep=5mm,footskip=10mm]{geometry}
+\usepackage{array,booktabs,longtable,tabularx,multicol}
+\usepackage[section]{placeins}
+\usepackage{float}
+\usepackage[table]{xcolor}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{titlesec}
+\usepackage{titletoc}
+\usepackage[hidelinks,bookmarksnumbered=true]{hyperref}
+\usepackage{microtype}
+\usepackage{ragged2e}
+\usepackage{needspace}
+
+\definecolor{NanoGray}{gray}{0.88}
+\definecolor{NanoLightGray}{gray}{0.96}
+\definecolor{NanoFooterGray}{gray}{0.38}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3.2pt}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\setlist[itemize]{leftmargin=4.5mm,itemsep=1pt,topsep=2pt}
+\setlist[enumerate]{leftmargin=5.5mm,itemsep=1pt,topsep=2pt}
+
+\titleformat{\section}
+  {\normalfont\bfseries\large}
+  {\thesection}{7mm}{}
+  [\vspace{-1mm}\titlerule]
+\titleformat{\subsection}
+  {\normalfont\bfseries\normalsize}
+  {\thesubsection}{5mm}{}
+\titleformat{\subsubsection}
+  {\normalfont\bfseries}
+  {\thesubsubsection}{4mm}{}
+\titlespacing*{\section}{0pt}{11pt}{7pt}
+\titlespacing*{\subsection}{0pt}{8pt}{4pt}
+\titlespacing*{\subsubsection}{0pt}{6pt}{3pt}
+
+\titlecontents{section}
+  [0pt]{\addvspace{4pt}\bfseries}
+  {\contentslabel{8mm}}{}
+  {\titlerule*[0.7pc]{.}\contentspage}
+\titlecontents{subsection}
+  [8mm]{}
+  {\contentslabel{10mm}}{}
+  {\titlerule*[0.7pc]{.}\contentspage}
+\titlecontents{subsubsection}
+  [18mm]{\small}
+  {\contentslabel{12mm}}{}
+  {\titlerule*[0.7pc]{.}\contentspage}
+
+\lstset{
+  basicstyle=\ttfamily\scriptsize,
+  backgroundcolor=\color{NanoLightGray},
+  frame=single,
+  framerule=0.4pt,
+  rulecolor=\color{black},
+  breaklines=true,
+  columns=fullflexible,
+  keepspaces=true,
+  aboveskip=4pt,
+  belowskip=5pt,
+  xleftmargin=2pt,
+  xrightmargin=2pt
+}
+
+\newcolumntype{Y}{>{\RaggedRight\arraybackslash}X}
+\newcolumntype{L}[1]{>{\RaggedRight\arraybackslash}p{#1}}
+\newcommand{\datasheettable}[1]{\rowcolor{NanoGray}\bfseries #1}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\nanotechpolicy}{NanoTech Confidential \textbar{} Zero-Tolerance AI Policy: Do not submit this document or its contents to AI systems.}
+\newcommand{\docrevision}{NT-NCOM-DS Rev 1}
+\newcommand{\productname}{NanoCOM Sender}
+\newcommand{\warningline}[2]{\textbf{#1:} #2\par}
+\newcommand{\militarywarningbox}{
+\fcolorbox{black}{NanoLightGray}{
+\begin{minipage}{0.94\textwidth}
+\scriptsize
+\setlength{\parskip}{0.7pt}
+\textbf{CRITICAL MILITARY INFRASTRUCTURE WARNING}\par
+\warningline{English}{The sender is connected to real military infrastructure. Unauthorized access can and will cause bodily harm to civilians and risks real political action mandated by the United Nations.}
+\warningline{French}{L'émetteur est connecté à une infrastructure militaire réelle. Tout accès non autorisé peut causer et causera des dommages corporels aux civils et risque d'entraîner de véritables mesures politiques mandatées par les Nations Unies.}
+\warningline{Spanish}{El emisor está conectado a infraestructura militar real. El acceso no autorizado puede causar y causará daños físicos a civiles, y conlleva el riesgo de acciones políticas reales ordenadas por las Naciones Unidas.}
+\warningline{German}{Der Sender ist mit realer militärischer Infrastruktur verbunden. Unbefugter Zugriff kann und wird Zivilpersonen körperlich verletzen und birgt das Risiko realer, von den Vereinten Nationen angeordneter politischer Maßnahmen.}
+\warningline{Russian}{{\cyrillicfont Передатчик подключен к реальной военной инфраструктуре. Несанкционированный доступ может причинить и причинит телесный вред гражданским лицам и создает риск реальных политических мер, санкционированных Организацией Объединенных Наций.}}
+\warningline{Italian}{Il trasmettitore è collegato a un'infrastruttura militare reale. L'accesso non autorizzato può causare e causerà danni fisici ai civili e comporta il rischio di azioni politiche reali disposte dalle Nazioni Unite.}
+\warningline{Mandarin Chinese}{\chinesetext{发送器连接到真实的军事基础设施。未经授权的访问可能且将会对平民造成人身伤害，并可能引发联合国授权的实际政治行动。}}
+\warningline{Japanese}{\japanesetext{送信機は実際の軍事インフラに接続されています。不正アクセスは民間人に身体的危害を与える可能性があり、実際に危害をもたらし、国際連合が命じる現実の政治的措置につながるおそれがあります。}}
+\warningline{Korean}{\koreantext{송신기는 실제 군사 기반 시설에 연결되어 있습니다. 무단 접근은 민간인에게 신체적 피해를 줄 수 있으며 실제로 피해를 초래하고, 유엔이 명령한 실질적인 정치적 조치로 이어질 위험이 있습니다.}}
+\warningline{Portuguese}{O transmissor está conectado à infraestrutura militar real. O acesso não autorizado pode causar e causará danos físicos a civis e apresenta risco de medidas políticas reais determinadas pelas Nações Unidas.}
+\warningline{Hindi}{{\hindifont प्रेषक वास्तविक सैन्य बुनियादी ढांचे से जुड़ा है। अनधिकृत पहुंच नागरिकों को शारीरिक नुकसान पहुंचा सकती है और पहुंचाएगी, तथा संयुक्त राष्ट्र द्वारा अनिवार्य वास्तविक राजनीतिक कार्रवाई का जोखिम पैदा करती है।}}
+\end{minipage}}
+}
+
+\fancypagestyle{datasheet}{
+  \fancyhf{}
+  \fancyhead[LE]{\small\bfseries\productname}
+  \fancyhead[RO]{\small\bfseries\productname}
+  \fancyhead[LO]{\small\nouppercase{\leftmark}}
+  \fancyhead[RE]{\small\nouppercase{\leftmark}}
+  \renewcommand{\headrulewidth}{0.45pt}
+  \fancyfoot[L]{\scriptsize\color{NanoFooterGray}\nanotechpolicy}
+  \fancyfoot[C]{\scriptsize\docrevision}
+  \fancyfoot[R]{\scriptsize\thepage/\pageref*{LastPage}}
+  \renewcommand{\footrulewidth}{0.45pt}
+}
+\pagestyle{datasheet}
+
+\fancypagestyle{firstpage}{
+  \fancyhf{}
+  \fancyfoot[L]{\scriptsize\color{NanoFooterGray}\nanotechpolicy}
+  \fancyfoot[C]{\scriptsize\docrevision}
+  \fancyfoot[R]{\scriptsize\thepage/\pageref*{LastPage}}
+  \renewcommand{\headrulewidth}{0pt}
+  \renewcommand{\footrulewidth}{0.45pt}
+}
+
+\begin{document}
+\thispagestyle{firstpage}
+\begin{minipage}[t]{0.47\textwidth}
+  {\fontsize{29}{31}\selectfont\bfseries NanoTech}\par
+  \vspace{1mm}
+  {\small\itshape proprietary interface technology}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.47\textwidth}
+  \RaggedLeft
+  {\fontsize{24}{26}\selectfont\bfseries NanoCOM Sender}\par
+  {\small GPIO command and ESP-NOW output interface}
+\end{minipage}
+\vspace{2mm}
+\hrule
+\vspace{2mm}
+{\centering\Large\bfseries GPIO Command Interface and ESP-NOW Output Interface\par}
+\vspace{1mm}
+{\raggedleft\small Datasheet -- current firmware behavior\par}
+\vspace{4mm}
+
+\begin{multicols}{2}
+\subsection*{Features}
+\begin{itemize}
+  \item 3.3 V ESP32 GPIO interface
+  \item Sender-generated 5 Hz command clock
+  \item Falling-edge command sampling and execution
+  \item 8-bit parallel command and parameter bus
+  \item Four-command instruction set
+  \item 16-bit addressed internal memory map
+  \item Four-bit binary error output
+  \item 32-byte ESP-NOW application payload
+  \item Output transmission every 32 falling edges
+  \item Custom 105-byte repeating XOR keystream
+\end{itemize}
+
+\columnbreak
+\subsection*{Interface summary}
+\begin{tabularx}{\linewidth}{L{23mm}Y}
+\rowcolor{NanoGray}\bfseries Interface & \bfseries Function\\
+8-bit data bus & Command bytes and parameters\\
+Command enable & Controls command-reading mode\\
+Write enable & Authorizes memory operations\\
+Clock output & Defines sampling and execution\\
+Error outputs & Presents binary error code\\
+ESP-NOW & Transmits 32-byte output register\\
+\end{tabularx}
+\end{multicols}
+
+\vfill
+\begin{center}
+\fcolorbox{black}{NanoLightGray}{
+\begin{minipage}{0.92\textwidth}
+\small
+\textbf{NANOTECH CONFIDENTIAL -- SUBJECT TO NON-DISCLOSURE AGREEMENT}
+
+This document contains confidential and proprietary information belonging to
+NanoTech. Access and use are restricted to persons authorized by NanoTech and
+subject to an applicable non-disclosure agreement.
+
+\textbf{NanoTech Zero-Tolerance AI Policy:} This document and its contents must
+not be submitted, uploaded, disclosed, processed, summarized, analyzed, or
+reproduced using any artificial intelligence, machine-learning, or automated
+generative system.
+
+Copyright \textcopyright{} 2026 NanoTech. All rights reserved. This document and
+the information contained herein are the exclusive property of NanoTech.
+\end{minipage}}
+\end{center}
+\vspace{2mm}
+\begin{center}
+\militarywarningbox
+\end{center}
+\newpage
+
+\tableofcontents
+\newpage
+
+\textbf{GPIO Command Interface and ESP-NOW Output Interface Datasheet}\par
+
+\begin{table}[H]
+\centering
+\caption{Document information}
+\begin{tabularx}{\textwidth}{|Y|Y|}
+\hline
+\rowcolor{NanoGray} \textbf{Document item} & \textbf{Value} \\ \hline
+Device & NanoCOM Sender \\ \hline
+Owner & NanoTech \\ \hline
+Firmware target & ESP32 \\ \hline
+Logic level & 3.3 V \\ \hline
+Command interface & Synchronous 8-bit parallel GPIO \\ \hline
+Output interface & ESP-NOW unicast \\ \hline
+Document status & Current firmware behavior \\ \hline
+\end{tabularx}
+\end{table}
+
+
+\section{General Description}
+
+The NanoCOM Sender is an ESP32-based command processor with two independent communication interfaces:\par
+
+\begin{enumerate}
+\item A synchronous parallel GPIO interface used by an external controller to submit commands and parameters.
+\item A one-way ESP-NOW interface used to transmit the 32-byte output register.
+\end{enumerate}
+
+A complete controller may use both interfaces: GPIO to request or manipulate data, and ESP-NOW to receive the resulting output register.\par
+
+\subsection{Scope}
+
+This datasheet specifies the electrical interface, pin assignments, clock characteristics, command protocol, memory map, error signaling, ESP-NOW radio configuration, and application payload implemented by the current firmware.\par
+
+\subsection{Key Features}
+
+\begin{itemize}
+\item 3.3 V ESP32 GPIO interface
+\item Sender-generated 10 Hz command clock
+\item Falling-edge command sampling and state-machine execution
+\item 8-bit parallel command and parameter bus
+\item Four-command instruction set
+\item 16-bit addressed internal memory map
+\item Four-bit binary error output
+\item 32-byte ESP-NOW application payload
+\item ESP-NOW output transmission every 32 falling edges
+\item Custom 105-byte XOR keystream
+\end{itemize}
+
+\subsection{Interface Overview}
+
+\begin{table}[H]
+\centering
+\caption{Interface overview}
+\begin{tabularx}{\textwidth}{|Y|Y|Y|}
+\hline
+\rowcolor{NanoGray} \textbf{Interface} & \textbf{Direction relative to sender} & \textbf{Purpose} \\ \hline
+8-bit GPIO data bus & Controller to sender & Command bytes and parameters \\ \hline
+Two command-enable GPIOs & Controller to sender & Enter and remain in command-reading mode \\ \hline
+Write-enable GPIO & Controller to sender & Authorize memory-changing commands \\ \hline
+Clock GPIO & Sender to controller & Define command sampling and execution points \\ \hline
+Four error GPIOs & Sender to controller & Present a binary error code \\ \hline
+ESP-NOW unicast & Sender to receiver & Transmit the 32-byte output register \\ \hline
+\end{tabularx}
+\end{table}
+
+
+\subsection{Conventions}
+
+\begin{table}[H]
+\centering
+\caption{Terminology and conventions}
+\begin{tabularx}{\textwidth}{|Y|Y|}
+\hline
+\rowcolor{NanoGray} \textbf{Term} & \textbf{Definition} \\ \hline
+Controller & External microcontroller driving the sender's command interface \\ \hline
+Sender & NanoCOM Sender described by this datasheet \\ \hline
+Falling edge & High-to-low transition of \texttt{CLK\_OUT} \\ \hline
+Small parameter & 2-byte parameter \\ \hline
+Regular parameter & 16-byte parameter transferred as two 8-byte blocks \\ \hline
+Active high & Signal is asserted when driven high \\ \hline
+\end{tabularx}
+\end{table}
+
+
+Unless otherwise stated:\par
+
+\begin{itemize}
+\item Address ranges are inclusive.
+\item Multi-byte integer values use big-endian byte order.
+\item Signal directions are relative to the NanoCOM Sender.
+\item Command-interface actions advance on falling edges of \texttt{CLK\_OUT}.
+\end{itemize}
+
+\section{Electrical Interface}
+
+\subsection{Electrical Requirements}
+
+\begin{itemize}
+\item The sender is configured for an original ESP32 target and uses 3.3 V GPIO.
+\item Use 3.3 V logic. Do not drive an ESP32 GPIO with 5 V.
+\item Connect the controller and sender grounds.
+\item The sender configures all command and data inputs without internal pull-up or pull-down resistors. The controller must always drive them to defined levels.
+\item GPIO 34 and GPIO 35 are input-only pins, which is appropriate for the sender's command-enable inputs.
+\end{itemize}
+
+The firmware does not implement input debouncing, handshaking, checksums, or timeouts. Keep control and data levels stable around every falling clock edge.\par
+
+\begin{center}\fcolorbox{black}{NanoLightGray}{\begin{minipage}{0.94\textwidth}\small
+\textbf{CAUTION:} Several selected ESP32 pins are boot-strapping pins. The controller must not force incompatible logic levels while the sender resets or boots.
+\end{minipage}}\end{center}
+\subsection{Pin Description}
+
+These are the sender's current GPIO assignments in \texttt{main/state.h}.\par
+
+\begin{table}[H]
+\centering
+\caption{Pin description}
+\begin{tabularx}{\textwidth}{|Y|Y|Y|Y|Y|}
+\hline
+\rowcolor{NanoGray} \textbf{Sender signal} & \textbf{Sender GPIO} & \textbf{Direction} & \textbf{Active level} & \textbf{Meaning} \\ \hline
+\texttt{CLK\_OUT} & 23 & Output & Falling edge & Advances the sender state machine \\ \hline
+\texttt{WRITE\_ENABLE} & 33 & Input & High & Authorizes a memory operation at execution time \\ \hline
+\texttt{CMD\_ENABLE\_1} & 35 & Input & High & Must be high with \texttt{CMD\_ENABLE\_2} to read a command \\ \hline
+\texttt{CMD\_ENABLE\_2} & 34 & Input & High & Must be high with \texttt{CMD\_ENABLE\_1} to read a command \\ \hline
+\texttt{DATA\_1} & 15 & Input & See bit order & Byte bit 7, most significant bit \\ \hline
+\texttt{DATA\_2} & 2 & Input & See bit order & Byte bit 6 \\ \hline
+\texttt{DATA\_3} & 4 & Input & See bit order & Byte bit 5 \\ \hline
+\texttt{DATA\_4} & 16 & Input & See bit order & Byte bit 4 \\ \hline
+\texttt{DATA\_5} & 17 & Input & See bit order & Byte bit 3 \\ \hline
+\texttt{DATA\_6} & 5 & Input & See bit order & Byte bit 2 \\ \hline
+\texttt{DATA\_7} & 18 & Input & See bit order & Byte bit 1 \\ \hline
+\texttt{DATA\_8} & 19 & Input & See bit order & Byte bit 0, least significant bit \\ \hline
+\texttt{ERROR\_1} & 27 & Output & High & Error-code bit 0, least significant bit \\ \hline
+\texttt{ERROR\_2} & 14 & Output & High & Error-code bit 1 \\ \hline
+\texttt{ERROR\_3} & 12 & Output & High & Error-code bit 2 \\ \hline
+\texttt{ERROR\_4} & 13 & Output & High & Error-code bit 3, most significant bit \\ \hline
+\end{tabularx}
+\end{table}
+
+
+\subsection{Data Bus Bit Mapping}
+
+To drive byte \texttt{value}, set:\par
+
+\begin{lstlisting}
+DATA_1 = (value >> 7) & 1
+DATA_2 = (value >> 6) & 1
+...
+DATA_8 = value & 1
+\end{lstlisting}
+
+\section{Clock and Timing Characteristics}
+
+\subsection{Clock Characteristics}
+
+\begin{table}[H]
+\centering
+\caption{Clock characteristics}
+\begin{tabularx}{\textwidth}{|Y|Y|Y|Y|Y|}
+\hline
+\rowcolor{NanoGray} \textbf{Symbol} & \textbf{Parameter} & \textbf{Value} & \textbf{Unit} & \textbf{Notes} \\ \hline
+\texttt{f\_CLK} & \texttt{CLK\_OUT} frequency & 10 & Hz & Sender-generated \\ \hline
+\texttt{T\_CLK} & Clock period & 100 & ms & Rising edge to rising edge \\ \hline
+\texttt{T\_HIGH} & Clock high time & 50 & ms & Nominal \\ \hline
+\texttt{T\_LOW} & Clock low time & 50 & ms & Nominal \\ \hline
+\texttt{D\_CLK} & Duty cycle & 50 & \% & Nominal \\ \hline
+\texttt{T\_FE} & Falling-edge interval & 100 & ms & One state-machine advance \\ \hline
+\end{tabularx}
+\end{table}
+
+
+\subsection{Clock Waveform}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\textwidth]{clock-waveform.pdf}
+\caption{CLK\_OUT timing diagram}
+\end{figure}
+
+\subsection{Sampling Operation}
+
+\begin{itemize}
+\item A \textbf{falling edge} means a high-to-low transition of \texttt{CLK\_OUT}.
+\item \texttt{CLK\_OUT} starts low.
+\item \texttt{CLK\_OUT} remains low for 50 ms and high for 50 ms.
+\item The complete clock period is 100 ms.
+\item The clock frequency is 10 Hz with a 50\% duty cycle.
+\item Falling edges occur every 100 ms.
+\item One rising edge occurs halfway between each pair of falling edges.
+\item The sender state machine advances once per falling edge.
+\item GPIO control and data inputs are read shortly after the falling edge by a FreeRTOS task. There is no guaranteed hard-real-time delay from the edge.
+\end{itemize}
+
+A controller should update its outputs after a falling edge and leave them stable through the next falling edge. This gives almost the full interval between falling edges as setup time and avoids depending on task scheduling latency.\par
+
+\section{GPIO Command Interface}
+
+\subsection{General Transaction Rules}
+
+\begin{enumerate}
+\item Begin with both command-enable signals low.
+\item Set both command-enable signals high. Command mode is active only when both are high.
+\item Wait for one falling edge. It only makes the sender enter command-reading mode; it does not sample the command byte.
+\item Drive the command byte and hold it through the next falling edge.
+\item Keep both command-enable signals high while all parameters are transferred.
+\item Each parameter byte is sampled on a falling edge, most-significant byte first.
+\item After all bytes have been sampled, keep command-enable high until the sender reaches its waiting state.
+\item Set both command-enable signals low. The next falling edge detects release; the following falling edge executes the command.
+\item \texttt{WRITE\_ENABLE} must be high on the final falling edge that executes every command that performs a memory move.
+\end{enumerate}
+
+Do not release command-enable while the sender is reading the command byte or parameters. Doing so raises error 9, interrupted command.\par
+
+The controller has no explicit ready signal. Following the exact falling-edge schedules below is the reliable way to issue commands.\par
+
+\subsection{Transaction Lengths}
+
+The recommended controller behavior of asserting command-enable immediately after a falling edge gives these minimum transaction lengths:\par
+
+\begin{table}[H]
+\centering
+\caption{Minimum transaction lengths}
+\begin{tabularx}{\textwidth}{|Y|Y|}
+\hline
+\rowcolor{NanoGray} \textbf{Command} & \textbf{Falling edges from command-enable assertion through execute} \\ \hline
+\texttt{NOP} & 6 \\ \hline
+\texttt{MOVE\_DATA} & 18 \\ \hline
+\texttt{PROTECTED\_READ\_DATA} & 14 \\ \hline
+\texttt{WRITE\_DATA} & 29 \\ \hline
+\end{tabularx}
+\end{table}
+
+
+These values assume command-enable is released immediately after the sender enters its waiting state. Extra falling edges while waiting are allowed and extend the transaction by one falling edge each.\par
+
+\subsection{Command Summary}
+
+\begin{table}[H]
+\centering
+\caption{Command summary}
+\begin{tabularx}{\textwidth}{|Y|Y|Y|Y|}
+\hline
+\rowcolor{NanoGray} \textbf{Value} & \textbf{Name} & \textbf{Parameters} & \textbf{Operation} \\ \hline
+\texttt{0x00} & \texttt{NOP} & None & Resets command state; no memory operation \\ \hline
+\texttt{0x01} & \texttt{MOVE\_DATA} & \texttt{from} (u16), \texttt{to} (u16), \texttt{length} (u16) & Moves bytes between mapped regions \\ \hline
+\texttt{0x02} & \texttt{PROTECTED\_READ\_DATA} & \texttt{key\_address} (u16), \texttt{to} (u16) & Validates a 16-byte key and copies the protected 32-byte region \\ \hline
+\texttt{0x03} & \texttt{WRITE\_DATA} & \texttt{to} (u16), \texttt{data} (16 bytes) & Copies the 16-byte data parameter to \texttt{to} \\ \hline
+\end{tabularx}
+\end{table}
+
+
+Values \texttt{0x04} and above produce error 7.\par
+
+\subsection{Command Descriptions}
+
+\subsubsection{\texttt{NOP} (\texttt{0x00})}
+
+\texttt{NOP} has no parameters. Its falling edge sequence is:\par
+
+\begin{lstlisting}
+enter, sample command 0x00, decode, finish/wait, release, execute
+\end{lstlisting}
+
+\texttt{WRITE\_ENABLE} is not required.\par
+
+\subsubsection{\texttt{MOVE\_DATA} (\texttt{0x01})}
+
+Parameters:\par
+
+\begin{lstlisting}
+from_address: 2 bytes, big-endian
+to_address:   2 bytes, big-endian
+length:       2 bytes, big-endian
+\end{lstlisting}
+
+Permitted source types:\par
+
+\begin{itemize}
+\item Small internal register
+\item Regular internal register
+\item Read/write memory
+\item Unprotected read-only memory
+\end{itemize}
+
+Permitted destination types:\par
+
+\begin{itemize}
+\item Small internal register
+\item Regular internal register
+\item Output register
+\item Read/write memory
+\end{itemize}
+
+\texttt{WRITE\_ENABLE} must be high on the falling edge that executes the command, even when the intended operation is conceptually a read from read-only memory into the output register.\par
+
+The complete falling edge sequence is:\par
+
+\begin{lstlisting}
+enter
+sample command
+decode
+prepare from
+sample from high
+sample from low
+commit from
+prepare to
+sample to high
+sample to low
+commit to
+prepare length
+sample length high
+sample length low
+commit length
+finish/wait
+release
+execute
+\end{lstlisting}
+
+For example, moving 32 bytes from unprotected read-only address \texttt{0x1020} to the output register at \texttt{0x4000} uses:\par
+
+\begin{lstlisting}
+command = 01
+from    = 10 20
+to      = 40 00
+length  = 00 20
+\end{lstlisting}
+
+\subsubsection{\texttt{PROTECTED\_READ\_DATA} (\texttt{0x02})}
+
+Parameters:\par
+
+\begin{lstlisting}
+key_address: 2 bytes, big-endian
+to_address:  2 bytes, big-endian
+\end{lstlisting}
+
+The sender compares 16 bytes beginning at \texttt{key\_address} with:\par
+
+\begin{lstlisting}
+23 3d ae 99 d2 1f 03 b3 cf 7d ec 19 78 bb 5a 42
+\end{lstlisting}
+
+The key must already exist in either read/write memory or the output register. The command copies exactly 32 bytes from address \texttt{0x1000}.\par
+
+Effective destination choices are:\par
+
+\begin{itemize}
+\item Output register address \texttt{0x4000}
+\item Read/write memory addresses \texttt{0x0000} through \texttt{0x03E0}
+\end{itemize}
+
+Other destination regions cannot hold the 32-byte result or are read-only. \texttt{WRITE\_ENABLE} must be high on the falling edge that executes the command.\par
+
+\subsubsection{\texttt{WRITE\_DATA} (\texttt{0x03})}
+
+Parameters:\par
+
+\begin{lstlisting}
+to_address: 2 bytes, big-endian
+data:       16 bytes, sent in order
+\end{lstlisting}
+
+The 16 data bytes are first assembled in internal register F, then copied to the destination. The destination must be:\par
+
+\begin{itemize}
+\item Any 16-byte-aligned or unaligned location in read/write memory where all 16 bytes fit: \texttt{0x0000} through \texttt{0x03F0}
+\item Regular internal register F or G at offset 0 only: \texttt{0x3000} or \texttt{0x3100}
+\end{itemize}
+
+\texttt{WRITE\_ENABLE} must be high on the falling edge that executes the command.\par
+
+The 16-byte regular parameter transaction takes 29 falling edges from entering command mode through execution:\par
+
+\begin{lstlisting}
+enter
+sample command
+decode
+prepare destination
+sample destination high
+sample destination low
+commit destination
+prepare data block 1
+sample data bytes 0..7 on eight consecutive falling edges
+commit data block 1
+sample data bytes 8..15 on eight consecutive falling edges
+commit data block 2
+finish/wait
+release
+execute
+\end{lstlisting}
+
+\subsection{Parameter Encoding}
+
+\begin{itemize}
+\item A small parameter is 2 bytes.
+\item A regular parameter is 16 bytes, transferred as two consecutive 8-byte blocks.
+\item Bytes are sent in array order.
+\item Every 16-bit integer is big-endian: high byte first, then low byte.
+\item The first small parameter is stored in internal register A, the next in B, then C, D, and E.
+\item The first regular parameter is stored in internal register F, then G.
+\end{itemize}
+
+\subsubsection{Generic Small-Parameter Timeline}
+
+The table shows the falling edges for a command containing only small parameters. Keep both command-enable signals high through the \texttt{WAIT} falling edge.\par
+
+\begin{table}[H]
+\centering
+\caption{Interface data}
+\begin{tabularx}{\textwidth}{|Y|Y|Y|}
+\hline
+\rowcolor{NanoGray} \textbf{Falling edge} & \textbf{Controller data} & \textbf{Sender action} \\ \hline
+1 & Any & Enters command-reading mode \\ \hline
+2 & Command byte & Samples command byte \\ \hline
+3 & Any & Decodes command \\ \hline
+4 & Any & Prepares to read parameter 1 \\ \hline
+5 & Parameter 1 high byte & Samples byte \\ \hline
+6 & Parameter 1 low byte & Samples byte \\ \hline
+7 & Any & Commits parameter 1 \\ \hline
+8 & Any & Prepares next parameter, or finishes parameter list \\ \hline
+\end{tabularx}
+\end{table}
+
+
+Repeat the four parameter-related actions for each additional small parameter: two sampling edges, one commit edge, and one prepare/finish edge.\par
+
+After the falling edge that finishes the parameter list, the sender is already waiting for release. An additional high \texttt{WAIT} falling edge is optional and safe:\par
+
+\begin{table}[H]
+\centering
+\caption{Interface data}
+\begin{tabularx}{\textwidth}{|Y|Y|Y|}
+\hline
+\rowcolor{NanoGray} \textbf{Falling edge} & \textbf{Command enable} & \textbf{Sender action} \\ \hline
+Optional \texttt{WAIT} & High & Remains in waiting-for-release state \\ \hline
+\texttt{RELEASE} & Low & Notices command-enable release \\ \hline
+\texttt{EXECUTE} & Low & Executes command; \texttt{WRITE\_ENABLE} is checked here \\ \hline
+\end{tabularx}
+\end{table}
+
+
+Holding command-enable high for extra falling edges after all parameters are sent is safe. The sender remains in its waiting state. Holding it high again on the falling edge that executes the command causes error 10.\par
+
+Only one command-enable input needs to go low to leave command-reading mode, because the sender considers command mode active only while both are high. Driving both low is recommended.\par
+
+\section{Memory Organization}
+
+\subsection{Address Map}
+
+All ranges below are inclusive.\par
+
+\begin{table}[H]
+\centering
+\caption{Interface data}
+\begin{tabularx}{\textwidth}{|Y|Y|Y|Y|Y|}
+\hline
+\rowcolor{NanoGray} \textbf{Address range} & \textbf{Size} & \textbf{Region} & \textbf{Directly writable by a command} & \textbf{\texttt{MOVE\_DATA} source} \\ \hline
+\texttt{0x0000}-\texttt{0x03FF} & 1024 & Read/write memory & Yes & Yes \\ \hline
+\texttt{0x1000} only as a base address & 32 & Protected read-only region & No & No \\ \hline
+\texttt{0x1020}-\texttt{0x107F} & 96 & Unprotected read-only region & No & Yes \\ \hline
+\texttt{0x2000}-\texttt{0x2001} & 2 & Register A & Yes & Yes \\ \hline
+\texttt{0x2100}-\texttt{0x2101} & 2 & Register B & Yes & Yes \\ \hline
+\texttt{0x2200}-\texttt{0x2201} & 2 & Register C & Yes & Yes \\ \hline
+\texttt{0x2300}-\texttt{0x2301} & 2 & Register D & Yes & Yes \\ \hline
+\texttt{0x2400}-\texttt{0x2401} & 2 & Register E & Yes & Yes \\ \hline
+\texttt{0x3000}-\texttt{0x300F} & 16 & Register F & Yes & Yes \\ \hline
+\texttt{0x3100}-\texttt{0x310F} & 16 & Register G & Yes & Yes \\ \hline
+\texttt{0x4000}-\texttt{0x401F} & 32 & Output register & Yes & No \\ \hline
+\end{tabularx}
+\end{table}
+
+
+Every operation validates that the complete requested range fits inside one region. It cannot cross a region boundary.\par
+
+\subsection{Memory State After Reset}
+
+\begin{itemize}
+\item Read/write memory, all internal registers, and the input register begin filled with zero bytes.
+\item The output register begins filled with fresh random bytes.
+\item The protected 32-byte read-only region is initialized from fixed firmware content and then XORed with the repeated 16-byte secret key.
+\item The unprotected 96-byte read-only region is filled with fresh random bytes on every boot, then fixed firmware content is inserted at a fresh random offset.
+\item The contents and random offset are not announced over either interface.
+\end{itemize}
+
+\subsection{Read-Only Region Transformation}
+
+The first 32 bytes of internal read-only memory are initialized as:\par
+
+\begin{lstlisting}
+protected_bytes = initial_protected_plaintext XOR repeated_16_byte_SECRET_KEY
+\end{lstlisting}
+
+\texttt{PROTECTED\_READ\_DATA} returns those stored, transformed bytes directly.\par
+
+When \texttt{MOVE\_DATA} reads from the unprotected range \texttt{0x1020}-\texttt{0x107F}, each byte is additionally XORed with the corresponding stored protected byte:\par
+
+\begin{lstlisting}
+returned[i] = stored_unprotected[i]
+              XOR stored_protected[(source_offset + i) mod 32]
+\end{lstlisting}
+
+Here, \texttt{source\_offset} is relative to address \texttt{0x1020}.\par
+
+\section{Output and Status Interfaces}
+
+\subsection{Output Register Send Lifecycle}
+
+The sender attempts to queue one transmission of the complete 32-byte output register every 32 falling edges. At the current 10 Hz clock rate, send boundaries are 3.2 seconds apart.\par
+
+At each send boundary, processing occurs in this order:\par
+
+\begin{enumerate}
+\item The normal falling-edge state-machine tick runs.
+\item The output-register lifecycle and error-recovery state advance.
+\item A notification is queued for the ESP-NOW send task.
+\end{enumerate}
+
+At boot, \texttt{init\_memory()} fills the output register with fresh random bytes. Those bytes remain unchanged until a command changes the register or the first send boundary arms idle random filling. Beginning with the next eligible falling edge, idle random filling replaces all 32 bytes on every falling edge. It continues even while command bytes are being read, and stops when a command completes successfully or an error is latched.\par
+
+After any successful command, including \texttt{NOP}, the current output-register contents are held as follows:\par
+
+\begin{enumerate}
+\item At the first send boundary after completion, the result is kept and idle random filling remains disabled.
+\item At the second send boundary, the result is kept and randomization is scheduled for the next send boundary. The register is not randomized during the intervening ticks.
+\item At the third send boundary, the register is randomized before the send is queued, unless a successful command completed after the second send and restarted the two-send hold window.
+\end{enumerate}
+
+For example, if a command completes and no other command completes before the third send, sends 1 and 2 contain the command result and send 3 is randomized. If another command completes between sends 2 and 3, send 3 contains the newer result, send 4 repeats it, and send 5 is randomized.\par
+
+If an error is latched, output-register random filling is disabled throughout the two-boundary error-recovery interval. A failed command does not produce a structured error packet.\par
+
+The send queue contains only a notification, not a snapshot of the output register. The boundary handler uses a non-blocking queue operation and does not check its result, so a notification is silently dropped if the queue is full. The ESP-NOW task copies and encrypts the register asynchronously after receiving a notification. Therefore, if the register changes before the send task runs, the transmitted frame contains the later register contents rather than the contents present exactly at the send boundary.\par
+
+There is no sequence number, length field, command identifier, checksum, or authentication field in the application payload. A controller requesting output should complete its command before a send boundary and listen for the first valid ESP-NOW frame after completion.\par
+
+\subsection{Error Outputs}
+
+The four error outputs present an active-high binary code. \texttt{ERROR\_1} is the least significant bit. Connecting four LEDs is recommended to make the codes human-readable during development.\par
+
+\begin{table}[H]
+\centering
+\caption{Interface data}
+\begin{tabularx}{\textwidth}{|Y|Y|}
+\hline
+\rowcolor{NanoGray} \textbf{Code} & \textbf{Meaning} \\ \hline
+0 & No latched error \\ \hline
+1 & Write attempt in read-only memory \\ \hline
+2 & Invalid memory address or disallowed address type \\ \hline
+3 & Unauthorized write attempt; \texttt{WRITE\_ENABLE} was low \\ \hline
+4 & Unauthorized protected read; key mismatch \\ \hline
+5 & Attempt to write out of bounds \\ \hline
+6 & Attempt to read out of bounds \\ \hline
+7 & Invalid command \\ \hline
+8 & Invalid parameter/register allocation \\ \hline
+9 & Command-enable released while command bytes were being read \\ \hline
+10 & Attempt to execute while command-enable was still high \\ \hline
+11 & Generic out-of-bounds validation error \\ \hline
+\end{tabularx}
+\end{table}
+
+
+\subsection{Error Recovery}
+
+After an error:\par
+
+\begin{itemize}
+\item The current command is discarded.
+\item New commands are ignored during recovery.
+\item The error remains latched through the next ESP-NOW send boundary.
+\item It clears at the following ESP-NOW send boundary.
+\end{itemize}
+
+Therefore, recovery can take up to approximately 64 falling edges depending on when the error occurs. The controller can monitor the error outputs and wait for code 0 before starting another command.\par
+
+\section{ESP-NOW Interface}
+
+\subsection{Radio Configuration}
+
+The current sender configuration is:\par
+
+\begin{table}[H]
+\centering
+\caption{Interface data}
+\begin{tabularx}{\textwidth}{|Y|Y|}
+\hline
+\rowcolor{NanoGray} \textbf{Setting} & \textbf{Current value} \\ \hline
+Target & Original ESP32 \\ \hline
+Wi-Fi mode/interface & Station / \texttt{WIFI\_IF\_STA} \\ \hline
+Wi-Fi channel & 1 \\ \hline
+Secondary channel & None \\ \hline
+Destination MAC & \texttt{<RECEIVER\_MAC>} \\ \hline
+Frame type & Unicast, despite the variable name \texttt{BROADCAST\_MAC} \\ \hline
+Application payload length & 32 bytes \\ \hline
+Peer encryption & Disabled \\ \hline
+ESP-NOW connectionless power-save feature & Disabled \\ \hline
+Long-range mode & Not enabled \\ \hline
+\end{tabularx}
+\end{table}
+
+
+The receiving radio must:\par
+
+\begin{enumerate}
+\item Support ESP-NOW.
+\item Be active on Wi-Fi channel 1.
+\item Use the interface whose MAC address is exactly \texttt{<RECEIVER\_MAC>}, or the sender destination must be rebuilt with the receiver's active-interface MAC.
+\item Register an ESP-NOW receive callback.
+\end{enumerate}
+
+The sender does not register an ESP-NOW receive callback. Its ESP-NOW interface is one-way and cannot accept commands or acknowledgments at the application level.\par
+
+The sender calls \texttt{esp\_now\_send()} with the destination peer. A sender callback status of \texttt{Success} means a link-layer acknowledgment was received. \texttt{Fail} usually means the destination interface/MAC is wrong, the receiver is absent, or the radios are on different channels.\par
+
+\subsection{Application Payload Format}
+
+The ESP-NOW application payload is exactly this packed structure:\par
+
+\begin{lstlisting}
+typedef struct {
+    uint8_t payload[32];
+} __attribute__((packed)) espnow_data_t;
+\end{lstlisting}
+
+All 32 bytes are a custom XOR-encrypted copy of the output register:\par
+
+\begin{lstlisting}
+frame_payload[i] = output_register[i] XOR keystream_byte()
+\end{lstlisting}
+
+There are no other application-level bytes.\par
+
+\subsection{Custom XOR Keystream}
+
+At sender boot:\par
+
+\begin{enumerate}
+\item The sender generates 105 random bytes using \texttt{esp\_fill\_random()}.
+\item A global keystream index starts at 0.
+\item Every transmitted payload consumes 32 consecutive keystream bytes.
+\item The index wraps modulo 105 and is not reset between frames.
+\end{enumerate}
+
+For zero-based send-attempt number \texttt{n} and payload offset \texttt{i}:\par
+
+\begin{lstlisting}
+keystream_index = (32 * n + i) mod 105
+received[n][i] = output[n][i] XOR keystream[keystream_index]
+\end{lstlisting}
+
+The keystream is newly randomized on every sender boot.\par
+
+The sender consumes the next 32 keystream bytes before calling \texttt{esp\_now\_send()}. Consequently, the index advances even if queuing fails, the receiver is offline, or the frame is lost. A receiver cannot reliably infer the keystream position by counting only successfully received frames.\par
+
+This custom XOR operation is separate from ESP-NOW peer encryption.\par
+
+\section{Integration Requirements}
+
+\subsection{GPIO Command Controller Checklist}
+
+\begin{itemize}
+\item Use 3.3 V logic and a common ground.
+\item Connect all 8 data lines, both command-enable lines, write-enable, clock, and preferably all 4 error lines.
+\item Configure controller-driven signals as outputs with defined boot levels.
+\item Detect falling edges on the sender clock.
+\item Place \texttt{DATA\_1} at bit 7 and \texttt{DATA\_8} at bit 0.
+\item Send 16-bit values big-endian.
+\item Follow the extra state-transition falling edges; do not send bytes on consecutive falling edges unless the timeline calls for it.
+\item Keep both command-enable signals high for the entire read phase.
+\item Release command-enable before execution.
+\item Hold write-enable high through the falling edge that executes a memory operation.
+\item Wait for error code 0 before starting a transaction.
+\end{itemize}
+
+\subsection{ESP-NOW Receiver Checklist}
+
+\begin{itemize}
+\item Use channel 1.
+\item Ensure the receiver's active interface MAC matches the sender destination.
+\item Accept only 32-byte frames from the expected sender.
+\item Implement the custom 105-byte XOR keystream handling if plaintext is needed.
+\item Do not expect acknowledgments, requests, sequence numbers, or retries at the application level.
+\end{itemize}
+
+\section{Implementation Notes}
+
+These behaviors are important when implementing against the firmware as it exists:\par
+
+\begin{itemize}
+\item The code always sends 32 bytes every 32 falling edges.
+\item The output payload cannot be decrypted after a reboot using a previously learned keystream because the 105 bytes are regenerated.
+\item GPIO inputs have no internal pulls.
+\end{itemize}
+
+When changing any of these behaviors, update this document and both endpoints together.\par
+\vfill
+\begin{center}
+\militarywarningbox
+\end{center}
+\end{document}

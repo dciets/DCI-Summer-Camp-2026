@@ -1,0 +1,41 @@
+# ---- Unity generated (regenerated on project open) ----
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+[Ll]ogs/
+[Uu]ser[Ss]ettings/
+[Mm]emoryCaptures/
+[Rr]ecordings/
+
+# Asset meta data should only be ignored when the corresponding asset is also ignored
+!/[Aa]ssets/**/*.meta
+
+# IL2CPP / Burst build leftovers ("DoNotShip" / "BackUpThisFolder" say it all)
+*_BackUpThisFolder_ButDontShipItWithYourGame/
+*_BurstDebugInformation_DoNotShip/
+*_ButDontShipItWithYourGame/
+
+# ---- Stray player build dumped into the project root ----
+/test_Data/
+/UnityPlayer.so
+/libdecor-*.so
+*.apk
+
+# ---- Editor / OS cruft ----
+.vs/
+.vscode/
+.utmp/
+.gradle/
+# Stray Android SDK cache dumped here when $HOME is unset (lands in ./?/.android/)
+[?]/.android/
+*.csproj.user
+*.pidb
+*.booproj
+*.svd
+*.userprefs
+.DS_Store
+
+# ---- Secrets (keep .env.example) ----
+.env

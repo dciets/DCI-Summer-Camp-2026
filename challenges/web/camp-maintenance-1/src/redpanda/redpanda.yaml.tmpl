@@ -1,0 +1,83 @@
+# Redpanda configuration template.
+# ${EXTERNAL_HOST} and ${KAFKA_PORT} are substituted by entrypoint.sh at startup.
+
+redpanda:
+  data_directory: /var/lib/redpanda/data
+  # Default threshold is ~5 GiB which is too high for small CTF VMs.
+  # 512 MiB is enough safety margin while allowing deploys on ~20 GB disks.
+  storage_min_free_bytes: 536870912
+
+  # ── Kafka listeners ──────────────────────────────────────────────────────
+  # INTERNAL: used by seed, acl, and dashboard containers on the Docker network.
+  #   authentication_method: none  → clients connect unauthenticated as ANONYMOUS.
+  #   ANONYMOUS is listed in superusers below → full access, no ACL checks.
+  # EXTERNAL: used by CTF players connecting from outside.
+  #   authentication_method: sasl  → SASL/SCRAM-SHA-256 required.
+  #   ACLs enforced for non-superusers (players use the 'player' account).
+  kafka_api:
+    - name: INTERNAL
+      address: 0.0.0.0
+      port: 9092
+      authentication_method: none
+    - name: EXTERNAL
+      address: 0.0.0.0
+      port: 19092
+      authentication_method: sasl
+
+  advertised_kafka_api:
+    - name: INTERNAL
+      address: redpanda
+      port: 9092
+    - name: EXTERNAL
+      address: ${EXTERNAL_HOST}
+      port: ${KAFKA_PORT}
+
+  # Enable ACL enforcement on authenticated listeners.
+  kafka_enable_authorization: true
+
+  # No-auth connections on the INTERNAL listener get principal type=user name=""
+  # (empty string) in Redpanda v24 — NOT the traditional Kafka "ANONYMOUS" name.
+  # 'internal' is a SCRAM user created at startup by entrypoint.sh; it is used
+  # by schema_registry_client which always negotiates SASL in Redpanda v24.
+  superusers:
+    - ANONYMOUS
+    - ""
+    - internal
+
+  # ── Cluster RPC ──────────────────────────────────────────────────────────
+  rpc_server:
+    address: 0.0.0.0
+    port: 33145
+
+  advertised_rpc_api:
+    address: redpanda
+    port: 33145
+
+  # ── Admin API (internal only — port 9644 is NOT exposed in compose.yaml) ─
+  admin:
+    - address: 0.0.0.0
+      port: 9644
+
+# ── Schema Registry ──────────────────────────────────────────────────────────
+# Listens on 8081 on the internal network only.
+# Players access it read-only via the Caddy proxy.
+schema_registry:
+  schema_registry_api:
+    - name: internal
+      address: 0.0.0.0
+      port: 8081
+      authentication_method: none
+
+# The Schema Registry's internal Kafka client (pandaproxy) always negotiates
+# SASL in Redpanda v24, even against no-auth listeners (causes illegal_sasl_state).
+# Point it at the EXTERNAL (SASL) listener and authenticate as the 'internal'
+# superuser, which is created by entrypoint.sh right after the Admin API is ready.
+# schema_registry_client retries on auth failure, so the brief window while
+# the user is being created is handled automatically.
+schema_registry_client:
+  brokers:
+    - address: 127.0.0.1
+      port: 19092
+  sasl_mechanism: SCRAM-SHA-256
+  scram_username: internal
+  scram_password: ${INTERNAL_PASSWORD}

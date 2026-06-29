@@ -1,0 +1,37 @@
+name: Campfire Logs (2/2)
+author: Drakota
+category: Blockchain
+
+type: dynamic
+
+extra:
+  initial: 500
+  decay: 20
+  minimum: 100
+
+connection_info: |-
+  Network: Ethereum Sepolia (chain ID 11155111)
+  Address: 0xCA3adEF035FD26DDC56d3DCD3323B1903C41d3C6
+
+description: |-
+  ## Description (français)
+
+  Je pense que les nanobots ont appris leur leçon, mais je suis pas sûr.
+  
+  ## Description (english)
+
+  I think the nanobots have learned their lesson or have they?
+
+flags:
+  - DCI{c4mp-r4d10-m4lfunc710n-d6c6ee}
+
+tags:
+  - Drakota
+  - blockchain
+  - ethereum
+  - scripting
+
+requirements:
+  - Règles
+  - "Mais que se passe-t-il ici ???"
+  - Campfire Logs (1/2)

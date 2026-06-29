@@ -1,0 +1,41 @@
+name: EXIF Warfare
+author: RobinTheHood
+category: PWN
+
+type: dynamic
+
+extra: 
+  initial: 500
+  decay: 20
+  minimum: 100
+  deployment_info:
+    individual_instance: true
+    can_be_reset: true
+    services:
+      - type: tcp
+        port: 8000
+
+description: |-
+  ## Description (français)
+
+  Une nouvelle extension expérimentale de traitement multimédia a été déployée sur l'infrastructure du Camp d'été.
+  Votre mission est simple : interagir avec le service, analyser son comportement et découvrir ce qui se cache derrière.
+
+  ## Description (english)
+
+  A new experimental media-processing extension has been deployed for the Summer Camp infrastructure.
+  Your mission is simple: interact with the service, analyze its behavior, and uncover what lies beneath the surface.
+
+flags:
+- DCI{5umm3r-c4mp-0f-h34p-d35p41r}
+
+tags:
+- RobinTheHood
+- pwn
+
+files:
+ - "./public/chall.tar.gz"
+
+requirements:
+- Règles
+- "Mais que se passe-t-il ici ???"

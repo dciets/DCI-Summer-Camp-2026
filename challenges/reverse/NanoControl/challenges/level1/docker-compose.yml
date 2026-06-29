@@ -1,0 +1,47 @@
+name: nanocontrol
+
+networks:
+  net_m2_m3:
+    driver: bridge
+    internal: true
+
+services:
+
+  # ── Machine 1 ──────────────────────────────────────────────
+  credential_access_server:
+    build: ../../src/credential_access_server
+    ports:
+      - "8080:8080"
+    restart: unless-stopped
+    environment:
+      - HOST=0.0.0.0
+      - PORT=8080
+      - FLAG=DCI{FAKE_FLAG}
+      - SUPERUSER_TOKEN=DCI{FAKE_TOKEN}
+
+  # ── Machine 2 ──────────────────────────────────────────────
+  credential_access_client:
+    build: ../../src/credential_access_client
+    ports:
+      - "8081:8080"
+    networks:
+      - default
+      - net_m2_m3
+    restart: unless-stopped
+    environment:
+      - SERVER_IP=private_credential_access_server
+      - SERVER_PORT=8080
+
+  # ── Machine 3 ──────────────────────────────────────────────
+  private_credential_access_server:
+    build: ../../src/credential_access_server
+    expose:
+      - "8080"
+    networks:
+      - net_m2_m3
+    restart: unless-stopped
+    environment:
+      - HOST=0.0.0.0
+      - PORT=8080
+      - FLAG=DCI{1-5ab6aaa2-23dd-4f46-a243-1d3914ff26b5}
+      - SUPERUSER_TOKEN=DCI{3-3e7fdbd7-27d8-4eb2-9b61-7b25cef86853}

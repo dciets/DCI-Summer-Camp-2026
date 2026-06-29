@@ -1,0 +1,1 @@
+DOCKER_BUILDKIT=1 docker build -f Dockerfile.Debug --target export --output type=local,dest=. .

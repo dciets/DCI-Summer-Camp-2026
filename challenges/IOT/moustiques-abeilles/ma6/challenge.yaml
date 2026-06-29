@@ -1,0 +1,56 @@
+name: "Moustiques et abeilles - Protocole Arcturus"
+author: "Youllou"
+category: IoT
+
+description: |-
+  ## Description (français)
+  Vous avez tout retrouvé. Les fragments sont entre vos mains.
+
+  Claude Gérard-Prince Tremblay avait tout prévu. Avant de disparaître,
+  il avait mis en place un système de validation finale — un dernier verrou
+  qui, une fois ouvert, active le Protocole Arcturus et stoppe les nanobots.
+
+  Le service attend les 4 fragments dans le bon ordre. Vous les avez tous.
+
+
+  > *"La seule façon d'arrêter ce qui vient."*
+
+  ## Description (english)
+  You've found everything. The fragments are in your hands.
+
+  Claude Gérard-Prince Tremblay had planned everything. Before disappearing,
+  he set up a final validation system — a last lock that, once opened, activates
+  the Arcturus Protocol and stops the nanobots.
+
+  The service expects the 4 fragments in the right order. You have them all.
+
+
+  > *"The only way to stop what's coming."*
+
+type: dynamic
+
+extra: 
+  initial: 500
+  decay: 20
+  minimum: 100
+  deployment_info:
+    individual_instance: false
+    can_be_reset: false
+    services:
+      - type: tcp
+        port: 4273
+        label: Protocole Arcturus
+
+flags:
+  - type: static
+    content: "DCI{4rcturus_4ct1v4t3d_n4n0b0ts_st0pp3d-YF4VzKoN}"
+    data: case_insensitive
+
+requirements:
+  - Règles
+  - "Mais que se passe-t-il ici ???"
+  - "Moustiques et abeilles - Dashboard de contrôle"
+tags:
+  - Youllou
+  - iot
+  - final

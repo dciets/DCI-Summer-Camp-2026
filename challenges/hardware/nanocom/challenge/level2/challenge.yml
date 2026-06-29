@@ -1,0 +1,33 @@
+﻿name: NanoCOM (2/2)
+author: Atlantis11656
+category: Hardware
+
+type: dynamic
+
+extra: 
+  initial: 500
+  decay: 20
+  minimum: 100
+
+
+description: |-
+  ## Description (français)
+  
+  Excellent travail! Nous avons pu réveler le contenu de la mémoire protégée de la station de controle. Ça devrait être trivial d'extraire le reste des données de la station.
+
+  ## Description (english)
+
+  Great work! We were able to reveal the content of the protected memory of the control station. It should be trivial to extract the rest of the data from the station.
+
+
+flags:
+- DCI{9b53da43-6f2d-4fe4-81a8-b2}
+
+requirements:
+- Règles
+- "Mais que se passe-t-il ici ???"
+- NanoCOM (1/2)
+
+tags:
+- Atlantis11656
+- hardware

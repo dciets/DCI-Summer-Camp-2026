@@ -1,0 +1,39 @@
+name: Cluster Gate
+author: Drakota
+category: Blockchain
+
+
+type: dynamic
+
+extra:
+  initial: 500
+  decay: 20
+  minimum: 100
+
+connection_info: |-
+  Network: Ethereum Sepolia (chain ID 11155111)
+  Address: 0x02789Aa00eBC7F123021eDB95ae2C48ac3Fa634e
+
+description: |-
+  ## Description (français)
+
+  Okay, maintenant que nous savons où les nanobots opèrent, nous devons trouver un moyen d'entrer.
+
+  ## Description (english)
+
+  Okay, now that we know where the nanobots are operating from, we need to find a way to get in.
+
+flags:
+  - DCI{kn0ck-kn0ck-nb-d825dd}
+
+tags:
+  - Drakota
+  - blockchain
+  - ethereum
+  - reverse
+  - bytecode
+
+requirements:
+  - Règles
+  - "Mais que se passe-t-il ici ???"
+  - Public Secret

@@ -1,0 +1,14 @@
+services:
+  hivemq:
+    image: hivemq/hivemq-ce:latest
+    container_name: chall02-hivemq
+    ports:
+      - "8884:1883"
+    restart: unless-stopped
+
+  publisher:
+    build: ./publisher
+    container_name: chall02-publisher
+    depends_on:
+      - hivemq
+    restart: unless-stopped

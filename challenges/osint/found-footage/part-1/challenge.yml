@@ -1,0 +1,46 @@
+name: Found Footage - No Correlation? (1/3)
+author: skippayy
+category: OSINT
+
+type: dynamic
+
+extra: 
+  initial: 500
+  decay: 20
+  minimum: 100
+
+description: |-
+  ## Description (français)
+
+  Nous avons trouvé un nanobot endommagé qui contenait des données intéressantes près du camp. Nous avons pu récupérer 3 images avec une courte description. Ces images semblent n'avoir aucune connection... Peut-etre que tu pourrais en trouver une? <br>
+  Voici la description: <br>
+  1. Town <br>
+  2. Software Company <br>
+  3. ____ Island <br>
+
+  ## Description (english)
+
+  We found a nanobot near the camp with interesting data on it. We managed to recover three images with a short description. These images don't seem to be related in any way... Maybe you could figure out what they have in common? <br>
+  Here is the description: <br>
+  1. Town <br>
+  2. Software Company <br>
+  3. ____ Island <br>
+
+flags:
+- DCI{0n3n4n0bo+t0ru13t43m411-84c8696b53b92b66}  
+
+tags:
+- skippayy
+- osint
+
+files:
+- files/1.png
+- files/2.png
+- files/3.png
+
+hints:
+- The three words are not the flag. / Les trois mots ne sont pas le flag.
+
+requirements:
+- Règles
+- "Mais que se passe-t-il ici ???"

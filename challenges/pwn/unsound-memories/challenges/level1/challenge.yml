@@ -1,0 +1,57 @@
+name: Unsound Memories
+author: Vianpyro
+category: PWN
+
+description: |
+  ## Description (français)
+  Les moniteurs ont retrouvé une copie de NanoLog sur un ancien ordinateur de Claude.
+
+  Les journaux semblent avoir été effacés peu avant sa disparition.
+
+  Selon plusieurs témoignages, Claude utilisait cet outil pour conserver ses observations sur les étranges phénomènes observés autour du lac Pas Beaucoup d'Eau.
+
+  Si Claude a réellement découvert un moyen d'arrêter les nanobots, il est possible qu'une trace subsiste encore quelque part dans le programme.
+
+  ## Description (english)
+  The camp counselors recovered a copy of NanoLog from one of Claude's old computers.
+  
+  The logs appear to have been erased shortly before the disappearance.
+  
+  According to several accounts, Claude used this tool to record observations related to the strange phenomena reported around Lake Not Much Water.
+
+  If a way to stop the nanobots was ever discovered, traces of that discovery may still remain somewhere within the program.
+
+  Format: `DCI{...}`
+
+
+type: dynamic
+extra:
+  initial: 500
+  decay: 20
+  minimum: 100
+  deployment_info:
+    individual_instance: true
+    can_be_reset: true
+    services:
+      - type: tcp
+        port: 1337
+        label: NanoLog Service
+
+
+flags:
+  - {
+      type: "static",
+      content: "DCI{N4n0L0g_Adm1n_Byp4ss_b14b12bbcc2b}",
+      data: "case_sensitive"
+    }
+
+tags:
+  - Vianpyro
+  - pwn
+
+files:
+  - "unsound-memories.zip"
+
+requirements:
+- Règles
+- "Mais que se passe-t-il ici ???"

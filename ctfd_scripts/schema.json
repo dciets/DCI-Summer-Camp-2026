@@ -1,0 +1,506 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://json.schemastore.org/ctfd.json",
+  "$ref": "#/$defs/Config",
+  "$defs": {
+    "Accounts": {
+      "properties": {
+        "domain_whitelist": {
+          "type": "string"
+        },
+        "domain_blacklist": {
+          "type": "string"
+        },
+        "verify_emails": {
+          "type": "boolean"
+        },
+        "team_creation": {
+          "type": "boolean"
+        },
+        "team_size": {
+          "type": "integer"
+        },
+        "password_min_length": {
+          "type": "integer"
+        },
+        "num_teams": {
+          "type": "integer"
+        },
+        "num_users": {
+          "type": "integer"
+        },
+        "team_disbanding": {
+          "type": "string"
+        },
+        "incorrect_submissions_per_minute": {
+          "type": "integer"
+        },
+        "name_changes": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object"
+    },
+    "Admin": {
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/FromEnv"
+        },
+        "email": {
+          "$ref": "#/$defs/FromEnv"
+        },
+        "password": {
+          "$ref": "#/$defs/FromEnv"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "name",
+        "email",
+        "password"
+      ]
+    },
+    "Appearance": {
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "default_locale": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "name",
+        "description"
+      ]
+    },
+    "Challenges": {
+      "properties": {
+        "view_self_submissions": {
+          "type": "boolean"
+        },
+        "max_attempts_behavior": {
+          "type": "string",
+          "enum": [
+            "lockout",
+            "timeout"
+          ],
+          "default": "lockout"
+        },
+        "max_attempts_timeout": {
+          "type": "integer"
+        },
+        "hints_free_public_access": {
+          "type": "boolean"
+        },
+        "challenge_ratings": {
+          "type": "string",
+          "enum": [
+            "public",
+            "private",
+            "disabled"
+          ],
+          "default": "public"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "view_self_submissions",
+        "max_attempts_behavior",
+        "max_attempts_timeout",
+        "hints_free_public_access",
+        "challenge_ratings"
+      ]
+    },
+    "Config": {
+      "properties": {
+        "appearance": {
+          "$ref": "#/$defs/Appearance"
+        },
+        "theme": {
+          "$ref": "#/$defs/Theme"
+        },
+        "accounts": {
+          "$ref": "#/$defs/Accounts"
+        },
+        "challenges": {
+          "$ref": "#/$defs/Challenges"
+        },
+        "pages": {
+          "$ref": "#/$defs/Pages"
+        },
+        "major_league_cyber": {
+          "$ref": "#/$defs/MajorLeagueCyber"
+        },
+        "settings": {
+          "$ref": "#/$defs/Settings"
+        },
+        "security": {
+          "$ref": "#/$defs/Security"
+        },
+        "email": {
+          "$ref": "#/$defs/Email"
+        },
+        "time": {
+          "$ref": "#/$defs/Time"
+        },
+        "social": {
+          "$ref": "#/$defs/Social"
+        },
+        "legal": {
+          "$ref": "#/$defs/Legal"
+        },
+        "admin": {
+          "$ref": "#/$defs/Admin"
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "users",
+            "teams"
+          ],
+          "default": "users"
+        },
+        "uploads": {
+          "items": {
+            "$ref": "#/$defs/Upload"
+          },
+          "type": "array"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "appearance",
+        "admin"
+      ]
+    },
+    "Email": {
+      "properties": {
+        "registration": {
+          "$ref": "#/$defs/EmailContent"
+        },
+        "confirmation": {
+          "$ref": "#/$defs/EmailContent"
+        },
+        "new_account": {
+          "$ref": "#/$defs/EmailContent"
+        },
+        "password_reset": {
+          "$ref": "#/$defs/EmailContent"
+        },
+        "password_reset_confirmation": {
+          "$ref": "#/$defs/EmailContent"
+        },
+        "from": {
+          "type": "string"
+        },
+        "server": {
+          "type": "string"
+        },
+        "port": {
+          "type": "string"
+        },
+        "username": {
+          "type": "string"
+        },
+        "password": {
+          "type": "string"
+        },
+        "tls_ssl": {
+          "type": "boolean"
+        },
+        "starttls": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "registration",
+        "confirmation",
+        "new_account",
+        "password_reset",
+        "password_reset_confirmation"
+      ]
+    },
+    "EmailContent": {
+      "properties": {
+        "subject": {
+          "type": "string"
+        },
+        "body": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object"
+    },
+    "ExternalReference": {
+      "properties": {
+        "url": {
+          "type": "string"
+        },
+        "content": {
+          "$ref": "#/$defs/File"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object"
+    },
+    "File": {
+      "oneOf": [
+        {
+          "properties": {
+            "from_file": {
+              "type": "string",
+              "description": "The file to import content from"
+            }
+          },
+          "type": "object"
+        },
+        {
+          "type": "string"
+        }
+      ]
+    },
+    "FromEnv": {
+      "oneOf": [
+        {
+          "properties": {
+            "from_env": {
+              "type": "string",
+              "description": "The environment variable to look at"
+            }
+          },
+          "type": "object"
+        },
+        {
+          "type": "string"
+        }
+      ]
+    },
+    "Legal": {
+      "properties": {
+        "tos": {
+          "$ref": "#/$defs/ExternalReference"
+        },
+        "privacy_policy": {
+          "$ref": "#/$defs/ExternalReference"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "tos",
+        "privacy_policy"
+      ]
+    },
+    "MajorLeagueCyber": {
+      "properties": {
+        "client_id": {
+          "type": "string"
+        },
+        "client_secret": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object"
+    },
+    "Page": {
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "route": {
+          "type": "string"
+        },
+        "format": {
+          "type": "string",
+          "enum": [
+            "markdown",
+            "html"
+          ],
+          "default": "markdown"
+        },
+        "content": {
+          "$ref": "#/$defs/File"
+        },
+        "draft": {
+          "type": "boolean",
+          "default": false
+        },
+        "hidden": {
+          "type": "boolean",
+          "default": false
+        },
+        "auth_required": {
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "title",
+        "route",
+        "content"
+      ]
+    },
+    "Pages": {
+      "properties": {
+        "robots_txt": {
+          "$ref": "#/$defs/File"
+        },
+        "additional": {
+          "items": {
+            "$ref": "#/$defs/Page"
+          },
+          "type": "array"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object"
+    },
+    "Security": {
+      "properties": {
+        "html_sanitization": {
+          "type": "boolean"
+        },
+        "registration_code": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object"
+    },
+    "Settings": {
+      "properties": {
+        "challenge_visibility": {
+          "type": "string",
+          "enum": [
+            "public",
+            "private",
+            "admins"
+          ],
+          "default": "private"
+        },
+        "account_visibility": {
+          "type": "string",
+          "enum": [
+            "public",
+            "private",
+            "admins"
+          ],
+          "default": "public"
+        },
+        "score_visibility": {
+          "type": "string",
+          "enum": [
+            "public",
+            "private",
+            "admins"
+          ],
+          "default": "public"
+        },
+        "registration_visibility": {
+          "type": "string",
+          "enum": [
+            "public",
+            "private",
+            "admins"
+          ],
+          "default": "public"
+        },
+        "paused": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object"
+    },
+    "Social": {
+      "properties": {
+        "shares": {
+          "type": "boolean"
+        },
+        "template": {
+          "$ref": "#/$defs/File"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object"
+    },
+    "Theme": {
+      "properties": {
+        "logo": {
+          "$ref": "#/$defs/File"
+        },
+        "small_icon": {
+          "$ref": "#/$defs/File"
+        },
+        "name": {
+          "type": "string",
+          "default": "core"
+        },
+        "color": {
+          "type": "string"
+        },
+        "header": {
+          "$ref": "#/$defs/File"
+        },
+        "footer": {
+          "$ref": "#/$defs/File"
+        },
+        "settings": {
+          "$ref": "#/$defs/File"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object"
+    },
+    "Time": {
+      "properties": {
+        "start": {
+          "type": "string"
+        },
+        "end": {
+          "type": "string"
+        },
+        "freeze": {
+          "type": "string"
+        },
+        "view_after": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object"
+    },
+    "Upload": {
+      "properties": {
+        "file": {
+          "$ref": "#/$defs/File"
+        },
+        "location": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "file",
+        "location"
+      ]
+    }
+  }
+}

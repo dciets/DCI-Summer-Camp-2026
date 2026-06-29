@@ -1,0 +1,41 @@
+﻿name: NanoControl - NanoControl (2/7) 
+author: Atlantis11656
+category: PWN
+
+type: dynamic
+
+extra: 
+  initial: 500
+  decay: 20
+  minimum: 100
+  deployment_info:
+    individual_instance: true
+    can_be_reset: true
+    services:
+      - type : tcp
+        port: 8082
+
+description: |-
+  ## Description (français)
+
+  Excellent travail! Nous avons maintenant un accès à NanoControl. En fouillant dans le bazar de Claude, nous avons trouvé une clé USB qui contient le code source du client de NanoControl. Il semble etre bourré de bugs et vulnérabilitées potentielles. Pense-tu pouvoir extraire plus d'informations à partir de ce code source?
+
+  ## Description (english)
+
+  Excellent work! We now have access to NanoControl. While digging through Claude's mess, we found a USB key that contains the source code of the NanoControl client. It seems to be full of bugs and potential vulnerabilities. Do you think you can extract more information from this source code?
+
+flags:
+- DCI{2-af2b88d6-f56c-49f4-a707-1daf49ca83a1}
+
+tags:
+- Atlantis11656
+- pwn
+
+files:
+- application_client.c
+- run_client.sh
+- Dockerfile
+requirements:
+- Règles
+- "Mais que se passe-t-il ici ???"
+- "NanoControl - Credentials (1/7)"

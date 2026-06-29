@@ -1,0 +1,35 @@
+name: You only have one shot
+author: Monchou
+category: Misc
+
+
+max_attempts: 1
+type: dynamic
+
+extra: 
+  initial: 500
+  decay: 20
+  minimum: 100
+
+files:
+  - you-only-have-one-shot-dropout.gif
+
+description: |-
+  # Description
+
+  ![You only have one shot](files/you-only-have-one-shot-dropout.gif)
+
+flags:
+  - {
+      type: "regex",
+      content: 'DCI\{(.*)\}',
+      data: "case_sensitive"
+  }
+
+tags:
+- Monchou
+- misc
+
+requirements:
+- Règles
+- "Mais que se passe-t-il ici ???"

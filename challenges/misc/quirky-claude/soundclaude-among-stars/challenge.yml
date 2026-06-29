@@ -1,0 +1,36 @@
+name: SoundClaude among stars
+author: mkuroni
+category: Misc
+
+type: dynamic
+
+extra: 
+  initial: 500
+  decay: 20
+  minimum: 100
+
+description: |-
+  ## Description (français)
+
+  On a une ville ... mais aucune autre piste pour le moment, mis à part cette composition terrible et une carte des étoiles. Peut-être que tu y trouveras quelque chose ?
+
+  ## Description (english)
+
+  We have a city ... but no other track at the moment. Except maybe for this horrible composition and a star map. Maybe you'll find something ?
+
+flags:
+- DCI{alwaysfriendoftheworld-perceivingbeneaththe*-be348d8865dd}  
+
+tags:
+- mkuroni
+- misc
+
+files:
+- ./trackstar.zip
+
+attempts: 5
+
+requirements:
+- Règles
+- "Mais que se passe-t-il ici ???"
+- Socks Geopositioning

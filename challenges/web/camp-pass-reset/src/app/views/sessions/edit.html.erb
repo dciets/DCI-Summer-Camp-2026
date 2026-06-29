@@ -1,0 +1,16 @@
+<% content_for :title, "SoundCamp Session Maintenance" %>
+
+<main class="hero-layout hero-layout--compact">
+  <section class="hero-card hero-card--secondary">
+    <p class="eyebrow">Maintenance</p>
+    <h1>Restart this recovery session</h1>
+    <p class="lead">This page is intended for administrative troubleshooting and testing.</p>
+
+    <%= render "form", session: @session %>
+
+    <div class="inline-links">
+      <%= link_to "Open current verification", @session, class: "text-link" %>
+      <%= link_to "Return to home", root_path, class: "text-link" %>
+    </div>
+  </section>
+</main>

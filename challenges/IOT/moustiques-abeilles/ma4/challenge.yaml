@@ -1,0 +1,61 @@
+name: Moustiques et abeilles - Le réseau des insectes
+author: Youllou
+category: IoT
+
+description: |-
+  ## Description (français)
+  Les moniteurs rapportent des insectes bizarres autour du camp depuis la
+  disparition de Claude Gérard-Prince Tremblay. Certains jurent les avoir
+  vus se déplacer en formation.
+
+  Une capture réseau a été effectuée sur le broker MQTT du camp pendant
+  la nuit du 9 juillet. La majorité du trafic est normal — des pings de
+  cafetière, des capteurs de clôture, des logs de portes.
+
+  Mais quelque chose d'autre circule sur le réseau.
+
+  **Fichier :** `insectes.pcap`
+
+  > *"Ils forment des patterns que j'ai jamais programmés."*
+
+  ## Description (english)
+  Monitors report strange insects around the camp since Claude Gérard-Prince
+  Tremblay's disappearance. Some swear they've seen them moving in formation.
+
+  A network capture was taken on the camp's MQTT broker during the night of
+  July 9th. Most traffic is normal — coffee maker pings, fence sensors, door
+  logs.
+
+  But something else is circulating on the network.
+
+  **File:** `insectes.pcap`
+
+  > *"They form patterns I never programmed."*
+
+type: dynamic
+extra:
+  initial: 500
+  decay: 100
+  minimum: 20
+
+requirements:
+  - Règles
+  - "Mais que se passe-t-il ici ???"
+  - Moustiques et abeilles - Firmware de la clôture
+
+flags:
+  - type: static
+    content: "DCI{n4n0b0t_pr0t0c0l_r3vers3d-jC7AIE6k}"
+    data: case_insensitive
+
+hints:
+  - "64 != 77"
+  - "77 = 64 + 13"
+
+tags:
+  - Youllou
+  - pcap
+  - iot
+
+files:
+  - insectes.pcap

@@ -1,0 +1,146 @@
+- id: 2
+  prompt: What is my favorite country?
+  choices:
+  - Japan
+  - France
+  - Italy
+  - Brazil
+  - Spain
+  - United States
+  - Germany
+  - China
+  - Canada
+  - Australia
+
+- id: 1
+  prompt: What is my favorite color?
+  choices:
+  - Green
+  - Blue
+  - Red
+  - Orange
+  - Yellow
+  - Purple
+  - Pink
+  - Black
+  - White
+  - Teal
+
+- id: 3
+  prompt: What is my favorite number?
+  choices:
+  - 46252
+  - 20423
+  - 30358
+  - 45533
+  - 92690
+  - 82787
+  - 35947
+  - 65083
+  - 21221
+  - 62111
+
+- id: 4
+  prompt: What is the month of my birthday?
+  choices:
+  - January
+  - February
+  - March
+  - April
+  - May
+  - June
+  - July
+  - August
+  - September
+  - October
+  - November
+  - December
+
+- id: 5
+  prompt: What is my favorite emoji?
+  choices:
+  - 😀
+  - 😂
+  - 😎
+  - 😍
+  - 🤔
+  - 😴
+  - 🥳
+  - 🤖
+  - 🔥
+  - 🎉
+
+- id: 6
+  prompt: What is my favorite animal?
+  choices:
+  - dog
+  - cat
+  - rabbit
+  - hamster
+  - turtle
+  - snake
+  - frog
+  - bird
+  - fish
+  - lion
+
+- id: 7
+  prompt: What is my Chinese zodiac sign?
+  choices:
+  - 鼠
+  - 牛
+  - 虎
+  - 兔
+  - 龙
+  - 蛇
+  - 马
+  - 羊
+  - 猴
+  - 鸡
+  - 狗
+  - 猪
+
+- id: 8
+  prompt: If I was a square which one would I be?
+  choices:
+  - ⬛
+  - ⬜
+  - ◼️
+  - ◻️
+  - ▪️
+  - ▫️
+  - 🟥
+  - 🟧
+  - 🟨
+  - 🟩
+  - 🟦
+  - 🟪
+  - 🟫
+
+- id: 9
+  prompt: What is my favorite fruit?
+  choices:
+  - a̸̝̦̕͝p̷̦͉͊p̸̞̋l̷̦̽e̴̜̐̕
+  - ̴̱̈́̈́ḅ̷̎̚a̴̢̘̅̔n̸̨̤̚a̵̙̔n̷̟͗̈́ä̷̺̳
+  - ̸̗͊̋ȯ̷͈̂ř̴͈͠a̵̺͇͛n̶͇̩̚g̸͓͒̆e̵̱͋
+  - ̵͚̃ͅm̴̮̞̈a̶̢͗͝n̴̬̔͝g̷̫̈́͝ő̶͎̠̅
+  - ̵̻̀s̸̬͝t̵̯͚̐̚ř̸̗̥ä̵̧̮w̵̞̗̿b̸̫̹̀̋e̷̗̦̒͝r̸͉̳͘r̷͇͆̿y̵͙͌͜
+  - ̸̳͚̀g̶͎̎͝r̶͈̘̃͝a̷̳͑̄p̴̪̀̾ẽ̵̳̋
+  - ̴̰̞̓̕ṕ̶̬̓i̴̪͇̽n̵͎̒e̵̤̜͐̀ă̷̘̻p̸̲̐̊p̸̥͆l̶͉͋͝e̵̯͝
+  - ̴̘͓̒͑ẅ̸̫́̀a̶̦͑͒t̷̖̂̽e̵̗͗̈́r̶̝̊m̴͈̓̈ë̷̲́l̵̼̻͂͘ó̷̭̹͐ǹ̴͚͉
+  - ̶̨̜́̀ṕ̴͇͙e̵͖͓͑́a̴͉͒c̸͖̚ͅḫ̵̎͝
+  - ̶̰̳̓k̸̗̈́i̵̱͛͝w̶̭̘͋́i̶͔͌
+
+- id: 10
+  prompt: Take a guess?
+  choices:
+  - "FBEA%D!?@"
+  - "?BD%A!EF@"
+  - "!DF%B@EA?"
+  - "EDFA%@B!?"
+  - "%EF@?BAD!"
+  - "?!FABE@D%"
+  - "F?E!BDA%@"
+  - "F%@EAB!D?"
+  - "@F?%BDE!A"
+  - "F@E%A?BD!"

@@ -1,0 +1,35 @@
+name: Campfire Logs (1/2)
+author: Drakota
+category: Blockchain
+
+type: dynamic
+
+extra:
+  initial: 500
+  decay: 20
+  minimum: 100
+
+connection_info: |-
+  Network: Ethereum Sepolia (chain ID 11155111)
+  Address: 0xD187b2B9D9Cb7936c0da08F3Cc8087986c344c4b
+
+description: |-
+  ## Description (français)
+
+  Les nanobots semblent utiliser un canal latéral pour communiquer entre eux, peut-être qu'il y a des informations importantes dans les logs?
+
+  ## Description (english)
+
+  The nanobots seem to be using a side channel to communicate with each other, maybe there are important information in the logs?
+
+flags:
+  - DCI{0p3n-4irw4v3s-5d5edb}
+
+tags:
+  - Drakota
+  - blockchain
+  - ethereum
+
+requirements:
+- Règles
+- "Mais que se passe-t-il ici ???"

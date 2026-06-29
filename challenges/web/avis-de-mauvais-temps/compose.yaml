@@ -1,0 +1,5 @@
+services:
+  avis-de-mauvais-temps:
+    build: .
+    ports:
+      - "8080:8080"

@@ -1,0 +1,32 @@
+﻿name: NanoControl - Control Server (5/7) 
+author: Atlantis11656
+category: Web
+
+type: dynamic
+
+extra: 
+  initial: 500
+  decay: 20
+  minimum: 100
+
+description: |-
+  ## Description (français)
+
+  Wow, très fort! Je savais qu'il y avait plus à trouver dans cette infrastructure. Il semble que le serveur d'application devait communiquer avec le serveur de controle, mais Claude à laissé cette partie inachevée. Je suspecte que les 2 machines sont dans le même réseau. C'est la dernière pièce du puzzle, je sens qu'après ça, nous  allons avoir l'accès complet à l'infrastructure de controle des nanobots et nous allons pouvoir restaurer l'ordre au camp!
+  
+  ## Description (english)
+
+  Wow, very impressive! I knew there was more to find in this infrastructure. It seems that the application server was supposed to communicate with the control server, but Claude left this part unfinished. I suspect that the 2 machines are in the same network. This is the last piece of the puzzle, I feel like after this, we will have full access to the nanobot control infrastructure and we will be able to restore order to the camp!
+
+flags:
+- DCI{5-9642e544-adce-49dc-92f5-f0194f854a30}
+
+tags:
+- Atlantis11656
+- web
+
+requirements:
+- Règles
+- "Mais que se passe-t-il ici ???"
+- "NanoControl - Server (4/7)"
+- "NanoControl - Superuser (3/7)"

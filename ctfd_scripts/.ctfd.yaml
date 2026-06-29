@@ -1,0 +1,27 @@
+﻿appearance:
+  name: 'DCI Summer Camp'
+  description: 'Le DCI Summer Camp est là!'
+
+
+accounts:
+  team_size: 4
+
+security:
+  registration_code: "BINGUS_BONGUS_BONGO"
+
+time:
+  start: "1781964000"
+  freeze: "1781996400"
+  end: "1782000000"
+
+challenges:
+  view_self_submissions: false
+  max_attempts_behavior: lockout
+  max_attempts_timeout: 0
+  hints_free_public_access: true
+  challenge_ratings: public
+mode: teams
+admin:
+  name: 'placeholder'
+  email: 'placeholder'
+  password: 'placeholder'

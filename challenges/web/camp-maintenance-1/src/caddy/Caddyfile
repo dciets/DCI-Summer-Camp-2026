@@ -1,0 +1,6 @@
+:18081 {
+	@write method POST PUT DELETE PATCH
+	respond @write `{"error_code":40301,"message":"read-only access"}` 403
+
+	reverse_proxy redpanda:8081
+}

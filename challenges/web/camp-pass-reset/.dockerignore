@@ -1,0 +1,20 @@
+# VCS and editor files
+.git
+.gitignore
+.vscode
+
+# Challenge extras not needed for runtime image
+solution
+
+# Rails local/runtime artifacts
+src/log
+src/tmp
+src/storage
+src/.ruby-lsp
+
+# Frontend/package caches (if ever present)
+src/node_modules
+
+# Local env and credentials overrides
+.env
+.env.*

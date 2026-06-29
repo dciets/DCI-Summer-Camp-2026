@@ -1,0 +1,9 @@
+<% content_for :title, "SoundCamp Verification" %>
+
+<main class="recovery-layout">
+	<% if notice.present? %>
+		<p class="notice-banner"><%= notice %></p>
+	<% end %>
+
+	<%= render @session %>
+</main>

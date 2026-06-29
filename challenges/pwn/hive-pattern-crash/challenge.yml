@@ -1,0 +1,42 @@
+name: Hive pattern
+author: RobinTheHood
+category: PWN
+
+type: dynamic
+
+
+extra: 
+  initial: 500
+  decay: 20
+  minimum: 100
+  deployment_info:
+    individual_instance: true
+    can_be_reset: true
+    services:
+      - type: tcp
+        port: 8888
+
+description: |-
+  ## Description (français)
+
+  Il se passe des choses étranges pendant les répétitions de l'orchestre du camp d'été.
+  Enquêtez sur le mystérieux système Hive Pattern et découvrez ce que les chefs d'orchestre tentent de dissimuler.
+
+  ## Description (english)
+
+  Something strange is happening during the Summer Camp orchestra rehearsals.
+  Investigate the mysterious Hive Pattern system and uncover what the conductors are trying to hide.
+
+flags:
+- DCI{h1v3-p4tt3rn-0rch3str4-f41l3d-succ3ssfully-7321983791}
+
+tags:
+- RobinTheHood
+- pwn
+
+files:
+ - "public/chall"
+
+requirements:
+- Règles
+- "Mais que se passe-t-il ici ???"

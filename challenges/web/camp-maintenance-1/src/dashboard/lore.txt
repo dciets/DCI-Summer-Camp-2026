@@ -1,0 +1,5 @@
+Le système IoT, c'est leur réseau. Pas le nôtre. Ils l'ont pris dès le début et on n'a rien vu parce que les lumières s'allumaient encore et que le filtre de la piscine tournait encore. Mais écoute entre les messages. Vraiment entre. L'orchestrateur leur parle là-dedans, en continu. J'ai trouvé comment ils vérifient les accès physiques. Tu vas devoir chercher un peu pour le voir. Essaie de copier la carte d'identité d'un des moniteurs, et ensuite tu vas devoir le reproduire.
+
+DCI{???WH47N3X758073507220???}
+
+- C. GPT

@@ -1,0 +1,31 @@
+name: Printer
+author: ali31415
+category: Misc
+
+type: dynamic
+
+extra: 
+  initial: 500
+  decay: 20
+  minimum: 100
+
+description: |-
+  ## Description (français)
+
+  Avez-vous vu l'imprimante? Il semble qu'on puisse interagir avec elle, ou iel?..
+
+  ## Description (english)
+
+  Have you seen the printer? It seems like we can interact with it, or them?..
+
+flags:
+- DCI{gu4rdr4ils?neverhe4rd0fthem_9H4rfL} 
+
+tags:
+- ali31415
+- misc
+- physical
+
+requirements:
+- Règles
+- "Mais que se passe-t-il ici ???"

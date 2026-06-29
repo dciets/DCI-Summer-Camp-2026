@@ -1,0 +1,28 @@
+name: "???(5/?)"
+author: "???"
+category: "???"
+
+type: dynamic
+
+extra: 
+  initial: 500
+  decay: 100
+  minimum: 20
+
+description: |-
+  ## Description (français)
+
+  L'imprimante a besoin d'aide
+
+  ## Description (english)
+
+  The printer needs help
+
+flags:
+- DCI{pR1nt3rS_4r3_C00L_buT_j4v4_1snt_68Fgb7}
+
+state: hidden
+
+requirements:
+- Règles
+- "Mais que se passe-t-il ici ???"

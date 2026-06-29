@@ -1,0 +1,32 @@
+﻿name: Informations cachées (2/2)
+author: Atlantis11656
+category: Misc
+
+type: dynamic
+
+extra:
+  initial: 500
+  decay: 20
+  minimum: 100
+
+
+description: |-
+  ## Description (français)
+
+  C'est un oiseau ? C'est un avion ? Non, c'est une cocarde !
+
+  ## Description (english)
+
+  Is it a bird? Is it a plane? No, it's a badge!
+
+flags:
+- DCI{2-f548f097-ade0-40ed-88d0-e6c3a0aa3a3}
+
+requirements:
+- Règles
+- "Mais que se passe-t-il ici ???"
+- Informations cachées (1/2)
+
+tags:
+- Atlantis11656
+- misc

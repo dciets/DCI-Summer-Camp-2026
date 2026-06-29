@@ -1,0 +1,12 @@
+**/*.auth.sh
+**/.venv
+**/node_modules
+ctfd_scripts/initial_launch.sh
+**/build
+**/sdkconfig
+**/.ctf
+**/scripts/cocardes/
+challenges/hardware/nanocom/all_senders/
+**/.vscode
+**/__pycache__
+**.exclude

@@ -1,0 +1,27 @@
+﻿name: Moniteurs (1/3)
+author: Vos moniteurs
+category: Misc
+
+type: dynamic
+
+extra:
+  initial: 500
+  decay: 20
+  minimum: 100
+
+
+description: |-
+  ## Description (français)
+
+  Trouve BingBong et demande lui son défi.
+
+  ## Description (english)
+
+  Find BingBong and ask him for his challenge.
+
+flags:
+- DCI{U_4R3_7H3_C0NN3CT_4_G0AT_85CE20B}
+
+requirements:
+- Règles
+- "Mais que se passe-t-il ici ???"

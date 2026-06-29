@@ -1,0 +1,35 @@
+name: "Avis de mauvais temps"
+author: Monchou
+category: Web
+
+type: dynamic
+
+extra:
+  initial: 500
+  decay: 20
+  minimum: 100
+  deployment_info:
+    individual_instance: true
+    can_be_reset: true
+    services:
+      - deployment_type : http
+        port: 8080
+
+description: |-
+  ## Description (français)
+
+  Catastrophe ! La météo capricieuse a forcé l'annulation de toutes les activités extérieures du camp. Pas de panique : les responsables ont publié en vitesse un nouvel horaire pour les activités intérieures de la journée. Va consulter le site officiel du camp pour découvrir ce qui t'attend.
+
+  ## Description (english)
+
+  Disaster! The unpredictable weather has forced the cancellation of every outdoor camp activity. No worries though: the organizers quickly published a new schedule for today's indoor activities. Head over to the official camp website to find out what's in store for you.
+flags:
+  - DCI{m3730c4pr1c13u53m4150nc0n71nu3_29caf019446e}
+
+tags:
+  - Monchou
+  - web
+
+requirements:
+- Règles
+- "Mais que se passe-t-il ici ???"

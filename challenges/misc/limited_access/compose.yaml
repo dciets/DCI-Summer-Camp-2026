@@ -1,0 +1,7 @@
+services:
+  telnetd:
+    build: .
+    ports:
+      # - "HOST:CONTAINER"
+      - "2379:79"
+      - "2323:2323"

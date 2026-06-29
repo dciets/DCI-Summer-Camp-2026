@@ -1,0 +1,44 @@
+name: "Network - Le panneau dans les bois (5/8)"
+author: GreatSymphonia
+category: Network
+
+type: dynamic
+
+extra:
+  initial: 500
+  decay: 20
+  minimum: 100
+
+description: |-
+  ## Description (français)
+  Au milieu de tout ce bruit réseau, une option se démarque — elle ne cache pas
+  de données encodées. Elle pointe vers quelque chose. Une adresse. Une destination.
+
+  Claude GPT avait installé un portail avant sa disparition. Les nanobots ont repris
+  le serveur, mais n'ont pas pensé à vérifier ce qu'il y avait déjà dedans.
+
+  Suis l'indication. Le réseau te dit où aller.
+
+  ## Description (english)
+  Amid all this network noise, one option stands out — it doesn't hide encoded data.
+  It points to something. An address. A destination.
+
+  Claude GPT had set up a portal before disappearing. The nanobots took over the
+  server, but never thought to check what was already inside.
+
+  Follow the sign. The network is guiding you.
+
+flags:
+- DCI{1c4u6h7y0un0w-aSvYG5xq}
+
+tags:
+- GreatSymphonia
+- network
+- dhcp
+- infra
+- web
+
+requirements:
+- Règles
+- "Mais que se passe-t-il ici ???"
+- "Network - L'arbre qui cache la forêt (2/8)"

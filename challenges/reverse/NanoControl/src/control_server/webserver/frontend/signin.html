@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>NanoControl Sign In</title>
+    <link rel="stylesheet" href="./index.css" />
+</head>
+
+<body>
+    <main class="shell login-shell">
+        <section class="login-panel panel" aria-labelledby="signin-title">
+            <div class="panel-head">
+                <div>
+                    <p class="eyebrow">NanoControl</p>
+                    <h1 id="signin-title">Authentication</h1>
+                </div>
+                <div class="global-state">
+                    <span class="pulse_red"></span>
+                    <strong class="locked">ACCESS LOCKED</strong>
+                </div>
+            </div>
+
+            <form class="login-form" id="signin-form">
+                <label for="superuser-token">
+                    <span>SUPERUSER TOKEN</span>
+                    <input
+                        id="superuser-token"
+                        name="superuser-token"
+                        type="password"
+                        autocomplete="current-password"
+                        spellcheck="false"
+                        required
+                    />
+                </label>
+
+                <button type="submit" id="signin-submit">Sign In</button>
+                <p class="login-status" id="signin-status" role="status" aria-live="polite"></p>
+            </form>
+        </section>
+    </main>
+
+    <script>
+        const form = document.querySelector("#signin-form");
+        const tokenInput = document.querySelector("#superuser-token");
+        const submitButton = document.querySelector("#signin-submit");
+        const statusEl = document.querySelector("#signin-status");
+
+        form.addEventListener("submit", async (event) => {
+            event.preventDefault();
+
+            const token = tokenInput.value.trim();
+            if (!token) {
+                statusEl.textContent = "Token required.";
+                statusEl.className = "login-status error";
+                return;
+            }
+
+            submitButton.disabled = true;
+            statusEl.textContent = "Authenticating...";
+            statusEl.className = "login-status";
+
+            try {
+                const response = await fetch("/api/sign_in", {
+                    method: "POST",
+                    headers: {
+                        Authorization: token,
+                    },
+                });
+
+                if (!response.ok) {
+                    const data = await response.json().catch(() => ({}));
+                    throw new Error(data.error || "Invalid token.");
+                }
+
+                statusEl.textContent = "Access granted.";
+                statusEl.className = "login-status success";
+                window.location.href = "/";
+            } catch (error) {
+                statusEl.textContent = error.message || "Authentication failed.";
+                statusEl.className = "login-status error";
+            } finally {
+                submitButton.disabled = false;
+            }
+        });
+    </script>
+</body>
+
+</html>

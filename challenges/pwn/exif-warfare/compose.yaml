@@ -1,0 +1,7 @@
+name: phpdocker
+
+services:
+  entry:
+    build: .
+    ports:
+      - 8000:8000

@@ -1,0 +1,51 @@
+name: "Network - Sous la canopée (4/8)"
+author: GreatSymphonia
+category: Network
+
+type: dynamic
+
+extra:
+  initial: 500
+  decay: 20
+  minimum: 100
+
+description: |-
+  ## Description (français)
+  Tu t'enfonces. Le réseau cache plus que tu ne le pensais.
+
+  Une autre option du DHCP attire ton attention — elle contient une liste de domaines,
+  mais pas dans un format lisible à l'œil nu. Claude GPT a utilisé un encodage standard
+  que peu de gens connaissent, tiré directement des entrailles du DNS.
+
+  Les nanobots ont scanné cette option et conclu qu'elle ne contenait rien d'utile.
+  Ils avaient tort.
+
+  > Le flag est intégré dans une valeur plus longue. Une fois trouvé, remplace les
+  > points qui l'entourent par des `{}` avant de soumettre. Le format attendu est `DCI{...}`.
+
+  ## Description (english)
+  You go deeper. The network hides more than you thought.
+
+  Another DHCP option catches your attention — it contains a list of domains, but
+  not in a human-readable format. Claude GPT used a standard encoding that few
+  people know about, pulled straight from the internals of DNS.
+
+  The nanobots scanned this option and concluded it contained nothing useful.
+  They were wrong.
+
+  > The flag is embedded within a longer value. Once found, replace the surrounding
+  > periods with `{}` before submitting. The expected format is `DCI{...}`.
+
+requirements:
+- Règles
+- "Mais que se passe-t-il ici ???"
+- "Network - L'arbre qui cache la forêt (2/8)"
+
+flags:
+- DCI{l00k1n6f0rm3-Bu1oBFL9}
+
+tags:
+- GreatSymphonia
+- network
+- dhcp
+- infra

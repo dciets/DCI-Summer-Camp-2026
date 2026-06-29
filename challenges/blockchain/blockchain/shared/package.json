@@ -1,0 +1,15 @@
+{
+  "name": "@dci-summercamp/blockchain-shared",
+  "private": true,
+  "scripts": {
+    "wallet:generate": "tsx scripts/generate-wallet.ts"
+  },
+  "dependencies": {
+    "ethers": "^6.13.5"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}

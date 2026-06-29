@@ -1,0 +1,29 @@
+﻿name: "???(1/?)"
+author: "???"
+category: "???"
+
+type: dynamic
+
+extra: 
+  initial: 500
+  decay: 20
+  minimum: 100
+
+description: |-
+  ## Description (français)
+
+  Le réseau crie à l'aide, les fils et câbles cachent des secrets...
+
+  ## Description (english)
+
+  The network is screaming for help, the wires and cables are hiding secrets...
+  
+
+flags:
+- DCI{???1m1nTh3W1r3s???}
+
+state: hidden
+
+requirements:
+- Règles
+- "Mais que se passe-t-il ici ???"

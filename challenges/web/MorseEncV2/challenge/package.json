@@ -1,0 +1,16 @@
+{
+  "name": "camp-signal",
+  "version": "0.6.7",
+  "description": "MorseEncV2 - Encodeur de Code Morse",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start"
+  },
+  "dependencies": {
+    "node": "^22.22.0",
+    "next": "15.0.0",
+    "react": "19.0.0",
+    "react-dom": "19.0.0"
+  }
+}

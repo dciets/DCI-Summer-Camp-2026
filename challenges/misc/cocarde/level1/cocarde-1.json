@@ -1,0 +1,8 @@
+{
+    "flag":"DCI{1-d80ccbeb-c013-41e5-a743-35cddffa5ab7}",
+    "mode":"cbc",
+    "type":"1/4",
+    "init_vec":"b1b12c96b243def27a5cf365dcb4fd96",
+    "key-part":"e27459cacfa4cb03",
+    "enc":"61ee72588aa96dbe19db7ce657b7b3ecb20b03d1d4f270b7de4d8d6f8ed5c1a94717bcaf25314f851e805c203d2ada21"
+}

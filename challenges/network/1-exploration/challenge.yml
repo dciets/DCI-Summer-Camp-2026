@@ -1,0 +1,40 @@
+﻿name: "Network - Exploration (1/8)"
+author: GreatSymphonia
+category: Network
+
+type: dynamic
+
+extra:
+  initial: 500
+  decay: 20
+  minimum: 100
+
+description: |-
+  ## Description (français)
+
+  Tu arrives et vient tout juste de te connecter à l'infrastructure de la base militaire.
+
+  Quelque chose te dit que tu gagnerais à explorer ce qui se trouve directement sur le réseau de la base, peut-être que les équipements mêmes auxquels tu est connecté ont un secret à révéler.
+
+  Jette un coup d'oeil au début de la plage réseau de la base (10.110.0.0-255).
+
+  ## Description (english)
+
+  You've just arrived and connected to the military base's infrastructure.
+
+  Something tells you there's value in exploring what's directly on the base network — perhaps the very equipment you're connected to has a secret to reveal.
+
+  Take a look at the beginning of the base's network range (10.110.0.0-255).
+
+flags:
+- DCI{1kn0wh0w7055h-lc3d26j6}
+
+tags:
+- GreatSymphonia
+- network
+- infra
+- exploration
+
+requirements:
+- Règles
+- "Mais que se passe-t-il ici ???"

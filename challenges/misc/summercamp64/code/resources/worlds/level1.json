@@ -1,0 +1,347 @@
+{
+    "header": {
+        "player_position": [
+            20,
+            192
+        ],
+        "bg": "bg_1"
+    },
+    "objects": [
+        {
+            "x": 0,
+            "y": 208,
+            "width": 32,
+            "height": 32,
+            "sprite": "dirt_1",
+            "quantity": 10,
+            "type": "GROUND"
+        },
+        {
+            "x": 100,
+            "y": 190,
+            "width": 32,
+            "height": 16,
+            "sprite": "platform_start_1",
+            "quantity": 1,
+            "type": "PLATFORM",
+            "properties": {
+                "platform_id": 1,
+                "is_moving": false
+            }
+        },
+        {
+            "x": 132,
+            "y": 190,
+            "width": 32,
+            "height": 16,
+            "sprite": "platform_middle_1",
+            "quantity": 3,
+            "type": "PLATFORM",
+            "properties": {
+                "platform_id": 1,
+                "is_moving": false
+            }
+        },
+        {
+            "x": 228,
+            "y": 190,
+            "width": 32,
+            "height": 16,
+            "sprite": "platform_end_1",
+            "quantity": 1,
+            "type": "PLATFORM",
+            "properties": {
+                "platform_id": 1,
+                "is_moving": false
+            }
+        },
+        {
+            "x": 50,
+            "y": 150,
+            "width": 32,
+            "height": 16,
+            "sprite": "platform_start_1",
+            "quantity": 1,
+            "type": "PLATFORM",
+            "properties": {
+                "platform_id": 2,
+                "is_moving": true,
+                "move_range": 100,
+                "move_speed": 2
+            }
+        },
+        {
+            "x": 82,
+            "y": 150,
+            "width": 32,
+            "height": 16,
+            "sprite": "platform_end_1",
+            "quantity": 1,
+            "type": "PLATFORM",
+            "properties": {
+                "platform_id": 2,
+                "is_moving": true,
+                "move_range": 100,
+                "move_speed": 2
+            }
+        },
+        {
+            "x": 0,
+            "y": 110,
+            "width": 32,
+            "height": 16,
+            "sprite": "platform_start_1",
+            "quantity": 1,
+            "type": "PLATFORM",
+            "properties": {
+                "platform_id": 3,
+                "is_moving": false
+            }
+        },
+        {
+            "x": 32,
+            "y": 110,
+            "width": 32,
+            "height": 16,
+            "sprite": "platform_middle_1",
+            "quantity": 2,
+            "type": "PLATFORM",
+            "properties": {
+                "platform_id": 3,
+                "is_moving": false
+            }
+        },
+        {
+            "x": 96,
+            "y": 110,
+            "width": 32,
+            "height": 16,
+            "sprite": "platform_end_1",
+            "quantity": 1,
+            "type": "PLATFORM",
+            "properties": {
+                "platform_id": 3,
+                "is_moving": false
+            }
+        },
+        {
+            "x": 144,
+            "y": 110,
+            "width": 32,
+            "height": 16,
+            "sprite": "platform_start_1",
+            "quantity": 1,
+            "type": "PLATFORM",
+            "properties": {
+                "platform_id": 4,
+                "is_moving": false
+            }
+        },
+        {
+            "x": 176,
+            "y": 110,
+            "width": 32,
+            "height": 16,
+            "sprite": "platform_middle_1",
+            "quantity": 5,
+            "type": "PLATFORM",
+            "properties": {
+                "platform_id": 4,
+                "is_moving": false
+            }
+        },
+        {
+            "x": 336,
+            "y": 110,
+            "width": 32,
+            "height": 16,
+            "sprite": "platform_end_1",
+            "quantity": 1,
+            "type": "PLATFORM",
+            "properties": {
+                "platform_id": 4,
+                "is_moving": false
+            }
+        },
+        {
+            "x": 0,
+            "y": 126,
+            "width": 6,
+            "height": 6,
+            "sprite": "spike_1",
+            "quantity": 21,
+            "type": "HAZARD"
+        },
+        {
+            "x": 144,
+            "y": 126,
+            "width": 6,
+            "height": 6,
+            "sprite": "spike_1",
+            "quantity": 30,
+            "type": "HAZARD"
+        },
+        {
+            "x": 142,
+            "y": 90,
+            "width": 32,
+            "height": 16,
+            "sprite": "platform_single_1",
+            "quantity": 1,
+            "type": "PLATFORM",
+            "properties": {
+                "platform_id": 5,
+                "is_moving": true,
+                "move_range": 60,
+                "move_speed": 1
+            }
+        },
+        {
+            "x": 0,
+            "y": 50,
+            "width": 32,
+            "height": 16,
+            "sprite": "platform_single_1",
+            "quantity": 1,
+            "type": "PLATFORM",
+            "properties": {
+                "platform_id": 6,
+                "is_moving": true,
+                "move_range": 100,
+                "move_speed": 2
+            }
+        },
+        {
+            "x": 86,
+            "y": 20,
+            "width": 32,
+            "height": 16,
+            "sprite": "platform_start_1",
+            "quantity": 1,
+            "type": "PLATFORM",
+            "properties": {
+                "platform_id": 7,
+                "is_moving": false
+            }
+        },
+        {
+            "x": 118,
+            "y": 20,
+            "width": 32,
+            "height": 16,
+            "sprite": "platform_middle_1",
+            "quantity": 1,
+            "type": "PLATFORM",
+            "properties": {
+                "platform_id": 7,
+                "is_moving": false
+            }
+        },
+        {
+            "x": 150,
+            "y": 20,
+            "width": 32,
+            "height": 16,
+            "sprite": "platform_end_1",
+            "quantity": 1,
+            "type": "PLATFORM",
+            "properties": {
+                "platform_id": 7,
+                "is_moving": false
+            }
+        },
+        {
+            "x": 150,
+            "y": 4,
+            "width": 32,
+            "height": 16,
+            "sprite": "victory_flag_1",
+            "quantity": 1,
+            "type": "VICTORY_FLAG"
+        },
+        {
+            "x":290,
+            "y": 192,
+            "width": 16,
+            "height": 8,
+            "sprite": "pannel_1",
+            "quantity": 1,
+            "type": "INTERACTIVE",
+            "properties": {
+                "interactive_id": 0
+            }
+        },
+        {
+            "x":297,
+            "y": 200,
+            "width": 0,
+            "height": 0,
+            "sprite": "pannel_stand_1",
+            "quantity": 1,
+            "type": "DECORATION"
+        },
+        {
+            "x": 30,
+            "y": 94,
+            "width": 16,
+            "height": 8,
+            "sprite": "pannel_1",
+            "quantity": 1,
+            "type": "INTERACTIVE",
+            "properties": {
+                "interactive_id": 1
+            }
+        },
+        {
+            "x": 37,
+            "y": 102,
+            "width": 0,
+            "height": 0,
+            "sprite": "pannel_stand_1",
+            "quantity": 1,
+            "type": "DECORATION"
+        },
+        {
+            "x": 272,
+            "y": 94,
+            "width": 16,
+            "height": 8,
+            "sprite": "pannel_1",
+            "quantity": 1,
+            "type": "INTERACTIVE",
+            "properties": {
+                "interactive_id": 2
+            }
+        },
+        {
+            "x": 279,
+            "y": 102,
+            "width": 0,
+            "height": 0,
+            "sprite": "pannel_stand_1",
+            "quantity": 1,
+            "type": "DECORATION"
+        },
+        {
+            "x": 148,
+            "y": 52,
+            "width": 16,
+            "height": 8,
+            "sprite": "pannel_1",
+            "quantity": 1,
+            "type": "INTERACTIVE",
+            "properties": {
+                "interactive_id": 6
+            }
+        },
+        {
+            "x": 148,
+            "y": 36,
+            "width": 0,
+            "height": 0,
+            "sprite": "pannel_chains_1",
+            "quantity": 1,
+            "type": "DECORATION"
+        }
+    ]
+}

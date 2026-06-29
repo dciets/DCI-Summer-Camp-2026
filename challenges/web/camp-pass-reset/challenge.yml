@@ -1,0 +1,39 @@
+name: SoundCamp
+author: becojo
+category: Web
+
+type: dynamic
+
+extra:
+  initial: 500
+  decay: 20
+  minimum: 100
+  deployment_info:
+    individual_instance: true
+    can_be_reset: false
+
+description: |-
+  ## Description (français)
+
+  Les nanobots ont pris le contrôle de la radio du camp et forcent maintenant la diffusion de [la même chanson](https://www.youtube.com/watch?v=q0hyYWKXF0Q) en boucle, sans interruption.
+
+  Nous avons retrouvé le portail de réinitialisation du mot de passe du fournisseur radio. Reprenez l'accès au compte pour remettre de la variété dans la playlist et sauver le moral du camp.
+
+  ## Description (English)
+
+  Nanobots have taken over the camp's radio and are now playing [the same song](https://www.youtube.com/watch?v=q0hyYWKXF0Q) on nonstop repeat.
+
+  The counselors found the radio provider's password reset portal. Regain access to the account so the camp can get its playlist back and stop the morale collapse.
+
+flags:
+- DCI{r4ck4tt4k3d_36f76ff36eacd0d43f8f}
+
+tags:
+- Becojo
+- web
+
+state: hidden
+
+requirements:
+- Règles
+- "Mais que se passe-t-il ici ???"

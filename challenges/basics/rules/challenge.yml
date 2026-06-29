@@ -1,0 +1,23 @@
+﻿name: Règles
+author: DCI Summer Camp
+category: Basics
+
+type: dynamic
+
+extra:
+  initial: 500
+  decay: 20
+  minimum: 100
+
+
+description: |-
+  ## Description (français)
+
+  Les règles ne cachent rien.
+
+  ## Description (english)
+
+  The rules hide nothing.
+
+flags:
+- DCI{I_W1LL_R3SPECT_7HE_RULE5_AS_W3LL_AS_7H3_AI_P0L1CY}

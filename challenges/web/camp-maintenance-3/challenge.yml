@@ -1,0 +1,45 @@
+name: "Camp Maintenance - Veille de nuit"
+author: Monchou
+category: Web
+
+type: dynamic
+
+extra:
+  initial: 500
+  decay: 20
+  minimum: 100
+
+
+description: |-
+  ## Description (français)
+
+  Chaque nuit, pendant que le camp dort, les systèmes automatisés font leur
+  ronde: ils archivent, trient, rangent.
+
+  Ce matin, le rapport est formel — tout est propre, tout est en ordre.
+
+  Un système qui se félicite lui-même de son travail mérite parfois qu'on
+  aille vérifier derrière lui.
+
+  ## Description (english)
+
+  Every night, while the camp sleeps, the automated systems make their
+  rounds: they archive, sort, tidy up.
+
+  This morning the report is clear — everything is clean, everything is in
+  order.
+
+  A system that congratulates itself on its own work sometimes deserves a
+  second look.
+
+flags:
+  - DCI{K4fk4G4rd3T0ut_c48a1b7e3f20}
+
+tags:
+  - Monchou
+  - web
+
+requirements:
+  - Règles
+  - "Mais que se passe-t-il ici ???"
+  - "Camp Maintenance - Signal Brut"

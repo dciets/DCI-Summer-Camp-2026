@@ -1,0 +1,13 @@
+services:
+  nanolog:
+    build: ../../
+    restart: unless-stopped
+    ports:
+      - "1337:1337"
+    environment:
+      - FLAG1=DCI{N4n0L0g_Adm1n_Byp4ss_b14b12bbcc2b}
+      - FLAG2=DCI{N4n0L0g_Opt1on_fn_F0rg3d_UdSHxt7n4eM95H4i}
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL

@@ -1,0 +1,49 @@
+name: "Camp Maintenance - Signal Brut"
+author: Monchou
+category: Web
+
+type: dynamic
+
+extra:
+  initial: 500
+  decay: 20
+  minimum: 100
+  deployment_info:
+    individual_instance: true
+    can_be_reset: true
+    services:
+      - type : http
+        label: Dashboard
+        port: 8080
+
+description: |-
+  ## Description (français)
+
+  Dans un effort de modernisation, le camp a déployé un tableau de bord pour surveiller ses équipements IoT:
+  lampes, robot de piscine, irrigation, station météo.
+
+  Le tableau de bord affiche l'état de chaque appareil en temps réel et choisit quels champs afficher.
+
+  Depuis quelques jours, le système semble détecter des anomalies... Il vaut peut-etre la peine d'investiguer.
+
+  ## Description (english)
+
+  In an effort to modernize, the camp has deployed a monitoring dashboard for its IoT equipment:
+  lamps, pool robot, irrigation, weather station.
+
+  The dashboard displays the status of each device in real time and chooses which fields to display.
+
+  For a few days, the system seems to be detecting anomalies... It might be worth investigating.
+
+flags:
+  - DCI{L3R4wP4rl3Pl1sFort_a3f7c291e85d}
+
+tags:
+  - Monchou
+  - web
+
+state: hidden
+
+requirements:
+- Règles
+- "Mais que se passe-t-il ici ???"

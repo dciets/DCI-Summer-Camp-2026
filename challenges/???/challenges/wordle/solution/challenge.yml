@@ -1,0 +1,31 @@
+name: "??? (4/?)"
+author: "???"
+category: "???"
+
+type: dynamic
+
+extra: 
+  initial: 500
+  decay: 20
+  minimum: 100
+
+description: |-
+  ## Description (français)
+
+  <p>Chut ! Ils nous écoutent à travers tous nos téléphones... Mais ça marche dans les deux sens. Écoute-les, Claude t'a laissé un indice...</p>
+
+  ## Description (english)
+
+  <p>Be quiet! They're listening through all our phones... But it goes both ways. Listen in, Claude left a clue for you...</p>
+
+flags:
+- DCI{???4PKH4CK3R23400273???}
+
+state: hidden
+
+files:
+- wordle.apk # IMPORTANT: NEED TO BE REBUILT AGAINST THE REAL INFRA
+
+requirements:
+- Règles
+- "Mais que se passe-t-il ici ???"

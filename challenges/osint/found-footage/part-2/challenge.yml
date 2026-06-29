@@ -1,0 +1,42 @@
+name: Found Footage - J'ai 0 hint (2/3)
+author: skippayy
+category: OSINT
+
+type: dynamic
+
+
+
+max_attempts: 5
+
+extra: 
+  initial: 500
+  decay: 20
+  minimum: 100
+
+description: |-
+  ## Description (français)
+
+  On a trouvé encore un nanobot avec des images stockées dessus. Cette dernière pourrait être le dernier morceau dont on a besoin pour trouver des infos cruciales pour notre cause. Bonne chance campeur… On croit en toi. 
+  Format du flag:
+  DCI{xx.xxxxxxx,xx.xxxxxxx}, inclure le - s'il y à lieu.
+
+  ## Description (english)
+
+  We've found another nanobot with images stored on it. This one might be the last piece we need to uncover information that's crucial to our cause. Good luck, camper… We believe in you.
+  Flag format:
+  DCI{xx.xxxxxxx,xx.xxxxxxx}, include the - if there is one.
+
+flags:
+- DCI{-31.6571698,-57.7316428}  
+
+tags:
+- skippayy
+- osint
+
+files:
+- files/1.png
+
+requirements: 
+- Règles
+- "Mais que se passe-t-il ici ???"
+- "Found Footage - No Correlation? (1/3)"

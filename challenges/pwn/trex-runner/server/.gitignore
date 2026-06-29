@@ -1,0 +1,15 @@
+# Dependencies
+node_modules/
+
+# Build output (tsc)
+dist/
+
+# Secrets (keep .env.example tracked)
+.env
+
+# Logs
+*.log
+npm-debug.log*
+
+# Test coverage
+coverage/

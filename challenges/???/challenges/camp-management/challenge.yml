@@ -1,0 +1,32 @@
+name: "??? (3/?)"
+author: "???"
+category: "???"
+
+type: dynamic
+
+extra:
+  initial: 100
+  decay: 20
+  minimum: 100
+
+description: |-
+  ## Description (français)
+
+  Une rumeur court qu'un moniteur a vu un message de Claude GPT en nettoyant le robot de piscine...
+
+  Il y a peut-être des indices à trouver...
+
+  ## Description (english)
+
+  A rumor has it that a monitor saw a message from Claude GPT while cleaning the pool robot...
+
+  There might be some clues to find...
+
+flags:
+  - DCI{???WH47N3X758073507220???}
+
+state: hidden
+
+requirements:
+- Règles
+- "Mais que se passe-t-il ici ???"

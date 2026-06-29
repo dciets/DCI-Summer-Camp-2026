@@ -1,0 +1,35 @@
+﻿name: NanoControl - Server (4/7) 
+author: Atlantis11656
+category: PWN
+
+type: dynamic
+
+extra: 
+  initial: 500
+  decay: 20
+  minimum: 100
+
+description: |-
+  ## Description (français)
+
+  Maintenant que nous avons la base de donnée entre les mains, il est temps de se pencher sur le serveur de l'application. J'ai une suspicion que nous n'avons pas fini de creuser. Malheureusement, nous avons aucune trace du code source dans les archives de Claude... 
+
+  Les seules informations qu'on a pu déduire sont que le serveur d'application et la base de données roulent sur la même machine.
+
+  ## Description (english)
+
+  Now that we have the database in our hands, it's time to look into the application server. I have a suspicion that we haven't finished digging. Unfortunately, we have no trace of the source code in Claude's archives...
+
+  The only information we could deduce is that the application server and the database run on the same machine.
+
+flags:
+- DCI{4-6f9ebb47-f2a4-41bb-a8b4-ff080705787e}
+
+tags:
+- Atlantis11656
+- pwn
+
+requirements:
+- Règles
+- "Mais que se passe-t-il ici ???"
+- "NanoControl - NanoControl (2/7)"

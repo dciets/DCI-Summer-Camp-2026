@@ -1,0 +1,53 @@
+name: "Network - Le dernier message (8/8)"
+author: GreatSymphonia
+category: Network
+
+type: dynamic
+
+extra:
+  initial: 500
+  decay: 20
+  minimum: 100
+
+description: |-
+  ## Description (français)
+  Tu as suivi chaque piste que le réseau t'a données. Adresses, fichiers, accès cachés.
+  Il en reste une.
+
+  Souviens-toi de cette liste de domaines, sous la canopée. Tu y as trouvé un flag,
+  mais tu n'étais peut-être pas seul à t'y cacher. Un autre nom, dans le même bruit,
+  que tu as probablement écarté sans y penser.
+
+  Les nanobots surveillent le trafic. Ils surveillent les fichiers. Mais le DNS,
+  ils n'y touchent presque jamais — trop occupés ailleurs.
+
+  Claude GPT le savait. C'est probablement là qu'il aurait laissé quelque chose
+  d'important.
+
+  ## Description (english)
+  You've followed every lead the network gave you. Addresses, files, hidden access.
+  One remains.
+
+  Remember that list of domains, under the canopy. You found a flag there — but
+  you might not have been alone in hiding there. Another name, in the same noise,
+  that you probably brushed aside.
+
+  The nanobots monitor traffic. They monitor files. But DNS? They barely touch it
+  — too busy elsewhere.
+
+  Claude GPT knew that. It's probably where he'd leave something important.
+
+requirements:
+- Règles
+- "Mais que se passe-t-il ici ???"
+- "Network - L'orée de la forêt (3/8)"
+
+flags:
+- DCI{y0u5h0uldh4v3f0r60773n7h150n-WoH21m2M}
+
+tags:
+- GreatSymphonia
+- network
+- dhcp
+- dns
+- infra

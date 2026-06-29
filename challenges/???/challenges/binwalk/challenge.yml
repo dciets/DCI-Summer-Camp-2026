@@ -1,0 +1,29 @@
+name: "???(1/?)"
+author: "???"
+category: "???"
+
+type: dynamic
+
+extra: 
+  initial: 500
+  decay: 20
+  minimum: 100
+
+description: |-
+  ## Description (français)
+
+  Un moniteur a commencé la migration du papier vers le web. Nous avons cherchés dans la benne pour retrouver des vieilles notes papier pour se connecter, mais nous pensons que ça a déjà été migré. Peut-être qu'en fouillant dans la benne, tu pourras retracer les instructions ?
+
+  ## Description (english)
+
+  A counselor has started migrating from paper to web. We have searched through the bin to find old paper notes on how to log in, but we think that it has already been migrated. Maybe by searching in the bin, you'll find the instructions ?
+  
+
+flags:
+- DCI{???B1N4DM1N1122323???}
+
+state: hidden
+
+requirements:
+- Règles
+- "Mais que se passe-t-il ici ???"

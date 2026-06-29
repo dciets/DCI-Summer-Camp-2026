@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Camp de l'été — Horaire intérieur (révision du jour)</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="weather-banner" role="status">
+    <span class="weather-icon" aria-hidden="true">⛈</span>
+    <div class="weather-text">
+      <strong>Avis de mauvais temps — toutes les activités extérieures sont annulées aujourd'hui.</strong>
+      <span class="weather-en">Bad weather notice — all outdoor activities are cancelled today.</span>
+    </div>
+  </header>
+
+  <main>
+    <h1>Horaire intérieur du jour</h1>
+    <p class="lede">
+      Voici l'horaire d'urgence des activités intérieures préparé par l'équipe d'animation.
+    </p>
+    <p class="lede en">
+      Indoor schedule for the day, courtesy of the camp staff.
+    </p>
+
+    <section id="schedule" aria-busy="true">
+      <div class="loading">Chargement de l'horaire…</div>
+    </section>
+  </main>
+
+  <footer>
+    <small>
+      Système d'horaire propulsé par <strong>Camp O'Data v4.2</strong> - Le meilleur système de gestion de camp de l'été depuis 2020. 
+      &copy; 2026 Camp O'Data Inc.
+    </small>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>

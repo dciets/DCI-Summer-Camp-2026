@@ -1,0 +1,21 @@
+services:
+  nodered:
+    build: ./nodered
+    container_name: chall05-nodered
+    ports:
+      - "1882:1880"
+    restart: unless-stopped
+
+  mosquitto-admin:
+    build: ./mosquitto
+    container_name: chall05-mosquitto
+    ports:
+      - "1885:1883"
+    restart: unless-stopped
+
+  publisher:
+    build: ./publisher 
+    container_name: chall05-publisher
+    depends_on:
+      - mosquitto-admin
+    restart: unless-stopped

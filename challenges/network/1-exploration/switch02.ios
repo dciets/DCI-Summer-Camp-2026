@@ -1,0 +1,180 @@
+! ===========================================================================
+! Cisco 3850 - Template configuration CTF SummerCamp
+! ===========================================================================
+! Variables à modifier avant application :
+!   switch02                            : nom de la switch (ex: switch01)
+!   10.110.0.22                         : IP de l'interface VLAN 66 (ex: 10.110.0.21)
+!   255.255.0.0                         : masque VLAN 66 (ex: 255.255.0.0)
+!   10.120.0.22                         : IP de l'interface VLAN 67 (ex: 10.120.0.21)
+!   255.255.0.0                         : masque VLAN 67 (ex: 255.255.0.0)
+!   10.120.0.0 0.0.255.255              : sous-réseau autorisé pour la gestion SSH (ex: 10.120.0.0 0.0.255.255)
+!   uyaRYaH9bmEjWyGxWc4QskRyzCPNiV6h    : mot de passe du compte summercamp
+!   DCI{1kn0wh0w7055h-lc3d26j6}         : flag CTF à insérer dans la banner
+! ===========================================================================
+
+! ---------------------------------------------------------------------------
+! Hostname
+! ---------------------------------------------------------------------------
+hostname switch02
+
+! ---------------------------------------------------------------------------
+! Comptes utilisateurs (gestion interne uniquement)
+! ---------------------------------------------------------------------------
+username summercamp privilege 15 secret uyaRYaH9bmEjWyGxWc4QskRyzCPNiV6h
+
+! ---------------------------------------------------------------------------
+! SSH
+! ---------------------------------------------------------------------------
+ip domain name camp
+ip ssh version 2
+crypto key generate rsa modulus 2048
+
+! ---------------------------------------------------------------------------
+! VLANs
+! ---------------------------------------------------------------------------
+vlan 66
+ name CTF_PLAYERS
+vlan 67
+ name MGMT
+vlan 68
+ name CHALLENGE
+vlan 69
+ name ShellCTF
+
+! ---------------------------------------------------------------------------
+! Interfaces access - ports 1-44 sur VLAN 66
+! ---------------------------------------------------------------------------
+interface range GigabitEthernet1/0/1-44
+ switchport mode access
+ switchport access vlan 66
+ switchport port-security maximum 2
+ switchport port-security violation restrict
+ switchport port-security aging time 5
+ switchport port-security aging type inactivity
+ switchport port-security
+
+! ---------------------------------------------------------------------------
+! Interfaces access - ports 45-48 sur VLAN 67 (MGMT)
+! ---------------------------------------------------------------------------
+interface range GigabitEthernet1/0/45-48
+ switchport mode access
+ switchport access vlan 67
+ switchport port-security maximum 2
+ switchport port-security violation restrict
+ switchport port-security aging time 5
+ switchport port-security aging type inactivity
+ switchport port-security
+
+! ---------------------------------------------------------------------------
+! Uplinks - Port-Channel 1 (GigabitEthernet1/1/1-4)
+! ---------------------------------------------------------------------------
+interface range GigabitEthernet1/1/1-4
+ switchport mode trunk
+ switchport trunk allowed vlan 66,67,68,69
+ channel-group 1 mode active
+ no shutdown
+
+interface Port-channel1
+ switchport mode trunk
+ switchport trunk allowed vlan 66,67,68,69
+ ip dhcp snooping trust
+ no shutdown
+
+! ---------------------------------------------------------------------------
+! Uplinks - Port-Channel 2 (TenGigabitEthernet1/1/3-4)
+! ---------------------------------------------------------------------------
+interface range TenGigabitEthernet1/1/3-4
+ switchport mode trunk
+ switchport trunk allowed vlan 66,67,68,69
+ channel-group 2 mode active
+ no shutdown
+
+interface Port-channel2
+ switchport mode trunk
+ switchport trunk allowed vlan 66,67,68,69
+ ip dhcp snooping trust
+ no shutdown
+ exit
+
+! ---------------------------------------------------------------------------
+! DHCP Snooping
+! ---------------------------------------------------------------------------
+ip dhcp snooping vlan 66,67,68,69
+no ip dhcp snooping information option
+ip dhcp snooping
+
+! ---------------------------------------------------------------------------
+! Interfaces SVI
+! ---------------------------------------------------------------------------
+interface Vlan1
+ no ip address
+ shutdown
+
+interface Vlan66
+ ip address 10.110.0.22 255.255.0.0
+ no shutdown
+
+interface Vlan67
+ ip address 10.120.0.22 255.255.0.0
+ no shutdown
+
+! ---------------------------------------------------------------------------
+! ACL gestion SSH
+! ---------------------------------------------------------------------------
+ip access-list standard ACL_MGMT_SSH
+ 10 permit 10.120.0.0 0.0.255.255
+ 20 deny   any
+
+! ---------------------------------------------------------------------------
+! Banner login (flag visible avant auth, connexion fermée immédiatement)
+! ---------------------------------------------------------------------------
+banner login ^C
+Complexe militaire de l'
+ ______  __                  __    __                       ______
+/      |/  |                /  |  /  |                     /      \
+$$$$$$/ $$ |  ______        $$ |  $$ |  ______    ______  /$$$$$$  |__    __
+  $$ |  $$ | /      \       $$ |__$$ | /      \  /      \ $$ |_ $$//  |  /  |
+  $$ |  $$ |/$$$$$$  |      $$    $$ |/$$$$$$  | $$$$$$  |$$   |   $$ |  $$ |
+  $$ |  $$ |$$    $$ |      $$$$$$$$ |$$    $$ | /    $$ |$$$$/    $$ |  $$ |
+ _$$ |_ $$ |$$$$$$$$/       $$ |  $$ |$$$$$$$$/ /$$$$$$$ |$$ |     $$ \__$$ |
+/ $$   |$$ |$$       |      $$ |  $$ |$$       |$$    $$ |$$ |     $$    $$ |
+$$$$$$/ $$/  $$$$$$$/       $$/   $$/  $$$$$$$/  $$$$$$$/ $$/       $$$$$$$ |
+                                                                   /  \__$$ |
+                                                                   $$    $$/
+                                                                    $$$$$$/
+Military complex.
+Tout acces non-autorise est strictement interdit
+Unauthorized access is strictly prohibited
+Flag: DCI{1kn0wh0w7055h-lc3d26j6}
+^C
+
+! ---------------------------------------------------------------------------
+! Lignes VTY
+!   vty 0-13 : challenge CTF (banner visible, pas de login, pas de shell)
+!   vty 14-15 : gestion interne (login local, restreint au VLAN 67)
+! ---------------------------------------------------------------------------
+line vty 0 13
+ transport input ssh
+ no login
+ no exec
+
+line vty 14 15
+ transport input ssh
+ login local
+ privilege level 15
+ access-class ACL_MGMT_SSH in
+
+! ---------------------------------------------------------------------------
+! Divers
+! ---------------------------------------------------------------------------
+no ip http server
+no ip http secure-server
+no ip cef optimize neighbor resolution
+
+ip ssh version 2
+
+! ---------------------------------------------------------------------------
+! Sauvegarder
+! ---------------------------------------------------------------------------
+end
+write memory

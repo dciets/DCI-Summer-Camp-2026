@@ -1,0 +1,14 @@
+services:
+  mosquitto:
+    build: ./mosquitto
+    container_name: chall01-mosquitto
+    ports:
+      - "1883:1883"
+    restart: unless-stopped
+
+  publisher:
+    build: ./publisher
+    container_name: chall01-publisher
+    depends_on:
+      - mosquitto
+    restart: unless-stopped

@@ -1,0 +1,9 @@
+name: mitm
+
+services:
+  crypto-server:
+    build: ../src/python/crypto-server
+    environment:
+      - FLAG=DCI{c0df09b1-dc1c-4b46-a46b-336366c04cd4}
+    ports:
+      - "8000:8000"

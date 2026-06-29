@@ -1,0 +1,41 @@
+name: Found Footage - Type Xi (3/3)
+author: skippayy
+category: OSINT
+
+
+type: dynamic
+
+extra: 
+  initial: 500
+  decay: 20
+  minimum: 100
+
+max_attempts: 5
+
+description: |-
+  ## Description (français)
+
+  Nous avons trouvé un autre nanobot qui contenait des fichiers intéressants. La vidéo a été corrompue avant qu'on puisse la sauvegarder mais on a encore cette image. Dans la vidéo il semblait y avoir des statues de dinosaures qui s'embrassaient...<br>
+  On cherche le numéro de téléphone de ce restaurant.<br>
+  Format du flag: DCI{00000000000}
+
+
+  ## Description (english)
+
+  We found another damaged nanobot containing interesting data. The video was corrupted before we could save it, but we still have this image. In the video, it looked like there were dinosaurs kissing... <br>
+  We're looking for the phone number of this restaurant.<br>
+  Flag format: DCI{00000000000}
+
+flags:
+- DCI{15847902188}  
+
+tags:
+- skippayy
+- osint
+
+requirements: 
+- Règles
+- "Mais que se passe-t-il ici ???"
+- "Found Footage - J'ai 0 hint (2/3)"
+files:
+- files/1.png

@@ -1,0 +1,144 @@
+[
+  {
+    "id": "tab-dashboard",
+    "type": "tab",
+    "label": "Dashboard Arcturus — Accès Admin",
+    "disabled": false,
+    "info": "Panel de contrôle interne. Accès restreint. — CGP Tremblay"
+  },
+
+  {
+    "id": "http-status",
+    "type": "http in",
+    "z": "tab-dashboard",
+    "name": "GET /status",
+    "url": "/status",
+    "method": "get",
+    "x": 120, "y": 80,
+    "wires": [["func-status"]]
+  },
+  {
+    "id": "func-status",
+    "type": "function",
+    "z": "tab-dashboard",
+    "name": "Statut public",
+    "func": "msg.payload = {status: 'operationnel', version: '1.4.2', acces: 'public'};\nreturn msg;",
+    "outputs": 1,
+    "x": 320, "y": 80,
+    "wires": [["http-response-status"]]
+  },
+  {
+    "id": "http-response-status",
+    "type": "http response",
+    "z": "tab-dashboard",
+    "name": "",
+    "x": 500, "y": 80,
+    "wires": []
+  },
+
+  {
+    "id": "http-flows",
+    "type": "http in",
+    "z": "tab-dashboard",
+    "name": "GET /flows",
+    "url": "/flows",
+    "method": "get",
+    "x": 120, "y": 160,
+    "wires": [["func-flows"]]
+  },
+  {
+    "id": "func-flows",
+    "type": "function",
+    "z": "tab-dashboard",
+    "name": "Exporter flows",
+    "func": "msg.payload = {info: 'Export des flows disponible via /api/flows', auth: 'basic', note: 'Voir credentials dans la config admin'};\nreturn msg;",
+    "outputs": 1,
+    "x": 320, "y": 160,
+    "wires": [["http-response-flows"]]
+  },
+  {
+    "id": "http-response-flows",
+    "type": "http response",
+    "z": "tab-dashboard",
+    "name": "",
+    "x": 500, "y": 160,
+    "wires": []
+  },
+
+  {
+    "id": "http-admin",
+    "type": "http in",
+    "z": "tab-dashboard",
+    "name": "GET /admin",
+    "url": "/admin",
+    "method": "get",
+    "x": 120, "y": 240,
+    "wires": [["func-check-auth"]]
+  },
+  {
+    "id": "func-check-auth",
+    "type": "function",
+    "z": "tab-dashboard",
+    "name": "Vérifier auth header",
+    "func": "var auth = msg.req.headers['authorization'] || '';\nvar expected = 'Basic ' + Buffer.from('cgptremblay:ACCES-DASHBOARD-9921').toString('base64');\nif (auth === expected) {\n    msg.payload = {acces: 'autorise', message: 'Bienvenue, Claude.', topic_prive: 'camp/admin/arcturus'};\n} else {\n    msg.statusCode = 401;\n    msg.payload = {erreur: 'Non autorise. Credentials requis.'};\n    msg.headers = {'WWW-Authenticate': 'Basic realm=\"Arcturus Admin\"'};\n}\nreturn msg;",
+    "outputs": 1,
+    "x": 340, "y": 240,
+    "wires": [["http-response-admin"]]
+  },
+  {
+    "id": "http-response-admin",
+    "type": "http response",
+    "z": "tab-dashboard",
+    "name": "",
+    "x": 540, "y": 240,
+    "wires": []
+  },
+
+  {
+    "id": "inject-admin-mqtt",
+    "type": "inject",
+    "z": "tab-dashboard",
+    "name": "Publier flag admin (5min)",
+    "repeat": "300",
+    "payload": "{}",
+    "payloadType": "json",
+    "x": 140, "y": 360,
+    "wires": [["func-admin-payload"]]
+  },
+  {
+    "id": "func-admin-payload",
+    "type": "function",
+    "z": "tab-dashboard",
+    "name": "Préparer payload admin",
+    "func": "msg.topic = 'camp/admin/arcturus';\nmsg.payload = {\n    timestamp: new Date().toISOString(),\n    niveau: 'confidentiel',\n    message: 'Protocole Arcturus — phase finale. Fragments requis : CAFETIERE-NORD-1973 + FIRMWARE-EST-1407 + SECTEUR-NORD-7749 + ACCES-DASHBOARD-9921.',\n    flag: 'DCI{n0d3r3d_4dm1n_t0_mqtt_pwn3d}',\n    fragment_arcturus: 'ACCES-DASHBOARD-9921'\n};\nreturn msg;",
+    "outputs": 1,
+    "x": 360, "y": 360,
+    "wires": [["mqtt-admin-pub"]]
+  },
+  {
+    "id": "mqtt-admin-pub",
+    "type": "mqtt out",
+    "z": "tab-dashboard",
+    "name": "→ Broker admin",
+    "topic": "",
+    "qos": "1",
+    "retain": "true",
+    "broker": "broker-admin",
+    "x": 560, "y": 360,
+    "wires": []
+  },
+
+  {
+    "id": "broker-admin",
+    "type": "mqtt-broker",
+    "name": "Broker admin — accès restreint",
+    "broker": "<URL>",
+    "port": "1885",
+    "clientid": "nodered-admin",
+    "usetls": false,
+    "credentials": {
+      "user": "cgptremblay",
+      "password": "ACCES-DASHBOARD-9921"
+    }
+  }
+]

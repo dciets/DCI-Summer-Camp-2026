@@ -1,0 +1,5 @@
+services:
+  web:
+    build: .
+    environment:
+      SECRET_KEY_BASE: 9834403884562bafaf5866f8392f3f5541d7751d09825989d62b0449ef49a0a84e02348b33e9ca14

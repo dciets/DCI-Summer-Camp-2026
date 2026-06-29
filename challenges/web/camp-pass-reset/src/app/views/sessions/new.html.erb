@@ -1,0 +1,17 @@
+<% content_for :title, "Start SoundCamp Recovery" %>
+
+<main class="hero-layout hero-layout--compact">
+  <section class="hero-card hero-card--primary">
+    <p class="eyebrow">Recovery Request</p>
+    <h1>Start a SoundCamp recovery session</h1>
+    <p class="lead">
+      Open a new recovery session for your SoundCamp account.
+      You will complete the required verification checks before access is restored.
+    </p>
+
+    <%= render "form", session: @session %>
+
+    <p class="support-copy">Recovery sessions expire automatically after a short period.</p>
+    <%= link_to "Return to home", root_path, class: "text-link" %>
+  </section>
+</main>

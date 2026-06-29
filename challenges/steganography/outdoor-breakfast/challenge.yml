@@ -1,0 +1,40 @@
+name: Outdoor Breakfast
+author: mkuroni
+category: Stéganographie
+
+type: dynamic
+
+extra: 
+  initial: 500
+  decay: 20
+  minimum: 100
+
+description: |-
+  ## Description (français)
+
+  Profiter de l'extérieur, c'est prendre son déjeuner complet en profitant de l'air frais. Si vous arrivez à comprendre le menu. <br>
+  Sérieusement, qui a écrit ça, un robot ? Je crois que quelqu'un a trafiqué le menu du jour ... Est-ce que tu peux me dire ce qu'on va manger ?
+
+  Le format du flag: DCI{[A-Z]+}
+
+  ## Description (english)
+
+  Enjoying the outdoor means having your complete breakfast in the fresh air. That is, if you can comprehend the menu. <br>
+  Seriously, who wrote this, a robot ? I think someone tampered with today's menu ... can you tell me what we're supposed to eat ?
+
+  The flag format: DCI{[A-Z]+}
+
+flags:
+- DCI{BACONCIPHERANDTURNEDEGGSZZZCYFJVNBC}
+
+tags:
+- mkuroni
+- crypto
+- steg
+
+files:
+- ./breakfast.txt
+
+requirements:
+- Règles
+- "Mais que se passe-t-il ici ???"

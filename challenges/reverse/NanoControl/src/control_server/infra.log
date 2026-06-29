@@ -1,0 +1,91 @@
+2026-05-19T06:00:03Z host-ctrl01 INFO system boot_id=8b4f1c kernel=6.8.0-48-generic uptime_start=true
+2026-05-19T06:00:05Z host-ctrl01 INFO systemd target=multi-user status=reached
+2026-05-19T06:00:07Z host-ctrl01 INFO network interface=ens160 state=up address=10.42.30.8/24 gateway=10.42.30.1
+2026-05-19T06:00:09Z host-ctrl01 INFO chronyd source=10.42.0.12 offset_ms=1.6 status=synchronized
+2026-05-19T06:00:12Z host-ctrl01 INFO filesystem mount=/var/lib/nanocontrol device=/dev/vdb1 fstype=ext4 options=rw,noatime
+2026-05-19T06:00:15Z host-ctrl01 INFO docker daemon started version=26.1.4 storage=overlay2
+2026-05-19T06:00:18Z host-ctrl01 INFO docker network create name=nano-control subnet=172.22.0.0/24
+2026-05-19T06:00:21Z host-ctrl01 INFO container start name=control-db image=postgres:16.3 id=4e771d5a
+2026-05-19T06:00:24Z host-ctrl01 INFO container start name=control-api image=nano/control-api:2.8.14 id=9bc240f1
+2026-05-19T06:00:27Z host-ctrl01 INFO container start name=control-web image=nano/control-web:2.8.14 id=2a6a0b91
+2026-05-19T06:00:31Z control-db INFO postgres ready database=nanocontrol listen=172.22.0.10:5432
+2026-05-19T06:00:34Z control-api INFO migration check current=2026051401 target=2026051401 status=ok
+2026-05-19T06:00:37Z control-api INFO config loaded path=/etc/nanocontrol/control.yaml checksum=7f2a9d1b
+2026-05-19T06:00:40Z control-api INFO cert loaded common_name=control.nano.local expires=2026-08-16T00:00:00Z
+2026-05-19T06:00:43Z control-api INFO listener bound address=0.0.0.0 port=8443 protocol=https
+2026-05-19T06:00:46Z control-web INFO listener bound address=0.0.0.0 port=8080 protocol=http
+2026-05-19T06:00:49Z host-ctrl01 INFO proxy route host=control.nano.local upstream=172.22.0.11:8443
+2026-05-19T06:00:52Z host-ctrl01 INFO proxy route host=console.nano.local upstream=172.22.0.12:8080
+2026-05-19T06:00:55Z control-api INFO dependency database status=ok latency_ms=5
+2026-05-19T06:00:58Z control-api INFO dependency redis status=ok latency_ms=2
+2026-05-19T06:01:03Z host-ctrl01 INFO healthcheck service=control-api status=healthy attempt=1
+2026-05-19T06:01:08Z host-ctrl01 INFO healthcheck service=control-web status=healthy attempt=1
+2026-05-19T06:01:13Z host-ctrl01 INFO healthcheck service=control-db status=healthy attempt=1
+2026-05-19T06:01:18Z control-api INFO scheduler started workers=4 queue=control-jobs
+2026-05-19T06:01:23Z control-api INFO worker online id=worker-0 pid=1842
+2026-05-19T06:01:28Z control-api INFO worker online id=worker-1 pid=1843
+2026-05-19T06:01:33Z control-api INFO worker online id=worker-2 pid=1844
+2026-05-19T06:01:38Z control-api INFO worker online id=worker-3 pid=1845
+2026-05-19T06:01:43Z host-ctrl01 INFO cgroup usage service=control-api cpu_pct=4.8 mem_mb=212
+2026-05-19T06:01:48Z host-ctrl01 INFO cgroup usage service=control-web cpu_pct=1.1 mem_mb=74
+2026-05-19T06:01:53Z control-api INFO cache warm start namespace=device-state expected=38
+2026-05-19T06:01:58Z control-api INFO cache warm complete namespace=device-state loaded=38 duration_ms=148
+2026-05-19T06:02:03Z control-api INFO cache warm start namespace=policy expected=12
+2026-05-19T06:02:08Z control-api INFO cache warm complete namespace=policy loaded=12 duration_ms=44
+2026-05-19T06:02:13Z control-api INFO background task registered name=heartbeat-prune interval=300s
+2026-05-19T06:02:18Z control-api INFO background task registered name=audit-rollup interval=900s
+2026-05-19T06:02:23Z control-api INFO background task registered name=config-refresh interval=60s
+2026-05-19T06:02:28Z control-api INFO background task registered name=certificate-watch interval=3600s
+2026-05-19T06:02:33Z host-ctrl01 INFO logrotate config loaded path=/etc/logrotate.d/nanocontrol
+2026-05-19T06:02:38Z host-ctrl01 INFO journald vacuum threshold=1G retained=284M
+2026-05-19T06:02:43Z host-ctrl01 INFO disk usage mount=/ percent=42 inode_pct=11
+2026-05-19T06:02:48Z host-ctrl01 INFO disk usage mount=/var/lib/nanocontrol percent=36 inode_pct=8
+2026-05-19T06:02:53Z host-ctrl01 INFO disk usage mount=/var/log percent=29 inode_pct=4
+2026-05-19T06:02:58Z host-ctrl01 INFO memory total_mb=8192 used_mb=1894 cached_mb=2710
+2026-05-19T06:03:03Z host-ctrl01 INFO swap total_mb=2048 used_mb=0
+2026-05-19T06:03:08Z host-ctrl01 INFO cpu load_avg=0.18,0.21,0.19 cores=4
+2026-05-19T06:03:13Z host-ctrl01 INFO temperature sensor=package value_c=44.2 threshold_c=85
+2026-05-19T06:03:18Z host-ctrl01 INFO fan sensor=fan1 rpm=3120 status=ok
+2026-05-19T06:03:23Z host-ctrl01 INFO power supply=psu0 status=online watts=126
+2026-05-19T06:03:28Z host-ctrl01 INFO power supply=psu1 status=online watts=119
+2026-05-19T06:03:33Z control-api INFO request summary window=60s count=124 p95_ms=34 errors=0
+2026-05-19T06:03:38Z control-web INFO request summary window=60s count=82 p95_ms=18 errors=0
+2026-05-19T06:03:43Z control-db INFO checkpoint complete buffers=312 duration_ms=72
+2026-05-19T06:03:48Z control-db INFO autovacuum table=device_heartbeat pages=18 tuples_removed=42
+2026-05-19T06:03:53Z control-api INFO audit writer flush records=26 bytes=7982 duration_ms=9
+2026-05-19T06:03:58Z control-api INFO metrics scrape source=internal targets=7 duration_ms=21
+2026-05-19T06:04:03Z host-ctrl01 INFO container stats name=control-db cpu_pct=2.2 mem_mb=356 net_rx_kb=481 net_tx_kb=202
+2026-05-19T06:04:08Z host-ctrl01 INFO container stats name=control-api cpu_pct=5.9 mem_mb=244 net_rx_kb=912 net_tx_kb=774
+2026-05-19T06:04:13Z host-ctrl01 INFO container stats name=control-web cpu_pct=1.3 mem_mb=82 net_rx_kb=216 net_tx_kb=408
+2026-05-19T06:04:18Z host-ctrl01 INFO docker image prune skipped reason=policy_window_closed
+2026-05-19T06:04:23Z host-ctrl01 INFO docker volume check name=control-db-data status=ok
+2026-05-19T06:04:28Z host-ctrl01 INFO docker volume check name=control-audit-log status=ok
+2026-05-19T06:04:33Z host-ctrl01 WARN service restart budget name=control-api remaining=2 window=1h
+2026-05-19T06:04:38Z control-api INFO config refresh started source=/etc/nanocontrol/control.yaml
+2026-05-19T06:04:43Z control-api INFO config refresh complete changes=0 duration_ms=33
+2026-05-19T06:04:48Z control-api INFO device registry sync started source=database
+2026-05-19T06:04:53Z control-api INFO device registry sync complete devices=38 active=34 inactive=4
+2026-05-19T06:04:58Z host-ctrl01 INFO package audit updates_available=0 security_updates=0
+2026-05-19T06:05:03Z host-ctrl01 INFO sshd accepted key user=deploy src=10.42.10.8 session=1021
+2026-05-19T06:05:08Z host-ctrl01 INFO sudo command user=deploy command=/usr/bin/systemctl status nanocontrol
+2026-05-19T06:05:13Z host-ctrl01 INFO systemctl status service=nanocontrol state=active substate=running
+2026-05-19T06:05:18Z host-ctrl01 INFO sshd session closed user=deploy src=10.42.10.8 duration=15s
+2026-05-19T06:05:23Z control-api INFO health probe path=/healthz status=200 latency_ms=3
+2026-05-19T06:05:28Z control-web INFO health probe path=/ready status=200 latency_ms=2
+2026-05-19T06:05:33Z control-db INFO health probe query=select_1 status=ok latency_ms=4
+2026-05-19T06:05:38Z host-ctrl01 INFO backup agent heartbeat target=backup.nano.local status=ok
+2026-05-19T06:05:43Z host-ctrl01 INFO auditd backlog=0 lost=0 rate_limit=0
+2026-05-19T06:05:48Z host-ctrl01 INFO apparmor profile=nanocontrol-control-api mode=enforce denials=0
+2026-05-19T06:05:53Z host-ctrl01 INFO apparmor profile=nanocontrol-control-web mode=enforce denials=0
+2026-05-19T06:05:58Z host-ctrl01 INFO iptables ruleset checksum=1a9df045 chains=8
+2026-05-19T06:06:03Z host-ctrl01 INFO route table default=10.42.30.1 routes=12
+2026-05-19T06:06:08Z host-ctrl01 INFO dns resolver server=10.42.0.53 latency_ms=2
+2026-05-19T06:06:13Z control-api INFO queue depth queue=control-jobs pending=0 inflight=0 deadletter=0
+2026-05-19T06:06:18Z control-api INFO queue depth queue=audit-events pending=3 inflight=1 deadletter=0
+2026-05-19T06:06:23Z control-api INFO audit rollup started window=2026-05-19T06:00:00Z
+2026-05-19T06:06:28Z control-api INFO audit rollup complete records=291 duration_ms=88
+2026-05-19T06:06:33Z host-ctrl01 INFO file integrity path=/etc/nanocontrol status=ok changed=0
+2026-05-19T06:06:38Z host-ctrl01 INFO file integrity path=/opt/nanocontrol status=ok changed=0
+2026-05-19T06:06:43Z host-ctrl01 INFO file integrity path=/usr/local/bin status=ok changed=0
+2026-05-19T06:06:48Z control-api INFO certificate watch status=ok watched=3 expiring_soon=0
+2026-05-19T06:06:53Z host-ctrl01 INFO log checkpoint file=infra.log seq=100 status=complete

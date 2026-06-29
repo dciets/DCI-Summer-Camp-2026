@@ -1,0 +1,44 @@
+name: "Morse Secret"
+author: "KptCheeseWhiz"
+category: Web
+
+connection_info: https://challenge.monordibogue.com
+
+type: dynamic
+extra: 
+  initial: 500
+  decay: 20
+  minimum: 100
+
+description: |
+  ## Description (francais)
+
+  Le camp adverse utilise **MorseEncV2** pour s'envoyer des messages encodés. Nos éclaireurs ont réussi à intercepter une transmission, mais personne n'arrive à la déchiffrer. L'encodage semble utiliser une variante de code Morse, mais rien de standard ne fonctionne.
+
+  **Transmission interceptée:**
+  ```
+  ..-..- .... ...- .-- . ----- ... .-..-. ..-.-- -... .-..-. .... ...... ...-.- --- ..-.-- ...... ..--- .---- .-.... .-.. .-.... .---.- .-.. ... ...--. ..... ....-- ....-. ----. .- ..---. --.- ----- ..-.-. ---.. .-.-.. -.... .-.--. .--.-- . ...--- ...-.. .-..-. -..- -.-. --.- ..-..- .-.--. --.. --.. ...--- ... .---.- --- ---.. .....- .--.-- .-.--. --.. ...--. .-...- .... .--.-- -.... ....-. .--... .-.. .---.- ....-. ....-. ...-.. .-.-.. .-.... -... ....-. ...- .--.-. .-.. --.. .--.-- -.- .-...- ..--- .---.. ... .-..-- ...--. .-.--- .-.--. .-- .. ..-. -.-. --- ...-- -.- ----- --... ...-- .--- ----. ...--. ..--.- .--..- .---- -.--
+  ```
+
+  ## Description (english)
+
+  The rival camp uses **MorseEncV2** to send encoded messages to each other. Our scouts managed to intercept a transmission, but nobody can decipher it. The encoding seems to use a Morse code variant, but nothing standard works.
+
+  **Intercepted transmission:**
+  ```
+  ..-..- .... ...- .-- . ----- ... .-..-. ..-.-- -... .-..-. .... ...... ...-.- --- ..-.-- ...... ..--- .---- .-.... .-.. .-.... .---.- .-.. ... ...--. ..... ....-- ....-. ----. .- ..---. --.- ----- ..-.-. ---.. .-.-.. -.... .-.--. .--.-- . ...--- ...-.. .-..-. -..- -.-. --.- ..-..- .-.--. --.. --.. ...--- ... .---.- --- ---.. .....- .--.-- .-.--. --.. ...--. .-...- .... .--.-- -.... ....-. .--... .-.. .---.- ....-. ....-. ...-.. .-.-.. .-.... -... ....-. ...- .--.-. .-.. --.. .--.-- -.- .-...- ..--- .---.. ... .-..-- ...--. .-.--- .-.--. .-- .. ..-. -.-. --- ...-- -.- ----- --... ...-- .--- ----. ...--. ..--.- .--..- .---- -.--
+  ```
+
+flags:
+- DCI{thanks_for_nothing_cloudflare_aadf463fb249e4e3}
+
+tags:
+  - KptCheeseWhiz
+  - web
+
+hints:
+  - Shodan might help you
+
+requirements:
+- Règles
+- "Mais que se passe-t-il ici ???"

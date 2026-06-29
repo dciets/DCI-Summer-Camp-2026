@@ -1,0 +1,30 @@
+﻿name: NanoControl - Who was there? (6/7) 
+author: Atlantis11656
+category: Privilege Escalation
+
+type: dynamic
+
+extra: 
+  initial: 500
+  decay: 20
+  minimum: 100
+
+description: |-
+  ## Description (français)
+
+  C'est bien d'avoir accès au serveur, mais avec les permission de notre utilisateur, on ne va pas se rendre loin...
+  
+  ## Description (english)
+
+  It's good to have access to the server, but with our user's permissions, we're not going to get very far...
+flags:
+- DCI{6-6bb39841-10f3-4e89-a06a-6f7c3ef9d6c5}
+
+tags:
+- Atlantis11656
+- privesc
+
+requirements:
+- Règles
+- "Mais que se passe-t-il ici ???"
+- "NanoControl - Control Server (5/7)"

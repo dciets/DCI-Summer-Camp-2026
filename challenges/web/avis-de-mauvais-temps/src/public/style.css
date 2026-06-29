@@ -1,0 +1,76 @@
+:root {
+  --ink: #1c2430;
+  --bg: #f5f3ee;
+  --accent: #2f5d8f;
+  --warn-bg: #fbe5d6;
+  --warn-ink: #5c2a14;
+  --soft: #dfd9ce;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  line-height: 1.45;
+}
+
+.weather-banner {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: var(--warn-bg);
+  color: var(--warn-ink);
+  padding: 0.75rem 1.25rem;
+  border-bottom: 1px solid #d8b89e;
+}
+
+.weather-icon { font-size: 1.6rem; }
+.weather-text { display: flex; flex-direction: column; }
+.weather-en { font-size: 0.85rem; opacity: 0.85; font-style: italic; }
+
+main {
+  max-width: 960px;
+  margin: 2rem auto;
+  padding: 0 1.25rem;
+}
+
+h1 { margin-top: 0; font-size: 1.75rem; color: var(--accent); }
+.lede { margin-bottom: 0.4rem; }
+.lede.en { color: #4f5762; font-style: italic; font-size: 0.95rem; }
+
+section.day { margin-top: 1.5rem; }
+section.day h2 {
+  border-bottom: 2px solid var(--soft);
+  padding-bottom: 0.25rem;
+  font-size: 1.2rem;
+  color: var(--accent);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border: 1px solid var(--soft);
+}
+
+th, td {
+  text-align: left;
+  padding: 0.55rem 0.75rem;
+  border-bottom: 1px solid var(--soft);
+}
+
+th { background: #ece7dc; font-weight: 600; font-size: 0.9rem; }
+tr:last-child td { border-bottom: none; }
+
+.loading { padding: 1rem; color: #6a7280; }
+.error { padding: 1rem; color: #842020; background: #fbeaea; border: 1px solid #e0b6b6; }
+
+footer {
+  margin: 3rem auto 2rem;
+  text-align: center;
+  color: #6a7280;
+  font-size: 0.9rem;
+}

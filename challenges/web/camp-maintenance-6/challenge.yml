@@ -1,0 +1,44 @@
+name: "Camp Maintenance - Signal fantôme"
+author: Monchou
+category: Web
+
+type: dynamic
+
+extra:
+  initial: 500
+  decay: 20
+  minimum: 100
+
+description: |-
+  ## Description (français)
+
+  La nuit dernière, une opération a échoué quelque part dans l'infrastructure
+  du camp.
+
+  Les systèmes l'ont classée comme annulée: rien d'écrit, rien à signaler, on
+  passe à autre chose.
+
+  Pourtant, annuler une action et l'effacer ne sont pas la même chose. Ce qui
+  a été annulé a quand même eu lieu.
+
+  ## Description (english)
+
+  Last night, an operation failed somewhere in the camp's infrastructure.
+
+  The systems marked it as cancelled: nothing written, nothing to report,
+  move on.
+
+  Yet cancelling an action and erasing it are not the same thing. What was
+  cancelled still happened.
+
+flags:
+  - DCI{Tr4ns4cti0nF4nt0m3_9d51e0a7c3b8}
+
+tags:
+  - Monchou
+  - web
+
+requirements:
+  - Règles
+  - "Mais que se passe-t-il ici ???"
+  - "Camp Maintenance - Signal Brut"

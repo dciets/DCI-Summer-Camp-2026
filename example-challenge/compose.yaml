@@ -1,0 +1,10 @@
+services:
+  web:
+    build: .
+    image: <IMAGE>
+    networks:
+      - test_network
+
+networks:
+  test_network:
+    internal: true

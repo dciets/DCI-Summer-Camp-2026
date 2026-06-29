@@ -1,0 +1,27 @@
+﻿name: Moniteurs (3/3)
+author: Vos moniteurs
+category: Misc
+
+type: dynamic
+
+extra:
+  initial: 500
+  decay: 20
+  minimum: 100
+
+
+description: |-
+  ## Description (français)
+
+  Trouve Philadelphia et demande lui son défi.
+
+  ## Description (english)
+
+  Find Philadelphia and ask him for his challenge.
+
+flags:
+- DCI{H0W_4R3_U_S0_T0N3_D34F_7E15AF1}
+
+requirements:
+- Règles
+- "Mais que se passe-t-il ici ???"

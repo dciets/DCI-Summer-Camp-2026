@@ -1,0 +1,46 @@
+name: Deeper Memories
+author: Vianpyro
+category: PWN
+
+description: |
+
+  ## Description (français)
+
+  Les journaux de Claude étaient chiffrés, mais les nanobots ont laissé des traces bien plus profondes dans la mémoire du programme.
+
+  Pas dans les journaux. Pas dans les données.
+ 
+  Dans la façon dont le programme se souvient et oublie.
+
+  ## Description (english)
+  Claude's logs were encrypted, but the nanobots left far deeper traces inside the program's memory.
+
+  Not in the logs. Not in the data.
+ 
+  In the way the program remembers and forgets.
+
+  Format: `DCI{...}`
+
+
+type: dynamic
+extra:
+  initial: 500
+  decay: 20
+  minimum: 100
+
+
+flags:
+  - {
+      type: "static",
+      content: "DCI{N4n0L0g_Opt1on_fn_F0rg3d_UdSHxt7n4eM95H4i}",
+      data: "case_sensitive"
+    }
+
+tags:
+  - Vianpyro
+  - pwn
+
+requirements:
+  - Règles
+  - "Mais que se passe-t-il ici ???"
+  - Unsound Memories

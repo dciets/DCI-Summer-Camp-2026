@@ -1,0 +1,363 @@
+{
+    "header": {
+        "player_position": [
+            24,
+            20
+        ],
+        "bg": "bg_1"
+    },
+    "objects": [
+        {
+            "x": 0,
+            "y": 208,
+            "width": 32,
+            "height": 32,
+            "sprite": "dirt_2",
+            "quantity": 1,
+            "type": "GROUND"
+        },
+        {
+            "x": 32,
+            "y": 208,
+            "width": 32,
+            "height": 32,
+            "sprite": "dirt_1",
+            "quantity": 9,
+            "type": "GROUND"
+        },
+        {
+            "x": 0,
+            "y": 38,
+            "width": 32,
+            "height": 16,
+            "sprite": "platform_single_1",
+            "quantity": 1,
+            "type": "PLATFORM",
+            "properties": {
+                "platform_id": 1,
+                "is_moving": false
+            }
+        },
+        {
+            "x": 95,
+            "y": 38,
+            "width": 32,
+            "height": 16,
+            "sprite": "platform_single_1",
+            "quantity": 1,
+            "type": "PLATFORM",
+            "properties": {
+                "platform_id": 2,
+                "is_moving": true,
+                "move_range": 50,
+                "move_speed": 1
+            }
+        },
+        {
+            "x": 25,
+            "y": 70,
+            "width": 32,
+            "height": 16,
+            "sprite": "platform_start_1",
+            "quantity": 1,
+            "type": "PLATFORM",
+            "properties": {
+                "platform_id": 3,
+                "is_moving": false
+            }
+        },
+        {
+            "x": 57,
+            "y": 70,
+            "width": 32,
+            "height": 16,
+            "sprite": "platform_middle_1",
+            "quantity": 5,
+            "type": "PLATFORM",
+            "properties": {
+                "platform_id": 3,
+                "is_moving": false
+            }
+        },
+        {
+            "x": 185,
+            "y": 70,
+            "width": 32,
+            "height": 16,
+            "sprite": "platform_end_1",
+            "quantity": 1,
+            "type": "PLATFORM",
+            "properties": {
+                "platform_id": 3,
+                "is_moving": false
+            }
+        },
+        {
+            "x": 242,
+            "y": 79,
+            "width": 16,
+            "height": 8,
+            "sprite": "pannel_1",
+            "quantity": 1,
+            "type": "INTERACTIVE",
+            "properties": {
+                "interactive_id": 4
+            }
+        },
+        {
+            "x": 249,
+            "y": 87,
+            "width": 0,
+            "height": 0,
+            "sprite": "pannel_stand_1",
+            "quantity": 1,
+            "type": "DECORATION"
+        },
+        {
+            "x": 290,
+            "y": 192,
+            "width": 16,
+            "height": 8,
+            "sprite": "pannel_1",
+            "quantity": 1,
+            "type": "INTERACTIVE",
+            "properties": {
+                "interactive_id": 3
+            }
+        },
+        {
+            "x": 295,
+            "y": 176,
+            "width": 0,
+            "height": 0,
+            "sprite": "chain_1",
+            "quantity": 1,
+            "type": "DECORATION"
+        },
+        {
+            "x": 25,
+            "y": 64,
+            "width": 6,
+            "height": 6,
+            "sprite": "spike_up_1",
+            "quantity": 32,
+            "type": "HAZARD"
+        },
+        {
+            "x": 190,
+            "y": 95,
+            "width": 32,
+            "height": 16,
+            "sprite": "platform_start_1",
+            "quantity": 1,
+            "type": "PLATFORM",
+            "properties": {
+                "platform_id": 4,
+                "is_moving": false
+            }
+        },
+        {
+            "x": 222,
+            "y": 95,
+            "width": 32,
+            "height": 16,
+            "sprite": "platform_middle_1",
+            "quantity": 1,
+            "type": "PLATFORM",
+            "properties": {
+                "platform_id": 4,
+                "is_moving": false
+            }
+        },
+        {
+            "x": 254,
+            "y": 95,
+            "width": 32,
+            "height": 16,
+            "sprite": "platform_end_1",
+            "quantity": 1,
+            "type": "PLATFORM",
+            "properties": {
+                "platform_id": 4,
+                "is_moving": false
+            }
+        },
+        {
+            "x": 190,
+            "y": 89,
+            "width": 6,
+            "height": 6,
+            "sprite": "spike_up_1",
+            "quantity": 4,
+            "type": "HAZARD"
+        },
+        {
+            "x": 262,
+            "y": 89,
+            "width": 6,
+            "height": 6,
+            "sprite": "spike_up_1",
+            "quantity": 4,
+            "type": "HAZARD"
+        },
+        {
+            "x": 140,
+            "y": 160,
+            "width": 32,
+            "height": 16,
+            "sprite": "platform_start_1",
+            "quantity": 1,
+            "type": "PLATFORM",
+            "properties": {
+                "platform_id": 5,
+                "is_moving": false
+            }
+        },
+        {
+            "x": 172,
+            "y": 160,
+            "width": 32,
+            "height": 16,
+            "sprite": "platform_middle_1",
+            "quantity": 4,
+            "type": "PLATFORM",
+            "properties": {
+                "platform_id": 5,
+                "is_moving": false
+            }
+        },
+        {
+            "x": 300,
+            "y": 160,
+            "width": 32,
+            "height": 16,
+            "sprite": "platform_end_1",
+            "quantity": 1,
+            "type": "PLATFORM",
+            "properties": {
+                "platform_id": 5,
+                "is_moving": false
+            }
+        },
+        {
+            "x": 140,
+            "y": 151,
+            "width": 8,
+            "height": 8,
+            "sprite": "nanobot_1",
+            "type": "NANOBOT",
+            "properties": {
+                "move_speed": 4,
+                "lives": 1
+            }
+        },
+        {
+            "x": 180,
+            "y": 180,
+            "width": 8,
+            "height": 8,
+            "sprite": "nanobot_1",
+            "type": "NANOBOT",
+            "properties": {
+                "move_speed": 5,
+                "lives": 1
+            }
+        },
+        {
+            "x": 100,
+            "y": 180,
+            "width": 8,
+            "height": 8,
+            "sprite": "nanobot_1",
+            "type": "NANOBOT",
+            "properties": {
+                "move_speed": 7,
+                "lives": 1
+            }
+        },
+        {
+            "x": 50,
+            "y": 180,
+            "width": 8,
+            "height": 8,
+            "sprite": "nanobot_1",
+            "type": "NANOBOT",
+            "properties": {
+                "move_speed": 3,
+                "lives": 1
+            }
+        },
+        {
+            "x": 0,
+            "y": 176,
+            "width": 32,
+            "height": 32,
+            "sprite": "dirt_1",
+            "quantity": 1,
+            "type": "GROUND"
+        },
+        {
+            "x":100,
+            "y": 86,
+            "width": 5,
+            "height": 16,
+            "sprite": "chain_1",
+            "quantity": 1,
+            "type": "HAZARD"
+        },
+        {
+            "x":100,
+            "y": 102,
+            "width": 5,
+            "height": 16,
+            "sprite": "chain_1",
+            "quantity": 1,
+            "type": "HAZARD"
+        },
+        {
+            "x":100,
+            "y": 118,
+            "width": 5,
+            "height": 16,
+            "sprite": "chain_1",
+            "quantity": 1,
+            "type": "HAZARD"
+        },
+        {
+            "x":100,
+            "y": 134,
+            "width": 5,
+            "height": 16,
+            "sprite": "chain_spiked_1",
+            "quantity": 1,
+            "type": "HAZARD"
+        },
+        {
+            "x":281,
+            "y": 111,
+            "width": 5,
+            "height": 16,
+            "sprite": "chain_1",
+            "quantity": 1,
+            "type": "HAZARD"
+        },
+        {
+            "x":281,
+            "y": 127,
+            "width": 5,
+            "height": 16,
+            "sprite": "chain_spiked_1",
+            "quantity": 1,
+            "type": "HAZARD"
+        },
+        {
+            "x": 0,
+            "y": 160,
+            "width": 32,
+            "height": 16,
+            "sprite": "victory_flag_1",
+            "quantity": 1,
+            "type": "VICTORY_FLAG"
+        }
+    ]
+}

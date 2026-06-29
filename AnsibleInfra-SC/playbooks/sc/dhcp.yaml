@@ -1,0 +1,46 @@
+---
+- name: Provision DHCP VMs on Proxmox
+  hosts: netservices_dhcp
+  gather_facts: false
+  become: false
+  module_defaults:
+    community.proxmox.proxmox_kvm:
+      validate_certs: false
+    community.proxmox.proxmox_disk:
+      validate_certs: false
+  roles:
+    - cedille.proxmox.vm
+
+- name: Wait for SSH on DHCP VMs
+  hosts: netservices_dhcp
+  gather_facts: false
+  tasks:
+    - name: Wait for SSH to be available
+      ansible.builtin.wait_for_connection:
+        timeout: 120
+
+- name: Deploy CTF DHCP
+  hosts: netservices_dhcp
+  gather_facts: true
+  become: true
+  vars_files:
+    - ../../roles/kea/vars/flags.yml
+  pre_tasks:
+    - name: Configure apt proxy
+      ansible.builtin.include_tasks: includes/apt_proxy.yaml
+  vars:
+    tftp_extra_files:
+      - src: "{{ playbook_dir }}/../../files/sc/pxe/netboot.ipxe"
+        dest: netboot.ipxe
+      - src: "{{ playbook_dir }}/../../files/sc/pxe/bzImage"
+        dest: bzImage
+      - src: "{{ playbook_dir }}/../../files/sc/pxe/initrd"
+        dest: initrd
+  roles:
+    - cedille.netservices.dhcp
+    - cedille.netservices.tftp
+  post_tasks:
+    - name: Validate Kea config
+      ansible.builtin.command:
+        cmd: kea-dhcp4 -t /etc/kea/kea-dhcp4.conf
+      changed_when: false

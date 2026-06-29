@@ -1,0 +1,54 @@
+name: Journal
+author: redziation && eloranne && ali31415
+category: Journal
+
+value: 500
+
+type: multi-flag
+
+extra: 
+  initial: 500
+  decay: 20
+  minimum: 100
+
+description: |-
+  ## Description (français)
+
+  Mmm, le journal semble contenir des secrets ...
+
+  ## Description (english)
+
+  Mhm, the journal seems to contain secrets ...
+
+flags:
+- DCI{d0y0uh4v3d4nc4m0v3s}
+- DCI{ilosttrackoftime}
+- DCI{iwantout}
+- DCI{imissthebirds}
+- DCI{1mstruggl1ngw1thth3enc0d1ng}
+- DCI{sagvibesequalcool}
+- DCI{d0youl1kethisj4m}
+- DCI{day9inthis..Whateverthisis,i'velosttrack}
+- DCI{N0M3GUST4TH1S}
+- DCI{1d1ntf1ndth3br4ck3tsy3t}
+- DCI{n4n0} 
+- DCI{TuPr3fereS0c14l3ng1n33r1ng}
+- DCI{b4se64IsFun}
+- DCI{Sud0Ku-484574533}
+- DCI{MOTCACHEONAIME}
+- DCI{hopvnzhetwmrY}
+- DCI{fLagOnrépèteLesparolesdEsChansons!}
+- DCI{0nM4n63B13n4uDC15umm3rC4mp}
+- DCI{42}
+- DCI{7742277222312}
+
+
+tags:
+- Redziation && Eloranne && Ali31415
+- crypto
+- steg
+- misc
+
+requirements:
+- Règles
+- "Mais que se passe-t-il ici ???"

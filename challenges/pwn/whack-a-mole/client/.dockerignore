@@ -1,0 +1,5 @@
+# The build context is this Unity project (huge: Library/, Temp/, etc.), but the
+# image only needs the build script — the project itself is bind-mounted at run
+# time. Exclude everything, then re-include just the script.
+*
+!build-apk.sh

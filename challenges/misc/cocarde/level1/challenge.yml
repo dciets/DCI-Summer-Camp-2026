@@ -1,0 +1,31 @@
+﻿name: Informations cachées (1/2)
+author: Atlantis11656
+category: Misc
+
+type: dynamic
+
+extra:
+  initial: 500
+  decay: 20
+  minimum: 100
+
+
+description: |-
+  ## Description (français)
+
+  Il semble y avoir quelque chose dans la cocarde?
+
+  ## Description (english)
+
+  There seems to be something in the badge ?
+
+flags:
+- DCI{1-d80ccbeb-c013-41e5-a743-35cddffa5ab7}
+
+tags:
+- Atlantis11656
+- misc
+
+requirements:
+- Règles
+- "Mais que se passe-t-il ici ???"

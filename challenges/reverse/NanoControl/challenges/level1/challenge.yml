@@ -1,0 +1,57 @@
+﻿name: NanoControl - Credentials (1/7) 
+author: Atlantis11656
+category: Reverse
+
+type: dynamic
+
+extra: 
+  initial: 500
+  decay: 20
+  minimum: 100
+  deployment_info:
+    individual_instance: true
+    can_be_reset: true
+    services:
+      - type: ip
+        port: 8080
+        label: Credential Access Server
+      - type: tcp
+        port: 8081
+        label: Credential Access Client
+
+
+description: |-
+  ## Description (français)
+
+  On pense avoir localisé une partie de l'infrastructure de controle des nanobots utilisé par Claude.
+
+  Il se trouve que nous avons besoin d'identifiants pour accéder au logiciel de controle (NanoControl), et pour récupérer ces identifiants, nous avons besoin d'une clé de license.
+
+  Avec une investigation un peu plus en profondeur, nous avons trouvé le binaire du distributeur d'identifiants pour NanoControl. Nous avons également scanné une instance de développement du serveur de validation des clés qui est exposé à l'internet. 
+
+  Analyse le binaire pour nous aider à forger une clé valide.
+
+  ## Description (english)
+
+  We believe we have located part of the control infrastructure for the nanobots used by Claude.
+
+  It turns out we need credentials to access the control software (NanoControl), and to get those credentials, we need a license key.
+
+  With a bit more investigation, we found the binary for the credential distributor for NanoControl. We also scanned a development instance of the license key validation server that is exposed to the internet.
+
+  Analyze the binary to help us forge a valid key.
+
+
+flags:
+- DCI{1-5ab6aaa2-23dd-4f46-a243-1d3914ff26b5}
+
+files:
+- CredentialsAccessClient
+
+tags:
+- Atlantis11656
+- reverse
+
+requirements:
+- Règles
+- "Mais que se passe-t-il ici ???"

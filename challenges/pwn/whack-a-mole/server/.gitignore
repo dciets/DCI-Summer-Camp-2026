@@ -1,0 +1,14 @@
+# Build output (matches engine/bin, engine/obj too)
+[Bb]in/
+[Oo]bj/
+
+# Secrets (keep .env.example tracked)
+.env
+
+# IDE / user files
+.vs/
+*.user
+*.suo
+
+# Logs
+*.log

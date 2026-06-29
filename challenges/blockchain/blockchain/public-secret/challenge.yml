@@ -1,0 +1,37 @@
+name: Public Secret
+author: Drakota
+category: Blockchain
+
+type: dynamic
+
+extra:
+  initial: 500
+  decay: 20
+  minimum: 100
+
+connection_info: |-
+  Network: Ethereum Sepolia (chain ID 11155111)
+  Address: 0xFdbb812B0cef7B4447ee85c420B856Fa8fBa5520
+
+description: |-
+  ## Description (français)
+
+  Les nanobots semblent avoir sauvegardé des informations sur la blockchain qui pourraient nous aider à déterminer où ils opèrent. Ne savent-ils pas que rien n'est privé sur une blockchain publique?
+
+  ## Description (english)
+
+  The nanobots seems to have store some information on the blockchain that could help us figure out where they are operating from. Don't they know that nothing is private on a public blockchain?
+
+flags:
+  - DCI{n0w-1ts-0UR-s3cr3t-2e8887}
+
+tags:
+  - Drakota
+  - blockchain
+  - ethereum
+  - scripting
+
+requirements:
+  - Règles
+  - "Mais que se passe-t-il ici ???"
+  - Campfire Logs (2/2)

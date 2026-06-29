@@ -1,0 +1,89 @@
+2026-05-20T02:00:01Z backup01 INFO backup window start policy=nightly-full target=control-cluster
+2026-05-20T02:00:04Z backup01 INFO inventory host=ctrl-api01 volumes=2 databases=0
+2026-05-20T02:00:07Z backup01 INFO inventory host=ctrl-api02 volumes=2 databases=0
+2026-05-20T02:00:10Z backup01 INFO inventory host=control-db01 volumes=3 databases=1
+2026-05-20T02:00:13Z backup01 INFO repository check name=nano-backups status=ok free_gb=1842
+2026-05-20T02:00:16Z backup01 INFO encryption key status=loaded key_id=backup-2026-q2
+2026-05-20T02:00:19Z control-db01 INFO postgres checkpoint requested mode=fast
+2026-05-20T02:00:22Z control-db01 INFO postgres checkpoint complete buffers=1482 duration_ms=233
+2026-05-20T02:00:25Z backup01 INFO db dump start database=nanocontrol host=control-db01
+2026-05-20T02:00:28Z control-db01 INFO pg_dump connection user=backup database=nanocontrol application=nightly-backup
+2026-05-20T02:00:33Z backup01 INFO db dump progress database=nanocontrol tables=12 percent=18
+2026-05-20T02:00:38Z backup01 INFO db dump progress database=nanocontrol tables=26 percent=43
+2026-05-20T02:00:43Z backup01 INFO db dump progress database=nanocontrol tables=39 percent=71
+2026-05-20T02:00:48Z backup01 INFO db dump progress database=nanocontrol tables=47 percent=100
+2026-05-20T02:00:53Z backup01 INFO db dump complete database=nanocontrol size=386420992 duration_s=28
+2026-05-20T02:00:58Z backup01 INFO compress start file=nanocontrol-20260520.sql algorithm=zstd level=6
+2026-05-20T02:01:03Z backup01 INFO compress complete file=nanocontrol-20260520.sql.zst size=84122944 ratio=0.22
+2026-05-20T02:01:08Z backup01 INFO checksum file=nanocontrol-20260520.sql.zst sha256=1c5c1e4f0b2a
+2026-05-20T02:01:13Z backup01 INFO upload start repository=nano-backups object=db/2026/05/20/nanocontrol.sql.zst
+2026-05-20T02:01:18Z backup01 INFO upload progress object=db/2026/05/20/nanocontrol.sql.zst percent=34 throughput_mbps=118
+2026-05-20T02:01:23Z backup01 INFO upload progress object=db/2026/05/20/nanocontrol.sql.zst percent=78 throughput_mbps=123
+2026-05-20T02:01:28Z backup01 INFO upload complete object=db/2026/05/20/nanocontrol.sql.zst duration_s=15
+2026-05-20T02:01:33Z backup01 INFO volume snapshot start host=ctrl-api01 volume=control-audit-log
+2026-05-20T02:01:38Z ctrl-api01 INFO fsfreeze mount=/var/lib/nanocontrol/audit status=frozen duration_ms=44
+2026-05-20T02:01:43Z storage01 INFO snapshot created volume=ctrl-api01-audit snap=snap-20260520-020143 size_gb=8
+2026-05-20T02:01:48Z ctrl-api01 INFO fsfreeze mount=/var/lib/nanocontrol/audit status=thawed duration_ms=37
+2026-05-20T02:01:53Z backup01 INFO volume snapshot complete host=ctrl-api01 volume=control-audit-log snap=snap-20260520-020143
+2026-05-20T02:01:58Z backup01 INFO volume snapshot start host=ctrl-api02 volume=control-audit-log
+2026-05-20T02:02:03Z ctrl-api02 INFO fsfreeze mount=/var/lib/nanocontrol/audit status=frozen duration_ms=41
+2026-05-20T02:02:08Z storage01 INFO snapshot created volume=ctrl-api02-audit snap=snap-20260520-020208 size_gb=8
+2026-05-20T02:02:13Z ctrl-api02 INFO fsfreeze mount=/var/lib/nanocontrol/audit status=thawed duration_ms=35
+2026-05-20T02:02:18Z backup01 INFO volume snapshot complete host=ctrl-api02 volume=control-audit-log snap=snap-20260520-020208
+2026-05-20T02:02:23Z backup01 INFO volume snapshot start host=control-db01 volume=postgres-data
+2026-05-20T02:02:28Z control-db01 INFO fsfreeze mount=/var/lib/postgresql/data status=frozen duration_ms=51
+2026-05-20T02:02:33Z storage01 INFO snapshot created volume=control-db01-postgres snap=snap-20260520-020233 size_gb=64
+2026-05-20T02:02:38Z control-db01 INFO fsfreeze mount=/var/lib/postgresql/data status=thawed duration_ms=49
+2026-05-20T02:02:43Z backup01 INFO volume snapshot complete host=control-db01 volume=postgres-data snap=snap-20260520-020233
+2026-05-20T02:02:48Z storage01 INFO replicate start snap=snap-20260520-020143 destination=backup-vault01
+2026-05-20T02:02:53Z storage01 INFO replicate complete snap=snap-20260520-020143 bytes=281118720 duration_s=5
+2026-05-20T02:02:58Z storage01 INFO replicate start snap=snap-20260520-020208 destination=backup-vault01
+2026-05-20T02:03:03Z storage01 INFO replicate complete snap=snap-20260520-020208 bytes=276381696 duration_s=5
+2026-05-20T02:03:08Z storage01 INFO replicate start snap=snap-20260520-020233 destination=backup-vault01
+2026-05-20T02:03:13Z storage01 INFO replicate progress snap=snap-20260520-020233 percent=28 throughput_mbps=210
+2026-05-20T02:03:18Z storage01 INFO replicate progress snap=snap-20260520-020233 percent=67 throughput_mbps=216
+2026-05-20T02:03:23Z storage01 INFO replicate complete snap=snap-20260520-020233 bytes=2948812800 duration_s=15
+2026-05-20T02:03:28Z backup01 INFO retention scan policy=nightly-full keep_days=14
+2026-05-20T02:03:33Z backup01 INFO retention keep object=db/2026/05/20/nanocontrol.sql.zst reason=latest
+2026-05-20T02:03:38Z backup01 INFO retention keep snapshot=snap-20260520-020143 reason=latest
+2026-05-20T02:03:43Z backup01 INFO retention keep snapshot=snap-20260520-020208 reason=latest
+2026-05-20T02:03:48Z backup01 INFO retention keep snapshot=snap-20260520-020233 reason=latest
+2026-05-20T02:03:53Z backup01 INFO retention expire object=db/2026/05/04/nanocontrol.sql.zst age_days=16
+2026-05-20T02:03:58Z backup01 INFO retention expire snapshot=snap-20260504-020122 age_days=16
+2026-05-20T02:04:03Z backup01 INFO retention delete complete expired=2 freed_gb=3.1
+2026-05-20T02:04:08Z backup01 INFO restore test start source=db/2026/05/20/nanocontrol.sql.zst target=restore-sandbox
+2026-05-20T02:04:13Z restore-sandbox INFO database create name=nanocontrol_restore owner=restore
+2026-05-20T02:04:18Z backup01 INFO restore test import progress percent=22
+2026-05-20T02:04:23Z backup01 INFO restore test import progress percent=49
+2026-05-20T02:04:28Z backup01 INFO restore test import progress percent=82
+2026-05-20T02:04:33Z backup01 INFO restore test import complete rows=184281 duration_s=25
+2026-05-20T02:04:38Z restore-sandbox INFO validation query=name=device_count result=38 expected=38 status=pass
+2026-05-20T02:04:43Z restore-sandbox INFO validation query=name=audit_count result=58411 expected_min=58000 status=pass
+2026-05-20T02:04:48Z restore-sandbox INFO validation query=name=config_checksum result=7f2a9d1b expected=7f2a9d1b status=pass
+2026-05-20T02:04:53Z backup01 INFO restore test complete status=pass duration_s=45
+2026-05-20T02:04:58Z restore-sandbox INFO database drop name=nanocontrol_restore status=ok
+2026-05-20T02:05:03Z storage01 INFO scrub start pool=nano-primary
+2026-05-20T02:05:08Z storage01 INFO scrub progress pool=nano-primary percent=16 errors=0
+2026-05-20T02:05:13Z storage01 INFO scrub progress pool=nano-primary percent=39 errors=0
+2026-05-20T02:05:18Z storage01 INFO scrub progress pool=nano-primary percent=64 errors=0
+2026-05-20T02:05:23Z storage01 INFO scrub progress pool=nano-primary percent=88 errors=0
+2026-05-20T02:05:28Z storage01 INFO scrub complete pool=nano-primary errors=0 duration_s=25
+2026-05-20T02:05:33Z storage01 INFO disk smart device=/dev/sda temperature_c=36 reallocated=0 status=ok
+2026-05-20T02:05:38Z storage01 INFO disk smart device=/dev/sdb temperature_c=37 reallocated=0 status=ok
+2026-05-20T02:05:43Z storage01 INFO disk smart device=/dev/sdc temperature_c=35 reallocated=0 status=ok
+2026-05-20T02:05:48Z storage01 INFO disk smart device=/dev/sdd temperature_c=36 reallocated=0 status=ok
+2026-05-20T02:05:53Z backup01 INFO repository stats name=nano-backups objects=882 size_gb=1421
+2026-05-20T02:05:58Z backup01 INFO repository verify sample=32 failures=0 duration_s=12
+2026-05-20T02:06:03Z backup01 INFO bandwidth limit policy=nightly value_mbps=250 active=true
+2026-05-20T02:06:08Z backup01 INFO notification channel=ops status=sent message=backup_success
+2026-05-20T02:06:13Z backup01 INFO backup catalog update date=2026-05-20 entries=4 status=ok
+2026-05-20T02:06:18Z backup01 INFO backup window complete policy=nightly-full status=success duration_s=377
+2026-05-20T02:06:23Z control-db01 INFO postgres analyze table=device_state rows=38 duration_ms=12
+2026-05-20T02:06:28Z control-db01 INFO postgres analyze table=audit_event rows=58411 duration_ms=96
+2026-05-20T02:06:33Z control-db01 INFO postgres analyze table=command_queue rows=0 duration_ms=8
+2026-05-20T02:06:38Z control-db01 INFO wal archive status=ok last_segment=000000010000003A0000007B lag_s=0
+2026-05-20T02:06:43Z control-db01 INFO replication slot name=backup_slot retained_mb=0 active=true
+2026-05-20T02:06:48Z storage01 INFO capacity pool=nano-primary used_pct=41 free_gb=931
+2026-05-20T02:06:53Z storage01 INFO capacity pool=nano-backup used_pct=44 free_gb=1842
+2026-05-20T02:06:58Z backup01 INFO backup health summary successful=1 failed=0 warnings=0
+2026-05-20T02:07:03Z backup01 INFO log checkpoint file=infra3.log seq=100 status=complete

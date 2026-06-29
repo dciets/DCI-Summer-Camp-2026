@@ -1,0 +1,33 @@
+﻿name: "SummerCamp64 (3/4)"
+author: Atlantis11656
+category: Misc
+
+type: dynamic
+
+extra: 
+  initial: 500
+  decay: 20
+  minimum: 100
+
+description: |-
+  ## Description (français)
+
+  Dans la boite, un post-it est collé. Il semble indiquer l'existence d'un niveau 4 caché?
+
+  ## Description (english)
+
+  In the box, a post-it note is stuck. It seems to indicate the existence of a hidden 4th level?
+
+flags:
+- DCI{T3AMWORK_1S_K3Y_3E01A0C6}
+
+files:
+- postit.png
+
+tags:
+- Atlantis11656
+- Misc
+
+requirements:
+- Règles
+- "Mais que se passe-t-il ici ???"

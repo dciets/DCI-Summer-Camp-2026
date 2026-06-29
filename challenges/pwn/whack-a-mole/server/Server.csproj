@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>WhackServer</RootNamespace>
+    <AssemblyName>WhackServer</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Standard JWT for the session token (signed claims, HS256). -->
+    <PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="8.0.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Authoritative validation uses the *same* engine the client ships. -->
+    <ProjectReference Include="engine/WhackEngine.csproj" />
+  </ItemGroup>
+
+</Project>

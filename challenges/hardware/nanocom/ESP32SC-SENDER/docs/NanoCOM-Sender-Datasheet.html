@@ -1,0 +1,1444 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>NanoCOM Sender Datasheet</title>
+<style>
+@page {
+  size: A4;
+  margin: 18mm 17mm 22mm 17mm;
+}
+
+body {
+  color: #000;
+  font-family: "Noto Sans", "Liberation Sans", sans-serif;
+  font-size: 9.2pt;
+  line-height: 1.28;
+}
+
+h1 {
+  border-bottom: 2.2pt solid #000;
+  font-size: 25pt;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  margin: 0 0 3mm 0;
+  padding-bottom: 2mm;
+}
+
+h1 + p {
+  font-size: 12pt;
+  margin: 0 0 5mm 0;
+}
+
+h2 {
+  border-bottom: 1.1pt solid #000;
+  font-size: 15pt;
+  font-weight: 700;
+  margin: 8mm 0 3mm 0;
+  padding-bottom: 1mm;
+  page-break-after: avoid;
+}
+
+h3 {
+  font-size: 11.5pt;
+  font-weight: 700;
+  margin: 5mm 0 2mm 0;
+  page-break-after: avoid;
+}
+
+h4 {
+  font-size: 10pt;
+  font-weight: 700;
+  margin: 4mm 0 1.5mm 0;
+  page-break-after: avoid;
+}
+
+p {
+  margin: 0 0 2.3mm 0;
+}
+
+ul, ol {
+  margin: 1mm 0 3mm 6mm;
+  padding-left: 4mm;
+}
+
+li {
+  margin-bottom: 0.8mm;
+}
+
+table {
+  border-collapse: collapse;
+  font-size: 8.3pt;
+  margin: 2.5mm 0 4mm 0;
+  page-break-inside: avoid;
+  width: 100%;
+}
+
+th {
+  background: #e6e6e6;
+  border: 0.6pt solid #000;
+  font-weight: 700;
+  padding: 1.4mm 1.6mm;
+  text-align: left;
+}
+
+td {
+  border: 0.45pt solid #000;
+  padding: 1.25mm 1.6mm;
+  vertical-align: top;
+}
+
+blockquote {
+  background: #f3f3f3;
+  border: 0.8pt solid #000;
+  font-size: 8pt;
+  margin: 3mm 0 5mm 0;
+  padding: 3mm 4mm;
+}
+
+blockquote p {
+  margin-bottom: 1.5mm;
+}
+
+code {
+  font-family: "Noto Sans Mono", "Liberation Mono", monospace;
+  font-size: 8.2pt;
+}
+
+pre {
+  background: #f5f5f5;
+  border: 0.55pt solid #000;
+  font-family: "Noto Sans Mono", "Liberation Mono", monospace;
+  font-size: 7.8pt;
+  line-height: 1.2;
+  margin: 2mm 0 4mm 0;
+  padding: 2.5mm;
+  white-space: pre-wrap;
+}
+
+img {
+  display: block;
+  margin: 3mm auto 5mm auto;
+  max-width: 100%;
+}
+
+strong {
+  font-weight: 700;
+}
+</style>
+</head>
+<body>
+<h1>NanoCOM Sender</h1>
+
+<p><strong>GPIO Command Interface and ESP-NOW Output Interface Datasheet</strong></p>
+
+<blockquote><p><strong>NANOTECH CONFIDENTIAL — SUBJECT TO NON-DISCLOSURE AGREEMENT</strong></p>
+
+<p>This document contains confidential and proprietary information belonging to
+NanoTech. Access to and use of this document are restricted to persons
+authorized by NanoTech and are subject to the terms of an applicable
+non-disclosure agreement. No part of this document may be disclosed,
+reproduced, distributed, transmitted, or used for any purpose other than the
+authorized evaluation, development, or integration of NanoTech products
+without prior written permission from NanoTech.</p>
+
+<p><strong>NanoTech Zero-Tolerance AI Policy:</strong> This document and its contents must
+not be submitted, uploaded, disclosed, processed, summarized, analyzed, or
+reproduced using any artificial intelligence, machine-learning, or automated
+generative system.</p>
+
+<p>Copyright © 2026 NanoTech. All rights reserved. This document and the
+information contained herein are the exclusive property of NanoTech.</p></blockquote>
+
+<table>
+<thead>
+<tr>
+<th> Document item </th>
+<th> Value </th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td> Device </td>
+<td> NanoCOM Sender </td>
+</tr>
+<tr>
+<td> Owner </td>
+<td> NanoTech </td>
+</tr>
+<tr>
+<td> Firmware target </td>
+<td> ESP32 </td>
+</tr>
+<tr>
+<td> Logic level </td>
+<td> 3.3 V </td>
+</tr>
+<tr>
+<td> Command interface </td>
+<td> Synchronous 8-bit parallel GPIO </td>
+</tr>
+<tr>
+<td> Output interface </td>
+<td> ESP-NOW unicast </td>
+</tr>
+<tr>
+<td> Document status </td>
+<td> Current firmware behavior </td>
+</tr>
+</tbody>
+</table>
+
+
+<h2>Contents</h2>
+
+<table>
+<thead>
+<tr>
+<th style="text-align:right;"> Section </th>
+<th> Description </th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right;"> 1 </td>
+<td> General Description </td>
+</tr>
+<tr>
+<td style="text-align:right;"> 2 </td>
+<td> Electrical Interface </td>
+</tr>
+<tr>
+<td style="text-align:right;"> 3 </td>
+<td> Clock and Timing Characteristics </td>
+</tr>
+<tr>
+<td style="text-align:right;"> 4 </td>
+<td> GPIO Command Interface </td>
+</tr>
+<tr>
+<td style="text-align:right;"> 5 </td>
+<td> Memory Organization </td>
+</tr>
+<tr>
+<td style="text-align:right;"> 6 </td>
+<td> Output and Status Interfaces </td>
+</tr>
+<tr>
+<td style="text-align:right;"> 7 </td>
+<td> ESP-NOW Interface </td>
+</tr>
+<tr>
+<td style="text-align:right;"> 8 </td>
+<td> Integration Requirements </td>
+</tr>
+<tr>
+<td style="text-align:right;"> 9 </td>
+<td> Implementation Notes </td>
+</tr>
+</tbody>
+</table>
+
+
+<h2>1. General Description</h2>
+
+<p>The NanoCOM Sender is an ESP32-based command processor with two independent
+communication interfaces:</p>
+
+<ol>
+<li>A synchronous parallel GPIO interface used by an external controller to
+submit commands and parameters.</li>
+<li>A one-way ESP-NOW interface used to transmit the 32-byte output register.</li>
+</ol>
+
+
+<p>A complete controller may use both interfaces: GPIO to request or manipulate
+data, and ESP-NOW to receive the resulting output register.</p>
+
+<h3>1.1 Scope</h3>
+
+<p>This datasheet specifies the electrical interface, pin assignments, clock
+characteristics, command protocol, memory map, error signaling, ESP-NOW radio
+configuration, and application payload implemented by the current firmware.</p>
+
+<h3>1.2 Key Features</h3>
+
+<ul>
+<li>3.3 V ESP32 GPIO interface</li>
+<li>Sender-generated 5 Hz command clock</li>
+<li>Falling-edge command sampling and state-machine execution</li>
+<li>8-bit parallel command and parameter bus</li>
+<li>Four-command instruction set</li>
+<li>16-bit addressed internal memory map</li>
+<li>Four-bit binary error output</li>
+<li>32-byte ESP-NOW application payload</li>
+<li>ESP-NOW output transmission every 32 falling edges</li>
+<li>Custom 105-byte repeating XOR keystream</li>
+</ul>
+
+
+<h3>1.3 Interface Overview</h3>
+
+<table>
+<thead>
+<tr>
+<th> Interface </th>
+<th> Direction relative to sender </th>
+<th> Purpose </th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td> 8-bit GPIO data bus </td>
+<td> Controller to sender </td>
+<td> Command bytes and parameters </td>
+</tr>
+<tr>
+<td> Two command-enable GPIOs </td>
+<td> Controller to sender </td>
+<td> Enter and remain in command-reading mode </td>
+</tr>
+<tr>
+<td> Write-enable GPIO </td>
+<td> Controller to sender </td>
+<td> Authorize memory-changing commands </td>
+</tr>
+<tr>
+<td> Clock GPIO </td>
+<td> Sender to controller </td>
+<td> Define command sampling and execution points </td>
+</tr>
+<tr>
+<td> Four error GPIOs </td>
+<td> Sender to controller </td>
+<td> Present a binary error code </td>
+</tr>
+<tr>
+<td> ESP-NOW unicast </td>
+<td> Sender to receiver </td>
+<td> Transmit the 32-byte output register </td>
+</tr>
+</tbody>
+</table>
+
+
+<h3>1.4 Conventions</h3>
+
+<table>
+<thead>
+<tr>
+<th> Term </th>
+<th> Definition </th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td> Controller </td>
+<td> External microcontroller driving the sender&rsquo;s command interface </td>
+</tr>
+<tr>
+<td> Sender </td>
+<td> NanoCOM Sender described by this datasheet </td>
+</tr>
+<tr>
+<td> Falling edge </td>
+<td> High-to-low transition of <code>CLK_OUT</code> </td>
+</tr>
+<tr>
+<td> Small parameter </td>
+<td> 2-byte parameter </td>
+</tr>
+<tr>
+<td> Regular parameter </td>
+<td> 16-byte parameter transferred as two 8-byte blocks </td>
+</tr>
+<tr>
+<td> Active high </td>
+<td> Signal is asserted when driven high </td>
+</tr>
+</tbody>
+</table>
+
+
+<p>Unless otherwise stated:</p>
+
+<ul>
+<li>Address ranges are inclusive.</li>
+<li>Multi-byte integer values use big-endian byte order.</li>
+<li>Signal directions are relative to the NanoCOM Sender.</li>
+<li>Command-interface actions advance on falling edges of <code>CLK_OUT</code>.</li>
+</ul>
+
+
+<h2>2. Electrical Interface</h2>
+
+<h3>2.1 Electrical Requirements</h3>
+
+<ul>
+<li>The sender is configured for an original ESP32 target and uses 3.3 V GPIO.</li>
+<li>Use 3.3 V logic. Do not drive an ESP32 GPIO with 5 V.</li>
+<li>Connect the controller and sender grounds.</li>
+<li>The sender configures all command and data inputs without internal pull-up or
+pull-down resistors. The controller must always drive them to defined levels.</li>
+<li>GPIO 34 and GPIO 35 are input-only pins, which is appropriate for the sender&rsquo;s
+command-enable inputs.</li>
+</ul>
+
+
+<p>The firmware does not implement input debouncing, handshaking, checksums, or
+timeouts. Keep control and data levels stable around every falling clock edge.</p>
+
+<blockquote><p><strong>CAUTION:</strong> Several selected ESP32 pins are boot-strapping pins. The
+controller must not force incompatible logic levels while the sender resets
+or boots.</p></blockquote>
+
+<h3>2.2 Pin Description</h3>
+
+<p>These are the sender&rsquo;s current GPIO assignments in <code>main/state.h</code>.</p>
+
+<table>
+<thead>
+<tr>
+<th> Sender signal </th>
+<th style="text-align:right;"> Sender GPIO </th>
+<th> Direction </th>
+<th> Active level </th>
+<th> Meaning </th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td> <code>CLK_OUT</code> </td>
+<td style="text-align:right;"> 23 </td>
+<td> Output </td>
+<td> Falling edge </td>
+<td> Advances the sender state machine </td>
+</tr>
+<tr>
+<td> <code>WRITE_ENABLE</code> </td>
+<td style="text-align:right;"> 33 </td>
+<td> Input </td>
+<td> High </td>
+<td> Authorizes a memory operation at execution time </td>
+</tr>
+<tr>
+<td> <code>CMD_ENABLE_1</code> </td>
+<td style="text-align:right;"> 35 </td>
+<td> Input </td>
+<td> High </td>
+<td> Must be high with <code>CMD_ENABLE_2</code> to read a command </td>
+</tr>
+<tr>
+<td> <code>CMD_ENABLE_2</code> </td>
+<td style="text-align:right;"> 34 </td>
+<td> Input </td>
+<td> High </td>
+<td> Must be high with <code>CMD_ENABLE_1</code> to read a command </td>
+</tr>
+<tr>
+<td> <code>DATA_1</code> </td>
+<td style="text-align:right;"> 15 </td>
+<td> Input </td>
+<td> See bit order </td>
+<td> Byte bit 7, most significant bit </td>
+</tr>
+<tr>
+<td> <code>DATA_2</code> </td>
+<td style="text-align:right;"> 2 </td>
+<td> Input </td>
+<td> See bit order </td>
+<td> Byte bit 6 </td>
+</tr>
+<tr>
+<td> <code>DATA_3</code> </td>
+<td style="text-align:right;"> 4 </td>
+<td> Input </td>
+<td> See bit order </td>
+<td> Byte bit 5 </td>
+</tr>
+<tr>
+<td> <code>DATA_4</code> </td>
+<td style="text-align:right;"> 16 </td>
+<td> Input </td>
+<td> See bit order </td>
+<td> Byte bit 4 </td>
+</tr>
+<tr>
+<td> <code>DATA_5</code> </td>
+<td style="text-align:right;"> 17 </td>
+<td> Input </td>
+<td> See bit order </td>
+<td> Byte bit 3 </td>
+</tr>
+<tr>
+<td> <code>DATA_6</code> </td>
+<td style="text-align:right;"> 5 </td>
+<td> Input </td>
+<td> See bit order </td>
+<td> Byte bit 2 </td>
+</tr>
+<tr>
+<td> <code>DATA_7</code> </td>
+<td style="text-align:right;"> 18 </td>
+<td> Input </td>
+<td> See bit order </td>
+<td> Byte bit 1 </td>
+</tr>
+<tr>
+<td> <code>DATA_8</code> </td>
+<td style="text-align:right;"> 19 </td>
+<td> Input </td>
+<td> See bit order </td>
+<td> Byte bit 0, least significant bit </td>
+</tr>
+<tr>
+<td> <code>ERROR_1</code> </td>
+<td style="text-align:right;"> 27 </td>
+<td> Output </td>
+<td> High </td>
+<td> Error-code bit 0, least significant bit </td>
+</tr>
+<tr>
+<td> <code>ERROR_2</code> </td>
+<td style="text-align:right;"> 14 </td>
+<td> Output </td>
+<td> High </td>
+<td> Error-code bit 1 </td>
+</tr>
+<tr>
+<td> <code>ERROR_3</code> </td>
+<td style="text-align:right;"> 12 </td>
+<td> Output </td>
+<td> High </td>
+<td> Error-code bit 2 </td>
+</tr>
+<tr>
+<td> <code>ERROR_4</code> </td>
+<td style="text-align:right;"> 13 </td>
+<td> Output </td>
+<td> High </td>
+<td> Error-code bit 3, most significant bit </td>
+</tr>
+</tbody>
+</table>
+
+
+<h3>2.3 Data Bus Bit Mapping</h3>
+
+<p>To drive byte <code>value</code>, set:</p>
+
+<pre><code>DATA_1 = (value &gt;&gt; 7) &amp; 1
+DATA_2 = (value &gt;&gt; 6) &amp; 1
+...
+DATA_8 = value &amp; 1
+</code></pre>
+
+<h2>3. Clock and Timing Characteristics</h2>
+
+<h3>3.1 Clock Characteristics</h3>
+
+<table>
+<thead>
+<tr>
+<th> Symbol </th>
+<th> Parameter </th>
+<th style="text-align:right;"> Value </th>
+<th> Unit </th>
+<th> Notes </th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td> <code>f_CLK</code> </td>
+<td> <code>CLK_OUT</code> frequency </td>
+<td style="text-align:right;"> 5 </td>
+<td> Hz </td>
+<td> Sender-generated </td>
+</tr>
+<tr>
+<td> <code>T_CLK</code> </td>
+<td> Clock period </td>
+<td style="text-align:right;"> 200 </td>
+<td> ms </td>
+<td> Rising edge to rising edge </td>
+</tr>
+<tr>
+<td> <code>T_HIGH</code> </td>
+<td> Clock high time </td>
+<td style="text-align:right;"> 100 </td>
+<td> ms </td>
+<td> Nominal </td>
+</tr>
+<tr>
+<td> <code>T_LOW</code> </td>
+<td> Clock low time </td>
+<td style="text-align:right;"> 100 </td>
+<td> ms </td>
+<td> Nominal </td>
+</tr>
+<tr>
+<td> <code>D_CLK</code> </td>
+<td> Duty cycle </td>
+<td style="text-align:right;"> 50 </td>
+<td> % </td>
+<td> Nominal </td>
+</tr>
+<tr>
+<td> <code>T_FE</code> </td>
+<td> Falling-edge interval </td>
+<td style="text-align:right;"> 200 </td>
+<td> ms </td>
+<td> One state-machine advance </td>
+</tr>
+</tbody>
+</table>
+
+
+<h3>3.2 Clock Waveform</h3>
+
+<p><img src="clock-waveform.svg" alt="Labeled `CLK_OUT` waveform showing rising edges, falling edges, high time, low time, period, and frequency" /></p>
+
+<h3>3.3 Sampling Operation</h3>
+
+<ul>
+<li>A <strong>falling edge</strong> means a high-to-low transition of <code>CLK_OUT</code>.</li>
+<li><code>CLK_OUT</code> starts low.</li>
+<li><code>CLK_OUT</code> remains low for 100 ms and high for 100 ms.</li>
+<li>The complete clock period is 200 ms.</li>
+<li>The clock frequency is 5 Hz with a 50% duty cycle.</li>
+<li>Falling edges occur every 200 ms.</li>
+<li>One rising edge occurs halfway between each pair of falling edges.</li>
+<li>The sender state machine advances once per falling edge.</li>
+<li>GPIO control and data inputs are read shortly after the falling edge by a
+FreeRTOS task. There is no guaranteed hard-real-time delay from the edge.</li>
+</ul>
+
+
+<p>A controller should update its outputs after a falling edge and leave them
+stable through the next falling edge. This gives almost the full interval
+between falling edges as setup time and avoids depending on task scheduling
+latency.</p>
+
+<h2>4. GPIO Command Interface</h2>
+
+<h3>4.1 General Transaction Rules</h3>
+
+<ol>
+<li>Begin with both command-enable signals low.</li>
+<li>Set both command-enable signals high. Command mode is active only when both
+are high.</li>
+<li>Wait for one falling edge. It only makes the sender enter command-reading
+mode; it does not sample the command byte.</li>
+<li>Drive the command byte and hold it through the next falling edge.</li>
+<li>Keep both command-enable signals high while all parameters are transferred.</li>
+<li>Each parameter byte is sampled on a falling edge, most-significant byte
+first.</li>
+<li>After all bytes have been sampled, keep command-enable high until the sender
+reaches its waiting state.</li>
+<li>Set both command-enable signals low. The next falling edge detects release;
+the following falling edge executes the command.</li>
+<li><code>WRITE_ENABLE</code> must be high on the final falling edge that executes every
+command that performs a memory move.</li>
+</ol>
+
+
+<p>Do not release command-enable while the sender is reading the command byte or
+parameters. Doing so raises error 9, interrupted command.</p>
+
+<p>The controller has no explicit ready signal. Following the exact falling-edge
+schedules below is the reliable way to issue commands.</p>
+
+<h3>4.2 Transaction Lengths</h3>
+
+<p>The recommended controller behavior of asserting command-enable immediately
+after a falling edge gives these minimum transaction lengths:</p>
+
+<table>
+<thead>
+<tr>
+<th> Command </th>
+<th style="text-align:right;"> Falling edges from command-enable assertion through execute </th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td> <code>NOP</code> </td>
+<td style="text-align:right;"> 6 </td>
+</tr>
+<tr>
+<td> <code>MOVE_DATA</code> </td>
+<td style="text-align:right;"> 18 </td>
+</tr>
+<tr>
+<td> <code>PROTECTED_READ_DATA</code> </td>
+<td style="text-align:right;"> 14 </td>
+</tr>
+<tr>
+<td> <code>WRITE_DATA</code> </td>
+<td style="text-align:right;"> 29 </td>
+</tr>
+</tbody>
+</table>
+
+
+<p>These values assume command-enable is released immediately after the sender
+enters its waiting state. Extra falling edges while waiting are allowed and
+extend the transaction by one falling edge each.</p>
+
+<h3>4.3 Command Summary</h3>
+
+<table>
+<thead>
+<tr>
+<th style="text-align:right;"> Value </th>
+<th> Name </th>
+<th> Parameters </th>
+<th> Operation </th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right;"> <code>0x00</code> </td>
+<td> <code>NOP</code> </td>
+<td> None </td>
+<td> Resets command state; no memory operation </td>
+</tr>
+<tr>
+<td style="text-align:right;"> <code>0x01</code> </td>
+<td> <code>MOVE_DATA</code> </td>
+<td> <code>from</code> (u16), <code>to</code> (u16), <code>length</code> (u16) </td>
+<td> Moves bytes between mapped regions </td>
+</tr>
+<tr>
+<td style="text-align:right;"> <code>0x02</code> </td>
+<td> <code>PROTECTED_READ_DATA</code> </td>
+<td> <code>key_address</code> (u16), <code>to</code> (u16) </td>
+<td> Validates a 16-byte key and copies the protected 32-byte region </td>
+</tr>
+<tr>
+<td style="text-align:right;"> <code>0x03</code> </td>
+<td> <code>WRITE_DATA</code> </td>
+<td> <code>to</code> (u16), <code>data</code> (16 bytes) </td>
+<td> Copies the 16-byte data parameter to <code>to</code> </td>
+</tr>
+</tbody>
+</table>
+
+
+<p>Values <code>0x04</code> and above produce error 7.</p>
+
+<h3>4.4 Command Descriptions</h3>
+
+<h4>4.4.1 <code>NOP</code> (<code>0x00</code>)</h4>
+
+<p><code>NOP</code> has no parameters. Its falling edge sequence is:</p>
+
+<pre><code>enter, sample command 0x00, decode, finish/wait, release, execute
+</code></pre>
+
+<p><code>WRITE_ENABLE</code> is not required.</p>
+
+<h4>4.4.2 <code>MOVE_DATA</code> (<code>0x01</code>)</h4>
+
+<p>Parameters:</p>
+
+<pre><code>from_address: 2 bytes, big-endian
+to_address:   2 bytes, big-endian
+length:       2 bytes, big-endian
+</code></pre>
+
+<p>Permitted source types:</p>
+
+<ul>
+<li>Small internal register</li>
+<li>Regular internal register</li>
+<li>Read/write memory</li>
+<li>Unprotected read-only memory</li>
+</ul>
+
+
+<p>Permitted destination types:</p>
+
+<ul>
+<li>Small internal register</li>
+<li>Regular internal register</li>
+<li>Output register</li>
+<li>Read/write memory</li>
+</ul>
+
+
+<p><code>WRITE_ENABLE</code> must be high on the falling edge that executes the command, even
+when the intended operation is conceptually a read from read-only memory into
+the output register.</p>
+
+<p>The complete falling edge sequence is:</p>
+
+<pre><code>enter
+sample command
+decode
+prepare from
+sample from high
+sample from low
+commit from
+prepare to
+sample to high
+sample to low
+commit to
+prepare length
+sample length high
+sample length low
+commit length
+finish/wait
+release
+execute
+</code></pre>
+
+<p>For example, moving 32 bytes from unprotected read-only address <code>0x1020</code> to the
+output register at <code>0x4000</code> uses:</p>
+
+<pre><code>command = 01
+from    = 10 20
+to      = 40 00
+length  = 00 20
+</code></pre>
+
+<h4>4.4.3 <code>PROTECTED_READ_DATA</code> (<code>0x02</code>)</h4>
+
+<p>Parameters:</p>
+
+<pre><code>key_address: 2 bytes, big-endian
+to_address:  2 bytes, big-endian
+</code></pre>
+
+<p>The sender compares 16 bytes beginning at <code>key_address</code> with:</p>
+
+<pre><code>23 3d ae 99 d2 1f 03 b3 cf 7d ec 19 78 bb 5a 42
+</code></pre>
+
+<p>The key must already exist in either read/write memory or the output register.
+The command copies exactly 32 bytes from address <code>0x1000</code>.</p>
+
+<p>Effective destination choices are:</p>
+
+<ul>
+<li>Output register address <code>0x4000</code></li>
+<li>Read/write memory addresses <code>0x0000</code> through <code>0x03E0</code></li>
+</ul>
+
+
+<p>Other destination regions cannot hold the 32-byte result or are read-only.
+<code>WRITE_ENABLE</code> must be high on the falling edge that executes the command.</p>
+
+<h4>4.4.4 <code>WRITE_DATA</code> (<code>0x03</code>)</h4>
+
+<p>Parameters:</p>
+
+<pre><code>to_address: 2 bytes, big-endian
+data:       16 bytes, sent in order
+</code></pre>
+
+<p>The 16 data bytes are first assembled in internal register F, then copied to
+the destination. The destination must be:</p>
+
+<ul>
+<li>Any 16-byte-aligned or unaligned location in read/write memory where all 16
+bytes fit: <code>0x0000</code> through <code>0x03F0</code></li>
+<li>Regular internal register F or G at offset 0 only: <code>0x3000</code> or <code>0x3100</code></li>
+</ul>
+
+
+<p><code>WRITE_ENABLE</code> must be high on the falling edge that executes the command.</p>
+
+<p>The 16-byte regular parameter transaction takes 29 falling edges from entering
+command mode through execution:</p>
+
+<pre><code>enter
+sample command
+decode
+prepare destination
+sample destination high
+sample destination low
+commit destination
+prepare data block 1
+sample data bytes 0..7 on eight consecutive falling edges
+commit data block 1
+sample data bytes 8..15 on eight consecutive falling edges
+commit data block 2
+finish/wait
+release
+execute
+</code></pre>
+
+<h3>4.5 Parameter Encoding</h3>
+
+<ul>
+<li>A small parameter is 2 bytes.</li>
+<li>A regular parameter is 16 bytes, transferred as two consecutive 8-byte
+blocks.</li>
+<li>Bytes are sent in array order.</li>
+<li>Every 16-bit integer is big-endian: high byte first, then low byte.</li>
+<li>The first small parameter is stored in internal register A, the next in B,
+then C, D, and E.</li>
+<li>The first regular parameter is stored in internal register F, then G.</li>
+</ul>
+
+
+<h4>4.5.1 Generic Small-Parameter Timeline</h4>
+
+<p>The table shows the falling edges for a command containing only small
+parameters. Keep both command-enable signals high through the <code>WAIT</code> falling
+edge.</p>
+
+<table>
+<thead>
+<tr>
+<th style="text-align:right;"> Falling edge </th>
+<th> Controller data </th>
+<th> Sender action </th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right;"> 1 </td>
+<td> Any </td>
+<td> Enters command-reading mode </td>
+</tr>
+<tr>
+<td style="text-align:right;"> 2 </td>
+<td> Command byte </td>
+<td> Samples command byte </td>
+</tr>
+<tr>
+<td style="text-align:right;"> 3 </td>
+<td> Any </td>
+<td> Decodes command </td>
+</tr>
+<tr>
+<td style="text-align:right;"> 4 </td>
+<td> Any </td>
+<td> Prepares to read parameter 1 </td>
+</tr>
+<tr>
+<td style="text-align:right;"> 5 </td>
+<td> Parameter 1 high byte </td>
+<td> Samples byte </td>
+</tr>
+<tr>
+<td style="text-align:right;"> 6 </td>
+<td> Parameter 1 low byte </td>
+<td> Samples byte </td>
+</tr>
+<tr>
+<td style="text-align:right;"> 7 </td>
+<td> Any </td>
+<td> Commits parameter 1 </td>
+</tr>
+<tr>
+<td style="text-align:right;"> 8 </td>
+<td> Any </td>
+<td> Prepares next parameter, or finishes parameter list </td>
+</tr>
+</tbody>
+</table>
+
+
+<p>Repeat the four parameter-related actions for each additional small parameter:
+two sampling edges, one commit edge, and one prepare/finish edge.</p>
+
+<p>After the falling edge that finishes the parameter list, the sender is already
+waiting for release.
+An additional high <code>WAIT</code> falling edge is optional and safe:</p>
+
+<table>
+<thead>
+<tr>
+<th style="text-align:right;"> Falling edge </th>
+<th> Command enable </th>
+<th> Sender action </th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right;"> Optional <code>WAIT</code> </td>
+<td> High </td>
+<td> Remains in waiting-for-release state </td>
+</tr>
+<tr>
+<td style="text-align:right;"> <code>RELEASE</code> </td>
+<td> Low </td>
+<td> Notices command-enable release </td>
+</tr>
+<tr>
+<td style="text-align:right;"> <code>EXECUTE</code> </td>
+<td> Low </td>
+<td> Executes command; <code>WRITE_ENABLE</code> is checked here </td>
+</tr>
+</tbody>
+</table>
+
+
+<p>Holding command-enable high for extra falling edges after all parameters are
+sent is safe. The sender remains in its waiting state. Holding it high again on
+the falling edge that executes the command causes error 10.</p>
+
+<p>Only one command-enable input needs to go low to leave command-reading mode,
+because the sender considers command mode active only while both are high.
+Driving both low is recommended.</p>
+
+<h4>4.5.2 Small-Parameter Controller Pseudocode</h4>
+
+<p><code>wait_falling_edge()</code> must return after detecting the sender&rsquo;s falling clock
+edge.
+<code>drive_byte()</code> must update all eight bus signals. This pseudocode applies to
+<code>NOP</code> and commands containing only small parameters. A regular parameter
+requires the additional falling edge that commits the first parameter block,
+as shown in the <code>WRITE_DATA</code> timeline.</p>
+
+<pre><code>set CMD_ENABLE_1 = 1
+set CMD_ENABLE_2 = 1
+wait_falling_edge()                 // sender enters command mode
+
+drive_byte(command)
+wait_falling_edge()                 // command byte sampled
+wait_falling_edge()                 // command decoded
+
+for each parameter:
+    wait_falling_edge()             // sender prepares parameter input
+    for each parameter byte:
+        drive_byte(parameter_byte)
+        wait_falling_edge()         // byte sampled
+    wait_falling_edge()             // parameter committed
+
+// The last loop iteration's next prepare falling edge is the finish/wait falling edge.
+wait_falling_edge()                 // finish parameter list and enter wait
+
+set CMD_ENABLE_1 = 0
+set CMD_ENABLE_2 = 0
+set WRITE_ENABLE as required
+wait_falling_edge()                 // release detected
+wait_falling_edge()                 // command executes
+set WRITE_ENABLE = 0
+</code></pre>
+
+<p>The pseudocode expresses state transitions, but an implementation should avoid
+double-counting the falling edge that finishes the parameter list. After each
+parameter commit, the following falling edge either prepares the next parameter
+or finishes the list. A robust command implementation should encode the exact
+command timelines below rather than blindly using the generic loop.</p>
+
+<h2>5. Memory Organization</h2>
+
+<h3>5.1 Address Map</h3>
+
+<p>All ranges below are inclusive.</p>
+
+<table>
+<thead>
+<tr>
+<th> Address range </th>
+<th style="text-align:right;"> Size </th>
+<th> Region </th>
+<th> Directly writable by a command </th>
+<th> <code>MOVE_DATA</code> source </th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td> <code>0x0000</code>-<code>0x03FF</code> </td>
+<td style="text-align:right;"> 1024 </td>
+<td> Read/write memory </td>
+<td> Yes </td>
+<td> Yes </td>
+</tr>
+<tr>
+<td> <code>0x1000</code> only as a base address </td>
+<td style="text-align:right;"> 32 </td>
+<td> Protected read-only region </td>
+<td> No </td>
+<td> No </td>
+</tr>
+<tr>
+<td> <code>0x1020</code>-<code>0x107F</code> </td>
+<td style="text-align:right;"> 96 </td>
+<td> Unprotected read-only region </td>
+<td> No </td>
+<td> Yes </td>
+</tr>
+<tr>
+<td> <code>0x2000</code>-<code>0x2001</code> </td>
+<td style="text-align:right;"> 2 </td>
+<td> Register A </td>
+<td> Yes </td>
+<td> Yes </td>
+</tr>
+<tr>
+<td> <code>0x2100</code>-<code>0x2101</code> </td>
+<td style="text-align:right;"> 2 </td>
+<td> Register B </td>
+<td> Yes </td>
+<td> Yes </td>
+</tr>
+<tr>
+<td> <code>0x2200</code>-<code>0x2201</code> </td>
+<td style="text-align:right;"> 2 </td>
+<td> Register C </td>
+<td> Yes </td>
+<td> Yes </td>
+</tr>
+<tr>
+<td> <code>0x2300</code>-<code>0x2301</code> </td>
+<td style="text-align:right;"> 2 </td>
+<td> Register D </td>
+<td> Yes </td>
+<td> Yes </td>
+</tr>
+<tr>
+<td> <code>0x2400</code>-<code>0x2401</code> </td>
+<td style="text-align:right;"> 2 </td>
+<td> Register E </td>
+<td> Yes </td>
+<td> Yes </td>
+</tr>
+<tr>
+<td> <code>0x3000</code>-<code>0x300F</code> </td>
+<td style="text-align:right;"> 16 </td>
+<td> Register F </td>
+<td> Yes </td>
+<td> Yes </td>
+</tr>
+<tr>
+<td> <code>0x3100</code>-<code>0x310F</code> </td>
+<td style="text-align:right;"> 16 </td>
+<td> Register G </td>
+<td> Yes </td>
+<td> Yes </td>
+</tr>
+<tr>
+<td> <code>0x4000</code>-<code>0x401F</code> </td>
+<td style="text-align:right;"> 32 </td>
+<td> Output register </td>
+<td> Yes </td>
+<td> No </td>
+</tr>
+</tbody>
+</table>
+
+
+<p>Every operation validates that the complete requested range fits inside one
+region. It cannot cross a region boundary.</p>
+
+<h3>5.2 Memory State After Reset</h3>
+
+<ul>
+<li>Read/write memory, all internal registers, the input register, and the output
+register begin filled with zero bytes.</li>
+<li>The protected 32-byte read-only region is initialized from fixed firmware
+content (CODE: FLAG-1) and then XORed with the repeated 16-byte secret key.</li>
+<li>The unprotected 96-byte read-only region is filled with fresh random bytes on
+every boot, then fixed firmware content (CODE: FLAG-2) is inserted at a fresh
+random offset.</li>
+<li>The contents and random offset are not announced over either interface.</li>
+</ul>
+
+
+<h3>5.3 Read-Only Region Transformation</h3>
+
+<p>The first 32 bytes of internal read-only memory are initialized as:</p>
+
+<pre><code>protected_bytes = initial_protected_plaintext XOR repeated_16_byte_SECRET_KEY
+</code></pre>
+
+<p><code>PROTECTED_READ_DATA</code> returns those stored, transformed bytes directly.</p>
+
+<p>When <code>MOVE_DATA</code> reads from the unprotected range <code>0x1020</code>-<code>0x107F</code>, each byte
+is additionally XORed with the corresponding stored protected byte:</p>
+
+<pre><code>returned[i] = stored_unprotected[i]
+              XOR stored_protected[(source_offset + i) mod 32]
+</code></pre>
+
+<p>Here, <code>source_offset</code> is relative to address <code>0x1020</code>.</p>
+
+<h2>6. Output and Status Interfaces</h2>
+
+<h3>6.1 Output Register Send Lifecycle</h3>
+
+<p>The sender transmits the complete 32-byte output register every 32 falling edges.</p>
+
+<p>Important behavior:</p>
+
+<ul>
+<li>At boot, the output register contains 32 zero bytes.</li>
+<li>The first send occurs at falling edge 32 and therefore normally sends the
+initial zero-filled output register.</li>
+<li>While idle and not reading a command, the output register is repeatedly
+replaced with random bytes.</li>
+<li>After a successful non-<code>NOP</code> command, random replacement is paused so the
+command result survives until the next ESP-NOW send.</li>
+<li>Immediately after that send boundary, random replacement is re-armed.</li>
+<li>A failed command does not produce a structured error packet.</li>
+<li>There is no sequence number, length field, command identifier, checksum, or
+authentication field in the application payload.</li>
+</ul>
+
+
+<p>A controller requesting output should complete its command before the next
+send boundary, which occurs every 32 falling edges, then listen for the next
+valid ESP-NOW frame.</p>
+
+<h3>6.2 Error Outputs</h3>
+
+<p>The four error outputs present an active-high binary code. <code>ERROR_1</code> is the
+least significant bit. Connecting four LEDs is recommended to make the codes
+human-readable during development.</p>
+
+<table>
+<thead>
+<tr>
+<th style="text-align:right;"> Code </th>
+<th> Meaning </th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right;"> 0 </td>
+<td> No latched error </td>
+</tr>
+<tr>
+<td style="text-align:right;"> 1 </td>
+<td> Write attempt in read-only memory </td>
+</tr>
+<tr>
+<td style="text-align:right;"> 2 </td>
+<td> Invalid memory address or disallowed address type </td>
+</tr>
+<tr>
+<td style="text-align:right;"> 3 </td>
+<td> Unauthorized write attempt; <code>WRITE_ENABLE</code> was low </td>
+</tr>
+<tr>
+<td style="text-align:right;"> 4 </td>
+<td> Unauthorized protected read; key mismatch </td>
+</tr>
+<tr>
+<td style="text-align:right;"> 5 </td>
+<td> Attempt to write out of bounds </td>
+</tr>
+<tr>
+<td style="text-align:right;"> 6 </td>
+<td> Attempt to read out of bounds </td>
+</tr>
+<tr>
+<td style="text-align:right;"> 7 </td>
+<td> Invalid command </td>
+</tr>
+<tr>
+<td style="text-align:right;"> 8 </td>
+<td> Invalid parameter/register allocation </td>
+</tr>
+<tr>
+<td style="text-align:right;"> 9 </td>
+<td> Command-enable released while command bytes were being read </td>
+</tr>
+<tr>
+<td style="text-align:right;"> 10 </td>
+<td> Attempt to execute while command-enable was still high </td>
+</tr>
+<tr>
+<td style="text-align:right;"> 11 </td>
+<td> Generic out-of-bounds validation error </td>
+</tr>
+</tbody>
+</table>
+
+
+<h3>6.3 Error Recovery</h3>
+
+<p>After an error:</p>
+
+<ul>
+<li>The current command is discarded.</li>
+<li>New commands are ignored during recovery.</li>
+<li>The error remains latched through the next ESP-NOW send boundary.</li>
+<li>It clears at the following ESP-NOW send boundary.</li>
+</ul>
+
+
+<p>Therefore, recovery can take up to approximately 64 falling edges depending on
+when the error occurs. The controller can monitor the error outputs and wait
+for code 0 before starting another command.</p>
+
+<h2>7. ESP-NOW Interface</h2>
+
+<h3>7.1 Radio Configuration</h3>
+
+<p>The current sender configuration is:</p>
+
+<table>
+<thead>
+<tr>
+<th> Setting </th>
+<th> Current value </th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td> Target </td>
+<td> Original ESP32 </td>
+</tr>
+<tr>
+<td> Wi-Fi mode/interface </td>
+<td> Station / <code>WIFI_IF_STA</code> </td>
+</tr>
+<tr>
+<td> Wi-Fi channel </td>
+<td> 1 </td>
+</tr>
+<tr>
+<td> Secondary channel </td>
+<td> None </td>
+</tr>
+<tr>
+<td> Destination MAC </td>
+<td> <code>&lt;RECEIVER_MAC&gt;</code> </td>
+</tr>
+<tr>
+<td> Frame type </td>
+<td> Unicast, despite the variable name <code>BROADCAST_MAC</code> </td>
+</tr>
+<tr>
+<td> Application payload length </td>
+<td> 32 bytes </td>
+</tr>
+<tr>
+<td> Peer encryption </td>
+<td> Disabled </td>
+</tr>
+<tr>
+<td> ESP-NOW connectionless power-save feature </td>
+<td> Disabled </td>
+</tr>
+<tr>
+<td> Long-range mode </td>
+<td> Not enabled </td>
+</tr>
+</tbody>
+</table>
+
+
+<p>The receiving radio must:</p>
+
+<ol>
+<li>Support ESP-NOW.</li>
+<li>Be active on Wi-Fi channel 1.</li>
+<li>Use the interface whose MAC address is exactly
+<code>&lt;RECEIVER_MAC&gt;</code>, or the sender destination must be rebuilt with the
+receiver&rsquo;s active-interface MAC.</li>
+<li>Register an ESP-NOW receive callback.</li>
+</ol>
+
+
+<p>The sender does not register an ESP-NOW receive callback. Its ESP-NOW interface
+is one-way and cannot accept commands or acknowledgments at the application
+level.</p>
+
+<p>The sender calls <code>esp_now_send()</code> with the destination peer. A sender callback
+status of <code>Success</code> means a link-layer acknowledgment was received. <code>Fail</code>
+usually means the destination interface/MAC is wrong, the receiver is absent,
+or the radios are on different channels.</p>
+
+<h3>7.2 Application Payload Format</h3>
+
+<p>The ESP-NOW application payload is exactly this packed structure:</p>
+
+<pre><code>typedef struct {
+    uint8_t payload[32];
+} __attribute__((packed)) espnow_data_t;
+</code></pre>
+
+<p>All 32 bytes are a custom XOR-encrypted copy of the output register:</p>
+
+<pre><code>frame_payload[i] = output_register[i] XOR keystream_byte()
+</code></pre>
+
+<p>There are no other application-level bytes.</p>
+
+<h3>7.3 Custom XOR Keystream</h3>
+
+<p>At sender boot:</p>
+
+<ol>
+<li>The sender generates 105 random bytes using <code>esp_fill_random()</code>.</li>
+<li>A global keystream index starts at 0.</li>
+<li>Every transmitted payload consumes 32 consecutive keystream bytes.</li>
+<li>The index wraps modulo 105 and is not reset between frames.</li>
+</ol>
+
+
+<p>For zero-based send-attempt number <code>n</code> and payload offset <code>i</code>:</p>
+
+<pre><code>keystream_index = (32 * n + i) mod 105
+received[n][i] = output[n][i] XOR keystream[keystream_index]
+</code></pre>
+
+<p>The keystream is newly randomized on every sender boot.</p>
+
+<p>The sender consumes the next 32 keystream bytes before calling
+<code>esp_now_send()</code>. Consequently, the index advances even if queuing fails, the
+receiver is offline, or the frame is lost. A receiver cannot reliably infer the
+keystream position by counting only successfully received frames.</p>
+
+<p>This custom XOR operation is separate from ESP-NOW peer encryption.</p>
+
+<h2>8. Integration Requirements</h2>
+
+<h3>8.1 GPIO Command Controller Checklist</h3>
+
+<ul>
+<li>Use 3.3 V logic and a common ground.</li>
+<li>Connect all 8 data lines, both command-enable lines, write-enable, clock, and
+preferably all 4 error lines.</li>
+<li>Configure controller-driven signals as outputs with defined boot levels.</li>
+<li>Detect falling edges on the sender clock.</li>
+<li>Place <code>DATA_1</code> at bit 7 and <code>DATA_8</code> at bit 0.</li>
+<li>Send 16-bit values big-endian.</li>
+<li>Follow the extra state-transition falling edges; do not send bytes on
+consecutive falling edges unless the timeline calls for it.</li>
+<li>Keep both command-enable signals high for the entire read phase.</li>
+<li>Release command-enable before execution.</li>
+<li>Hold write-enable high through the falling edge that executes a memory
+operation.</li>
+<li>Wait for error code 0 before starting a transaction.</li>
+</ul>
+
+
+<h3>8.2 ESP-NOW Receiver Checklist</h3>
+
+<ul>
+<li>Use channel 1.</li>
+<li>Ensure the receiver&rsquo;s active interface MAC matches the sender destination.</li>
+<li>Accept only 32-byte frames from the expected sender.</li>
+<li>Implement the custom 105-byte XOR keystream handling if plaintext is needed.</li>
+<li>Do not expect acknowledgments, requests, sequence numbers, or retries at the
+application level.</li>
+</ul>
+
+
+<h2>9. Implementation Notes</h2>
+
+<p>These behaviors are important when implementing against the firmware as it
+exists:</p>
+
+<ul>
+<li>The code always sends 32 bytes every 32 falling edges.</li>
+<li>The output payload cannot be decrypted after a reboot using a previously
+learned keystream because the 105 bytes are regenerated.</li>
+<li>GPIO inputs have no internal pulls.</li>
+</ul>
+
+
+<p>When changing any of these behaviors, update this document and both endpoints
+together.</p>
+
+</body>
+</html>

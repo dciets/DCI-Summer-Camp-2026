@@ -1,0 +1,57 @@
+name: Moustiques et abeilles - le café du matin
+author: Youllou
+category: IoT
+
+type: dynamic
+
+extra: 
+  initial: 500
+  decay: 100
+  minimum: 20
+  deployment_info:
+    individual_instance: false
+    can_be_reset: false
+    services:
+      - type: tcp
+        port: 1883
+        label: MQTT Broker
+description: |-
+  ## Description (français)
+  Claude Gérard-Prince Tremblay avait automatisé absolument tout au camp.
+  La cafetière, les portes, la clôture électrique. Tout passait par son
+  infrastructure IoT maison. Depuis sa disparition, personne n'a osé y toucher.
+
+  Les systèmes tournent encore. Le broker aussi.
+
+  On raconte qu'il tenait un journal. Qu'il le dictait à sa cafetière chaque
+  matin à 7h32, avant même que le camp se réveille. Si c'est vrai, c'est
+  quelque part là-dedans.
+
+
+  > *"Café prêt. Les moustiquent semblent enervés ce matin. Trop enervés."*
+
+  ## Description (english)
+  Claude Gérard-Prince Tremblay had automated absolutely everything at camp.
+  The coffee maker, the doors, the electric fence. Everything went through his
+  homemade IoT infrastructure. Since his disappearance, no one has dared to touch it.
+
+  The systems are still running. The broker too.
+
+  They say he kept a journal. That he dictated it to his coffee maker every
+  morning at 7:32, before even the camp woke up. If that's true, it's
+  somewhere in there.
+
+  **Connection:** `<URL>:1883`
+
+  > *"Coffee ready. The mosquitoes seem agitated this morning. Too agitated."*
+
+flags:
+- DCI{dU-C4f3-3t-d3S-M4r1nG0u1ns-JZtPUnuH}
+
+tags:
+- Youllou
+- IoT
+
+requirements:
+- Règles
+- "Mais que se passe-t-il ici ???"

@@ -1,0 +1,59 @@
+{
+    "header": {
+        "player_position": [
+            20,
+            20
+        ],
+        "bg": "bg_1"
+    },
+    "objects": [
+        {
+            "x": 0,
+            "y": 208,
+            "width": 32,
+            "height": 32,
+            "sprite": "dirt_2",
+            "quantity": 10,
+            "type": "GROUND"
+        },
+        {
+            "x": 216,
+            "y": 144,
+            "width": 64,
+            "height": 64,
+            "sprite": "factory_4",
+            "quantity": 1,
+            "type": "FACTORY"
+        },
+        {
+            "x": 248,
+            "y": 192,
+            "width": 16,
+            "height": 8,
+            "sprite": "pannel_1",
+            "quantity": 1,
+            "type": "INTERACTIVE",
+            "properties": {
+                "interactive_id": 5
+            }
+        },
+        {
+            "x": 255,
+            "y": 200,
+            "width": 0,
+            "height": 0,
+            "sprite": "pannel_stand_1",
+            "quantity": 1,
+            "type": "DECORATION"
+        },
+        {
+            "x": 280,
+            "y": 192,
+            "width": 32,
+            "height": 16,
+            "sprite": "victory_flag_1",
+            "quantity": 1,
+            "type": "VICTORY_FLAG"
+        }
+    ]
+}

@@ -1,0 +1,13 @@
+services:
+  whack:
+    build: ../server
+    environment:
+      - Flag=DCI{wh4ck_th3_m0le_w1th_fr1da}
+    ports:
+      - 443:19933
+    networks:
+      - test_network
+
+networks:
+  test_network:
+    internal: false

@@ -1,0 +1,27 @@
+﻿name: Miam, des guimauves!
+author: Vos moniteurs
+category: Misc
+
+type: dynamic
+
+extra:
+  initial: 500
+  decay: 20
+  minimum: 100
+
+
+description: |-
+  ## Description (français)
+
+  Filme ton meilleur trick de guimauve, et soumets la vidéo dans le channel #trick-de-guimauves ou ouvrez un ticket avec "trick-de-guimauves [Nom d'équipe]" comme description.
+
+  ## Description (english)
+
+  Film your best marshmallow trick, and submit the video in the #trick-de-guimauves channel or open a ticket with "trick-de-guimauves [Team Name]" as description.
+
+flags:
+- DCI{J4D0RE_L3S_GU1MAUV3S_YUMM3RS_49EBF91A}
+
+requirements:
+- Règles
+- "Mais que se passe-t-il ici ???"

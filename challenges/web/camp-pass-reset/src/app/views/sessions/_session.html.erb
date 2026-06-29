@@ -1,0 +1,29 @@
+<section id="<%= dom_id session %>" class="recovery-card">
+  <div class="recovery-card__header">
+    <div>
+      <p class="eyebrow">SoundCamp Verification</p>
+      <h1>Verify account ownership</h1>
+    </div>
+    <p class="session-token">Recovery ID: <span><%= session.uid %></span></p>
+  </div>
+
+  <div class="progress-meta">
+    <p>Checkpoint <strong><%= session.step %></strong> of <strong><%= Question.all.size %></strong></p>
+    <p>An incorrect answer restarts the verification sequence.</p>
+  </div>
+
+  <div class="question-panel">
+    <h2><%= session.question.prompt %></h2>
+    <p>Select the response saved for this account verification step.</p>
+  </div>
+
+  <%= form_for session, html: { class: "choice-grid" } do |f| %>
+    <% session.question.choices.each do |choice| %>
+      <%= f.submit choice, class: "choice-button" %>
+    <% end %>
+  <% end %>
+
+  <div class="recovery-card__footer">
+    <%= link_to "Cancel and return to home", root_path, class: "text-link" %>
+  </div>
+</section>

@@ -1,0 +1,45 @@
+services:
+  morse-traefik:
+    image: traefik:latest
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - external
+      - internal
+    command:
+      - "--log.level=INFO"
+      - "--accesslog=true"
+      - "--providers.docker=true"
+      - "--providers.docker.exposedbydefault=false"
+      - "--providers.docker.network=internal"
+      - "--entryPoints.web.address=:80"
+    ports:
+      - "8080:80"
+    volumes:
+      - "/var/run/docker.sock:/var/run/docker.sock:ro"
+
+  morse-app:
+    build: .
+    restart: unless-stopped
+    ipc: none
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - internal
+    environment:
+      - NODE_ENV=production
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.morse-app.rule=HostRegexp(`.*`)"
+      - "traefik.http.routers.morse-app.entrypoints=web"
+      - "traefik.http.routers.morse-app.service=morse-app"
+      - "traefik.http.services.morse-app.loadbalancer.server.port=3000"
+
+networks:
+  external:
+    name: external
+  internal:
+    name: internal
+    internal: true

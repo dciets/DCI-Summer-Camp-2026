@@ -1,0 +1,31 @@
+﻿name: NanoControl - Superuser (3/7) 
+author: Atlantis11656
+category: PWN
+
+type: dynamic
+
+extra: 
+  initial: 500
+  decay: 20
+  minimum: 100
+
+description: |-
+  ## Description (français)
+
+  Le client d'accès aux identifiants mentionne quelque chose à propos d'un token superuser, pense-tu pouvoir le récupérer? Je sens qu'il sera utile dans le futur...
+
+  ## Description (english)
+
+  The credentials access client mentions something about a superuser token, do you think you can retrieve it? I feel like it will be useful in the future...
+
+flags:
+- DCI{3-3e7fdbd7-27d8-4eb2-9b61-7b25cef86853}
+
+tags:
+- Atlantis11656
+- pwn
+
+requirements:
+- Règles
+- "Mais que se passe-t-il ici ???"
+- "NanoControl - Credentials (1/7)"

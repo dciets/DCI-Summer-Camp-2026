@@ -1,0 +1,73 @@
+name: "Moustiques et abeilles - Dashboard de contrôle"
+author: "Youllou"
+category: IoT
+
+description: |-
+  ## Description (français)
+  Claude Gérard-Prince Tremblay avait mis en place un dashboard Node-RED
+  pour administrer l'infrastructure du camp. Depuis sa disparition, le
+  panel tourne encore — mais personne ne connaît les credentials.
+
+  Quelqu'un a exporté les flows avant de partir. Le fichier traîne quelque
+  part dans les affaires du camp.
+
+  Trouve comment accéder au panel admin. Ce qu'il publie sur le broker
+  interne contient la prochaine pièce du Protocole Arcturus.
+
+  **Instance live :** `<URL>/api`
+  **Flow exporté :** [flows.json]
+
+  > *"Panel de contrôle interne. Accès restreint. — CGP Tremblay"*
+
+  ## Description (english)
+  Claude Gérard-Prince Tremblay had set up a Node-RED dashboard to manage the
+  camp's infrastructure. Since his disappearance, the panel is still running —
+  but no one knows the credentials.
+
+  Someone exported the flows before leaving. The file is lying around somewhere
+  in the camp's belongings.
+
+  Find how to access the admin panel. What it publishes on the internal broker
+  contains the next piece of the Arcturus Protocol.
+
+  **Live instance:** `<URL>/api`
+  **Exported flow:** [flows.json]
+
+  > *"Internal control panel. Restricted access. — CGP Tremblay"*
+
+
+type: dynamic
+extra: 
+  initial: 500
+  decay: 20
+  minimum: 100
+  deployment_info:
+    individual_instance: false
+    can_be_reset: false
+    services:
+      - type: tcp
+        port: 1882
+        label: Node-RED Dashboard
+      - type: tcp
+        port: 1885
+        label: MQTT Broker
+
+
+flags:
+  - type: static
+    content: "DCI{n0d3r3d_4dm1n_t0_mqtt_pwn3d-hrvX4gsD}"
+    data: case_insensitive
+
+requirements:
+  - Règles
+  - "Mais que se passe-t-il ici ???"
+  - Moustiques et abeilles - Le réseau des insectes
+
+tags:
+  - Youllou
+  - node-red
+  - mqtt
+  - iot
+
+files:
+  - flows.json

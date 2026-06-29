@@ -1,0 +1,49 @@
+name: Generate CTF badges
+on:
+  push:
+    branches:
+      - main
+      - badges-test
+
+permissions:
+  contents: write
+
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install python dependencies
+        run: |
+          pip install -r requirements.txt
+
+      - name: Create "badges" branch
+        continue-on-error: true
+        run: |
+          git fetch
+          git branch badges --force
+          git checkout badges
+
+      - name: Generate badges and charts
+        run: |
+          python ctf.py stats --generate-badges --charts
+
+      - name: Git commit && git push
+        run: |
+          
+
+          if [ -d .badges ]; then
+            git add .badges
+          fi
+          if [ -d .charts ]; then
+            git add .charts
+          fi
+
+          git config user.email "summercamp@dci.aeets.com"
+          git config user.name "Badge Bot (Github Actions)"
+
+          git diff --cached --quiet || git commit -m "Update badges and charts"
+          git push origin badges --force
+

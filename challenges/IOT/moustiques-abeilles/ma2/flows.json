@@ -1,0 +1,279 @@
+[
+  {
+    "id": "tab-arcturus",
+    "type": "tab",
+    "label": "Système Camp — Claude GPT",
+    "disabled": false,
+    "info": "Flows de gestion du camp. Dernière modification : Claude Gérard-Prince Tremblay, 2026-07-08."
+  },
+
+  {
+    "id": "inject-cafetiere-ping",
+    "type": "inject",
+    "z": "tab-arcturus",
+    "name": "Ping cafetière (30s)",
+    "props": [{"p": "payload"}, {"p": "topic", "vt": "str"}],
+    "repeat": "30",
+    "payload": "{\"reservoir_ok\":true,\"chauffe\":false,\"attente_commande\":true}",
+    "payloadType": "json",
+    "topic": "camp/cafetiere/ping",
+    "x": 120, "y": 80,
+    "wires": [["mqtt-pub-local"]]
+  },
+
+  {
+    "id": "inject-meteo",
+    "type": "inject",
+    "z": "tab-arcturus",
+    "name": "Météo (60s)",
+    "props": [{"p": "payload"}, {"p": "topic", "vt": "str"}],
+    "repeat": "60",
+    "payload": "{\"temp_c\":24,\"humidite\":71,\"vent_kmh\":12,\"conditions\":\"ensoleille\",\"uv_index\":6}",
+    "payloadType": "json",
+    "topic": "camp/meteo/actuelle",
+    "x": 120, "y": 160,
+    "wires": [["mqtt-pub-local"]]
+  },
+
+  {
+    "id": "inject-menu",
+    "type": "inject",
+    "z": "tab-arcturus",
+    "name": "Menu cantine (7h quotidien)",
+    "props": [{"p": "payload"}, {"p": "topic", "vt": "str"}],
+    "repeat": "",
+    "crontab": "0 7 * * *",
+    "payload": "{\"dejeuner\":\"crepes et fruits\",\"diner\":\"spaghetti bolognese\",\"souper\":\"hotdog et salade\"}",
+    "payloadType": "json",
+    "topic": "camp/cuisine/menu_jour",
+    "x": 120, "y": 240,
+    "wires": [["mqtt-pub-local"]]
+  },
+
+  {
+    "id": "inject-portes-matin",
+    "type": "inject",
+    "z": "tab-arcturus",
+    "name": "Déverrouillage portes (7h)",
+    "props": [{"p": "payload"}],
+    "repeat": "",
+    "crontab": "0 7 * * *",
+    "payload": "{}",
+    "payloadType": "json",
+    "x": 120, "y": 320,
+    "wires": [["func-portes"]]
+  },
+  {
+    "id": "func-portes",
+    "type": "function",
+    "z": "tab-arcturus",
+    "name": "Router vers chalets A et B",
+    "func": "var chalets = ['chalet_a', 'chalet_b'];\nfor (var i = 0; i < chalets.length; i++) {\n    node.send({topic: 'camp/portes/' + chalets[i] + '/status', payload: {verrouillee: false, source: 'schedule'}});\n}\nreturn null;",
+    "outputs": 1,
+    "x": 360, "y": 320,
+    "wires": [["mqtt-pub-local"]]
+  },
+
+  {
+    "id": "inject-acces-portes",
+    "type": "inject",
+    "z": "tab-arcturus",
+    "name": "Logs accès portes (15s)",
+    "props": [{"p": "payload"}],
+    "repeat": "15",
+    "payload": "{}",
+    "payloadType": "json",
+    "x": 120, "y": 400,
+    "wires": [["func-acces-portes"]]
+  },
+  {
+    "id": "func-acces-portes",
+    "type": "function",
+    "z": "tab-arcturus",
+    "name": "Simuler log accès aléatoire",
+    "func": "var moniteurs = ['Beatrice Laroche','Felix Surprenant','Marie-Claude Potvin','Jordan Beauchemin','Alexia Forget'];\nvar portes = ['entree','chalet_a','chalet_b','cuisine'];\nvar mon = moniteurs[Math.floor(Math.random() * moniteurs.length)];\nvar porte = portes[Math.floor(Math.random() * portes.length)];\nmsg.topic = 'camp/portes/' + porte + '/acces';\nmsg.payload = {heure: new Date().toTimeString().slice(0,8), moniteur: mon, acces: 'autorise'};\nreturn msg;",
+    "outputs": 1,
+    "x": 360, "y": 400,
+    "wires": [["mqtt-pub-local"]]
+  },
+
+  {
+    "id": "inject-cloture",
+    "type": "inject",
+    "z": "tab-arcturus",
+    "name": "Capteurs clôture (10s)",
+    "props": [{"p": "payload"}],
+    "repeat": "10",
+    "payload": "{}",
+    "payloadType": "json",
+    "x": 120, "y": 480,
+    "wires": [["func-cloture"]]
+  },
+  {
+    "id": "func-cloture",
+    "type": "function",
+    "z": "tab-arcturus",
+    "name": "Vérifier tension clôture",
+    "func": "var secteurs = ['nord','sud','est','ouest'];\nvar sec = secteurs[Math.floor(Math.random() * secteurs.length)];\nvar tension = 218 + Math.floor(Math.random() * 6);\nmsg.topic = 'camp/cloture/capteurs/' + sec;\nmsg.payload = {secteur: sec, tension_v: tension, anomalie: false};\nreturn msg;",
+    "outputs": 1,
+    "x": 360, "y": 480,
+    "wires": [["mqtt-pub-local"]]
+  },
+
+  {
+    "id": "inject-temperature",
+    "type": "inject",
+    "z": "tab-arcturus",
+    "name": "Température chalets (20s)",
+    "props": [{"p": "payload"}],
+    "repeat": "20",
+    "payload": "{}",
+    "payloadType": "json",
+    "x": 120, "y": 560,
+    "wires": [["func-temperature"]]
+  },
+  {
+    "id": "func-temperature",
+    "type": "function",
+    "z": "tab-arcturus",
+    "name": "Publier temp chalets A B C",
+    "func": "var chalets = ['a','b','c'];\nfor (var i = 0; i < chalets.length; i++) {\n    node.send({\n        topic: 'camp/chalets/' + chalets[i] + '/temperature',\n        payload: {temp_c: 21 + Math.floor(Math.random() * 6), ventilateur: false}\n    });\n}\nreturn null;",
+    "outputs": 1,
+    "x": 360, "y": 560,
+    "wires": [["mqtt-pub-local"]]
+  },
+
+  {
+    "id": "inject-reseau",
+    "type": "inject",
+    "z": "tab-arcturus",
+    "name": "Stats réseau (25s)",
+    "props": [{"p": "payload"}],
+    "repeat": "25",
+    "payload": "{}",
+    "payloadType": "json",
+    "x": 120, "y": 640,
+    "wires": [["func-reseau"]]
+  },
+  {
+    "id": "func-reseau",
+    "type": "function",
+    "z": "tab-arcturus",
+    "name": "Générer stats réseau",
+    "func": "msg.topic = 'camp/reseau/stats';\nmsg.payload = {\n    clients: 12 + Math.floor(Math.random() * 10),\n    bande_passante_mbps: 38 + Math.floor(Math.random() * 20)\n};\nreturn msg;",
+    "outputs": 1,
+    "x": 360, "y": 640,
+    "wires": [["mqtt-pub-local"]]
+  },
+
+  {
+    "id": "inject-faune",
+    "type": "inject",
+    "z": "tab-arcturus",
+    "name": "Alerte faune (60s)",
+    "props": [{"p": "payload"}],
+    "repeat": "60",
+    "payload": "{}",
+    "payloadType": "json",
+    "x": 120, "y": 720,
+    "wires": [["func-faune"]]
+  },
+  {
+    "id": "func-faune",
+    "type": "function",
+    "z": "tab-arcturus",
+    "name": "Alerte insectes périmètre",
+    "func": "msg.topic = 'camp/alertes/faune';\nmsg.payload = {\n    type: 'insectes',\n    zone: 'perimetre_nord',\n    niveau: 'inhabituel',\n    note: 'comportement_anormal_signale'\n};\nreturn msg;",
+    "outputs": 1,
+    "x": 360, "y": 720,
+    "wires": [["mqtt-pub-local"]]
+  },
+
+  {
+    "id": "mqtt-pub-local",
+    "type": "mqtt out",
+    "z": "tab-arcturus",
+    "name": "→ Broker public (localhost)",
+    "topic": "",
+    "qos": "0",
+    "retain": "false",
+    "broker": "broker-public",
+    "x": 620, "y": 400,
+    "wires": []
+  },
+
+  {
+    "id": "comment-nanobot",
+    "type": "comment",
+    "z": "tab-arcturus",
+    "name": "// MODIFIÉ PAR PROCESSUS INCONNU — 2026-07-09 03:22:07",
+    "info": "",
+    "x": 240, "y": 820,
+    "wires": []
+  },
+
+  {
+    "id": "inject-arcturus",
+    "type": "inject",
+    "z": "tab-arcturus",
+    "name": "Rapport système (15min)",
+    "props": [{"p": "payload"}],
+    "repeat": "900",
+    "payload": "{}",
+    "payloadType": "json",
+    "x": 120, "y": 880,
+    "wires": [["func-arcturus"]]
+  },
+  {
+    "id": "func-arcturus",
+    "type": "function",
+    "z": "tab-arcturus",
+    "name": "Agréger statut système",
+    "func": "msg.topic = 'camp/system/rapport';\nmsg.payload = {\n    timestamp: new Date().toISOString(),\n    cafetiere: 'ok',\n    cloture: 'ok',\n    portes: 'ok',\n    nanobots: 'nominal'\n};\nreturn msg;",
+    "outputs": 1,
+    "x": 360, "y": 880,
+    "wires": [["mqtt-pub-secure"]]
+  },
+  {
+    "id": "mqtt-pub-secure",
+    "type": "mqtt out",
+    "z": "tab-arcturus",
+    "name": "→ Broker sécurisé Arcturus",
+    "topic": "",
+    "qos": "1",
+    "retain": "true",
+    "broker": "broker-arcturus",
+    "x": 600, "y": 880,
+    "wires": []
+  },
+
+  {
+    "id": "broker-public",
+    "type": "mqtt-broker",
+    "name": "Broker public camp",
+    "broker": "Moustiques-et-abeilles-NodeRed-a-labandon.ctf",
+    "port": "1883",
+    "clientid": "nodered-camp",
+    "usetls": false,
+    "compatmode": false,
+    "keepalive": "60",
+    "cleansession": true,
+    "credentials": {}
+  },
+  {
+    "id": "broker-arcturus",
+    "type": "mqtt-broker",
+    "name": "Broker sécurisé — système interne",
+    "broker": "Moustiques-et-abeilles-NodeRed-a-labandon.ctf",
+    "port": "8883",
+    "clientid": "nodered-arcturus",
+    "usetls": false,
+    "compatmode": false,
+    "keepalive": "60",
+    "cleansession": true,
+    "credentials": {
+      "user": "arcturus",
+      "password": "FIRMWARE-EST-1407"
+    }
+  }
+]

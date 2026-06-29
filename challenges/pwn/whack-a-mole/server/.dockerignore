@@ -1,0 +1,5 @@
+# Keep build context lean and avoid copying host build outputs (which carry
+# absolute paths) into the image. .env / docker-entrypoint.sh are intentionally
+# NOT ignored — they are baked into the image.
+**/bin/
+**/obj/

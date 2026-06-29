@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>NanoControl</title>
+    <link rel="stylesheet" href="./index.css" />
+</head>
+
+<body>
+    <main class="shell">
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">NanoControl</p>
+                <h1>Control Dashboard</h1>
+            </div>
+            <div class="global-state">
+                <span class="pulse"></span>
+                <span id="sync-label">SYNC 0.0s</span>
+                <strong>CONTROL LINK NOMINAL</strong>
+            </div>
+        </header>
+
+        <section class="overview" aria-label="Service summary">
+            <div class="metric">
+                <span>Services</span>
+                <strong id="service-count">6</strong>
+                <small>5 online, 1 isolated</small>
+            </div>
+            <div class="metric">
+                <span>Internal Networks</span>
+                <strong>3</strong>
+                <small>bridge isolation active</small>
+            </div>
+            <div class="metric">
+                <span>Deployment State</span>
+                <strong class="locked">LOCKED</strong>
+                <small>state key required</small>
+            </div>
+            <div class="metric">
+                <span>Nanobot Hives</span>
+                <strong id="hive-count">944493</strong>
+                <small>99.99% uptime</small>
+            </div>
+        </section>
+
+        <section class="grid">
+            <div class="panel service-panel">
+                <div class="panel-head">
+                    <h2>Service Matrix</h2>
+                    <span>src topology</span>
+                </div>
+                <div class="services" id="services"></div>
+            </div>
+
+            <div class="panel map-panel">
+                <div class="panel-head">
+                    <h2>Network Segments</h2>
+                    <span>emulated routes</span>
+                </div>
+                <div class="network-map">
+                    <div class="topology-node public">dev_cred_access_control_server</div>
+                    <div class="topology-node client">cred_access_control_client</div>
+                    <div class="wire wire-client-private"></div>
+                    <div class="topology-node private">private_cred_access_control_server</div>
+                    <div class="topology-node app-client">nanocontrol_client</div>
+                    <div class="wire wire-app"></div>
+                    <div class="machine-group"><span>same machine</span></div>
+                    <div class="topology-node app-server">nanocontrol_server</div>
+                    <div class="wire wire-control"></div>
+                    <div class="topology-node control">control_server</div>
+                    <div class="wire wire-db"></div>
+                    <div class="topology-node db">db_server</div>
+                </div>
+            </div>
+
+            <div class="panel command-panel">
+                <div class="panel-head">
+                    <h2>Logs</h2>
+                    <span id="console-state">standby</span>
+                </div>
+                <div class="command-row" id="log-source-buttons"></div>
+                <pre id="terminal" aria-live="polite"></pre>
+            </div>
+
+            <div class="panel telemetry-panel">
+                <div class="panel-head">
+                    <h2>Hive Telemetry</h2>
+                    <span>live model</span>
+                </div>
+                <div class="gauge-row">
+                    <div class="gauge">
+                        <canvas id="cpu-chart" width="180" height="180"></canvas>
+                        <strong id="cpu-value">85.3%</strong>
+                        <span>CPU</span>
+                    </div>
+                    <div class="gauge">
+                        <canvas id="mem-chart" width="180" height="180"></canvas>
+                        <strong id="mem-value">512 GB</strong>
+                        <span>Memory</span>
+                    </div>
+                </div>
+                <div class="bars">
+                    <label>
+                        <span>Network</span>
+                        <b id="net-value">126 Gbps</b>
+                        <i><em id="net-bar"></em></i>
+                    </label>
+                    <label>
+                        <span>Simulation downtime</span>
+                        <b id="sim-value">0.01%</b>
+                        <i><em id="sim-bar"></em></i>
+                    </label>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="./index.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,29 @@
+<% content_for :title, "SoundCamp Account Access" %>
+
+<main class="hero-layout">
+	<% if notice.present? %>
+		<p class="notice-banner"><%= notice %></p>
+	<% end %>
+
+	<section class="hero-card hero-card--primary">
+		<p class="eyebrow">SoundCamp Access Portal</p>
+		<h1>SoundCamp account access</h1>
+		<p class="lead">
+			Use this page to start account recovery and verify ownership details.
+			Complete each verification step in order to restore full access.
+		</p>
+
+		<div class="hero-actions">
+			<%= link_to "Start recovery", new_session_path, class: "button button--primary" %>
+		</div>
+	</section>
+
+	<section class="hero-card hero-card--secondary">
+		<h2>Access notes</h2>
+		<ul class="status-list">
+			<li>Verification is required for each recovery attempt.</li>
+			<li>An incorrect answer restarts the verification sequence.</li>
+			<li>Use a current recovery session to continue from your last step.</li>
+		</ul>
+	</section>
+</main>

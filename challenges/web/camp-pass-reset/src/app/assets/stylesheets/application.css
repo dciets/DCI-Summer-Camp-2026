@@ -1,0 +1,256 @@
+:root {
+	--bg-main: #cbc2a8;
+	--bg-panel: #e9e1cc;
+	--bg-panel-alt: #dfd6bc;
+	--line-dark: #7a725f;
+	--line-light: #f8f1dd;
+	--text-main: #2b281f;
+	--text-muted: #5b5548;
+	--link: #0f3f7d;
+	--notice-bg: #efe3bb;
+	--notice-border: #8d8366;
+	--btn-bg: #d7cfb6;
+	--btn-press: #c5bca2;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+html,
+body {
+	min-height: 100%;
+}
+
+body {
+	margin: 0;
+	background: var(--bg-main);
+	color: var(--text-main);
+	font-family: Tahoma, Verdana, Arial, "MS Sans Serif", sans-serif;
+	font-size: 13px;
+	line-height: 1.4;
+}
+
+a {
+	color: var(--link);
+}
+
+.page-shell {
+	width: min(860px, calc(100% - 12px));
+	margin: 8px auto 16px;
+	padding: 0;
+	border: 1px solid var(--line-dark);
+	background: #d8cfb4;
+	box-shadow: inset 1px 1px 0 var(--line-light);
+}
+
+.page-shell::before {
+	content: "SOUNDCAMP ACCOUNT SYSTEM";
+	display: block;
+	padding: 6px 8px;
+	font-size: 11px;
+	font-weight: bold;
+	letter-spacing: 0.08em;
+	color: #f6f3e8;
+	background: #66604e;
+	border-bottom: 1px solid #4f4a3b;
+}
+
+.hero-layout,
+.recovery-layout {
+	display: block;
+	padding: 8px;
+}
+
+.hero-card,
+.recovery-card {
+	margin: 0 0 8px;
+	padding: 10px;
+	background: var(--bg-panel);
+	border: 1px solid var(--line-dark);
+	box-shadow: inset 1px 1px 0 var(--line-light);
+}
+
+.hero-card--secondary {
+	background: var(--bg-panel-alt);
+}
+
+.eyebrow {
+	margin: 0 0 4px;
+	font-size: 10px;
+	text-transform: uppercase;
+	letter-spacing: 0.12em;
+	font-weight: bold;
+	color: var(--text-muted);
+}
+
+h1,
+h2,
+p {
+	margin-top: 0;
+}
+
+h1 {
+	margin-bottom: 8px;
+	font-size: 22px;
+	line-height: 1.1;
+	font-family: Arial, Helvetica, sans-serif;
+	font-weight: bold;
+	letter-spacing: 0.02em;
+}
+
+h2 {
+	margin-bottom: 6px;
+	font-size: 17px;
+	line-height: 1.2;
+	font-family: Arial, Helvetica, sans-serif;
+}
+
+.lead,
+.question-panel p,
+.support-copy,
+.progress-meta,
+.status-list,
+.session-token {
+	color: var(--text-muted);
+}
+
+.hero-actions,
+.inline-links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	align-items: center;
+}
+
+.button,
+.choice-button {
+	appearance: none;
+	display: inline-block;
+	text-decoration: none;
+	font: inherit;
+	color: #262218;
+	background: var(--btn-bg);
+	border-top: 1px solid #f8f0d9;
+	border-left: 1px solid #f8f0d9;
+	border-right: 1px solid #8a826c;
+	border-bottom: 1px solid #8a826c;
+	padding: 5px 10px;
+	cursor: pointer;
+	border-radius: 0;
+}
+
+.button:hover,
+.choice-button:hover {
+	background: #d1c8ae;
+}
+
+.button:active,
+.choice-button:active {
+	background: var(--btn-press);
+	border-top: 1px solid #8a826c;
+	border-left: 1px solid #8a826c;
+	border-right: 1px solid #f8f0d9;
+	border-bottom: 1px solid #f8f0d9;
+}
+
+.button--primary {
+	font-weight: bold;
+}
+
+.text-link {
+	text-decoration: underline;
+	text-underline-offset: 1px;
+}
+
+.notice-banner {
+	margin: 8px;
+	padding: 7px 8px;
+	background: var(--notice-bg);
+	border: 1px solid var(--notice-border);
+	font-weight: bold;
+	color: #3e392b;
+}
+
+.status-list {
+	margin: 0;
+	padding-left: 18px;
+}
+
+.status-list li + li {
+	margin-top: 4px;
+}
+
+.recovery-card__header,
+.progress-meta,
+.recovery-card__footer {
+	display: flex;
+	justify-content: space-between;
+	align-items: flex-start;
+	gap: 8px;
+}
+
+.session-token {
+	margin: 0;
+	max-width: 30ch;
+	font-size: 11px;
+	text-align: right;
+}
+
+.session-token span {
+	display: block;
+	margin-top: 2px;
+	font-family: "Courier New", Courier, monospace;
+	font-size: 12px;
+	word-break: break-all;
+	color: #353122;
+}
+
+.progress-meta {
+	margin: 10px 0;
+	padding: 8px 0;
+	border-top: 1px solid #a8a084;
+	border-bottom: 1px solid #a8a084;
+}
+
+.progress-meta p {
+	margin: 0;
+}
+
+.question-panel {
+	margin-bottom: 10px;
+	padding: 0;
+}
+
+.choice-grid {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 6px;
+}
+
+.choice-button {
+	width: 100%;
+	text-align: left;
+	background: #ddd4b9;
+	padding: 6px 8px;
+}
+
+@media (max-width: 820px) {
+	.page-shell {
+		width: min(100% - 8px, 860px);
+	}
+
+	.choice-grid {
+		grid-template-columns: 1fr;
+	}
+
+	.recovery-card__header,
+	.progress-meta,
+	.recovery-card__footer {
+		flex-direction: column;
+	}
+
+	.session-token {
+		text-align: left;
+	}
+}

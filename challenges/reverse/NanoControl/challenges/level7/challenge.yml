@@ -1,0 +1,30 @@
+﻿name: NanoControl - Full access (7/7) 
+author: Atlantis11656
+category: Privilege Escalation
+
+type: dynamic
+
+extra: 
+  initial: 500
+  decay: 20
+  minimum: 100
+
+description: |-
+  ## Description (français)
+
+  Maintenant que nous avons accès au compte de claude, il reste qu'à avoir les accès root pour en finir!
+  
+  ## Description (english)
+
+  Now that we have access to the claude's account, all that's left is to get the root access to finish it off!
+flags:
+- DCI{7-27c8877d-b8b9-4f82-ba3d-9d223ee4b0f4}
+
+tags:
+- Atlantis11656
+- privesc
+
+requirements:
+- Règles
+- "Mais que se passe-t-il ici ???"
+- "NanoControl - Who was there? (6/7)"

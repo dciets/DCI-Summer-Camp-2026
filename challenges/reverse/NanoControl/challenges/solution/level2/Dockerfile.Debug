@@ -1,0 +1,29 @@
+FROM ubuntu:20.04 AS builder
+WORKDIR /build
+
+COPY application_client_debug.c .
+
+RUN apt-get update && apt-get install -y build-essential
+
+RUN gcc -O2 -fstack-protector-all -D_FORTIFY_SOURCE=3 -fpie -pie -g -Wl,-z,relro -Wl,-z,now -Wl,-z,noexecstack application_client_debug.c -o nanocontrol
+
+
+FROM scratch AS export
+COPY --from=builder /build/nanocontrol /nanocontrol
+
+FROM ubuntu:20.04
+WORKDIR /app
+
+RUN apt-get update && apt-get install -y gdbserver binutils file procps socat
+ENV LANG=C.UTF-8 \
+LC_ALL=C.UTF-8 \
+PYTHONIOENCODING=UTF-8 \
+TERM=xterm-256color \
+APP_CREDENTIALS=meow \
+SUPERUSER_PASSWORD=meow
+
+COPY --from=builder /build/nanocontrol .
+USER root
+EXPOSE 31337 9999
+
+CMD ["socat", "-dd", "-T1800", "tcp-l:9999,reuseaddr,keepalive", "exec:gdbserver --disable-randomization 0.0.0.0\\:31337 /app/nanocontrol,pty,setsid,sane"]
